@@ -114,7 +114,7 @@ class UpsertService {
 			'post_type'    => rtcl()->post_type,
 			'post_title'   => sanitize_text_field( $title ),
 			'post_name'    => $slug,
-			'post_content' => wp_kses_post( $data['description'] ?? '' ),
+			'post_content' => \Rtcl\Helpers\Functions::sanitize_user_html( wp_kses_post( $data['description'] ?? '' ) ),
 			'post_excerpt' => sanitize_textarea_field( $data['excerpt'] ?? '' ),
 			'post_status'  => $this->resolve_status( $data['status'] ?? '', $options['default_status'] ),
 		];
@@ -582,7 +582,7 @@ class UpsertService {
 			'source_id'   => $external_id,
 			'source_url'  => (string) ( $data['source_url'] ?? '' ),
 			'title'       => sanitize_text_field( $data['title'] ?? '' ),
-			'content'     => wp_kses_post( $data['description'] ?? '' ),
+			'content'     => \Rtcl\Helpers\Functions::sanitize_user_html( wp_kses_post( $data['description'] ?? '' ) ),
 			'excerpt'     => sanitize_textarea_field( $data['excerpt'] ?? '' ),
 			'status'      => $this->resolve_status( $data['status'] ?? '', $options['default_status'] ),
 			'categories'  => [],

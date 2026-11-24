@@ -1219,6 +1219,65 @@ class FBHelper {
 	}
 
 	/**
+	 * Parse a date string in the given PHP format, tolerating localized month/weekday names.
+	 *
+	 * Date pickers use WordPress' moment.js, which core localizes to the site language, so a
+	 * value like "12 ноября, 2025" can arrive while PHP only parses English names.
+	 *
+	 * @param string $format PHP date format.
+	 * @param string $value  Date string.
+	 *
+	 * @return DateTime|false
+	 */
+	public static function createDateFromFormat( $format, $value ) {
+		if ( ! is_string( $value ) || '' === $value ) {
+			return false;
+		}
+
+		$date = DateTime::createFromFormat( $format, $value );
+		if ( $date ) {
+			return $date;
+		}
+
+		global $wp_locale;
+		if ( empty( $wp_locale ) || ! is_object( $wp_locale ) ) {
+			return false;
+		}
+
+		$map = [];
+		for ( $m = 1; $m <= 12; $m ++ ) {
+			$key       = zeroise( $m, 2 );
+			$timestamp = gmmktime( 0, 0, 0, $m, 1, 2000 );
+			$full      = gmdate( 'F', $timestamp );
+			if ( ! empty( $wp_locale->month[ $key ] ) ) {
+				$map[ $wp_locale->month[ $key ] ] = $full;
+				if ( ! empty( $wp_locale->month_abbrev[ $wp_locale->month[ $key ] ] ) ) {
+					$map[ $wp_locale->month_abbrev[ $wp_locale->month[ $key ] ] ] = gmdate( 'M', $timestamp );
+				}
+			}
+			if ( ! empty( $wp_locale->month_genitive[ $key ] ) ) {
+				$map[ $wp_locale->month_genitive[ $key ] ] = $full;
+			}
+		}
+		for ( $d = 0; $d <= 6; $d ++ ) {
+			$timestamp = gmmktime( 0, 0, 0, 1, 2 + $d, 2000 ); // 2 Jan 2000 was a Sunday.
+			if ( ! empty( $wp_locale->weekday[ $d ] ) ) {
+				$map[ $wp_locale->weekday[ $d ] ] = gmdate( 'l', $timestamp );
+				if ( ! empty( $wp_locale->weekday_abbrev[ $wp_locale->weekday[ $d ] ] ) ) {
+					$map[ $wp_locale->weekday_abbrev[ $wp_locale->weekday[ $d ] ] ] = gmdate( 'D', $timestamp );
+				}
+			}
+		}
+
+		$delocalized = strtr( $value, $map );
+		if ( $delocalized === $value ) {
+			return false;
+		}
+
+		return DateTime::createFromFormat( $format, $delocalized );
+	}
+
+	/**
 	 * @param              $rawValue
 	 * @param              $field
 	 * @param Listing|null $listing
@@ -1259,6 +1318,8 @@ class FBHelper {
 				} else {
 					$sanitize_value = wp_kses_post( $rawValue );
 				}
+				// Keep visitors' markup from posing as plugin elements (sliders, maps, date pickers).
+				$sanitize_value = Functions::sanitize_user_html( $sanitize_value );
 				// Only collapse extra spaces when the field opts in (default: keep as-is).
 				if ( ! empty( $field['remove_extra_spaces'] ) ) {
 					$sanitize_value = self::collapseExtraSpaces( $sanitize_value );
@@ -1267,7 +1328,7 @@ class FBHelper {
 				break;
 			case 'textarea':
 				if ( !empty( $field['editor_type'] ) && 'wp_editor' === $field['editor_type'] ) {
-					$sanitize_value = wp_kses_post( wp_unslash( $rawValue ) );
+					$sanitize_value = Functions::sanitize_user_html( wp_kses_post( wp_unslash( $rawValue ) ) );
 				} else {
 					$sanitize_value = sanitize_textarea_field( wp_unslash( $rawValue ) );
 				}
@@ -1279,7 +1340,7 @@ class FBHelper {
 				$sanitize_value = sanitize_textarea_field( wp_unslash( $rawValue ) );
 				break;
 			case 'html':
-				$sanitize_value = wp_kses_post( $rawValue );
+				$sanitize_value = Functions::sanitize_user_html( wp_kses_post( $rawValue ) );
 				break;
 			case 'checkbox':
 				$sanitize_value = array_map( 'esc_attr', is_array( $rawValue ) ? $rawValue : [] );
@@ -1317,11 +1378,11 @@ class FBHelper {
 					if ( $dateType === 'range' ) {
 						$start = $end = '';
 						if ( !empty( $rawValue['start'] ) ) {
-							$date = DateTime::createFromFormat( $dateFormat, $rawValue['start'] );
+							$date = self::createDateFromFormat( $dateFormat, $rawValue['start'] );
 							$start = $date ? $date->format( $date_save_format ) : '';
 						}
 						if ( !empty( $rawValue['end'] ) ) {
-							$date = DateTime::createFromFormat( $dateFormat, $rawValue['end'] );
+							$date = self::createDateFromFormat( $dateFormat, $rawValue['end'] );
 							$end = $date ? $date->format( $date_save_format ) : '';
 						}
 						$formatted_date = [
@@ -1329,7 +1390,7 @@ class FBHelper {
 							'end'   => $end
 						];
 					} else {
-						$date = DateTime::createFromFormat( $dateFormat, $rawValue );
+						$date = self::createDateFromFormat( $dateFormat, $rawValue );
 						$formatted_date = $date ? $date->format( $date_save_format ) : '';
 					}
 				} catch ( \Exception $e ) {
@@ -1945,8 +2006,9 @@ class FBHelper {
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				$html = nl2br( wp_strip_all_tags( $value ) );
 			} else {
-				// wp_editor content: balance unclosed tags and apply wpautop for proper rendering
-				$html = wpautop( force_balance_tags( $value ) );
+				// wp_editor content: balance unclosed tags and apply wpautop for proper rendering.
+				// Values saved before script hooks were stripped on save are cleaned here.
+				$html = wpautop( force_balance_tags( Functions::sanitize_listing_html( (string) $value ) ) );
 			}
 		} elseif ( $field->getElement() === 'file' ) {
 			if ( !empty( $value ) && is_array( $value ) ) {

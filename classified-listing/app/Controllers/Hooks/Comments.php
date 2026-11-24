@@ -43,7 +43,10 @@ class Comments {
 		$is_customer_note = ( 'customer' === $note_type ) ? 1 : 0;
 		$html             = '';
 		if ( $post_id > 0 ) {
-			$order      = rtcl()->factory->get_order( $post_id );
+			$order = rtcl()->factory->get_order( $post_id );
+			if ( ! $order ) {
+				wp_die( - 1 );
+			}
 			$comment_id = $order->add_note( $note, $is_customer_note, true );
 			$note       = Functions::get_order_note( $comment_id );
 
@@ -91,7 +94,9 @@ class Comments {
 		$success = false;
 		if ( wp_verify_nonce( isset( $_REQUEST[ rtcl()->nonceId ] ) ? $_REQUEST[ rtcl()->nonceId ] : null, rtcl()->nonceText ) && current_user_can( 'manage_rtcl_options' ) ) {
 			$note_id = isset( $_POST['note_id'] ) ? absint( $_POST['note_id'] ) : 0;
-			if ( $note_id > 0 ) {
+			$comment = $note_id > 0 ? get_comment( $note_id ) : null;
+			// Only order notes can be deleted here, not other comments or reviews.
+			if ( $comment && 'rtcl_order_note' === $comment->comment_type ) {
 				$success = wp_delete_comment( $note_id, true );
 			}
 		}

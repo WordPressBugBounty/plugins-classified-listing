@@ -149,7 +149,7 @@ class ListingAdminAjax {
 			if ( ! empty( $locs ) ) {
 				$locations .= isset( $_POST['blank'] ) ? sprintf( '<option>%s</option>', esc_html( Text::get_select_location_text() ) ) : '';
 				foreach ( $locs as $loc ) {
-					$locations .= "<option value='{$loc->term_id}'>{$loc->name}</option>";
+					$locations .= "<option value='" . absint( $loc->term_id ) . "'>" . esc_html( $loc->name ) . '</option>';
 				}
 			}
 		}
@@ -169,8 +169,12 @@ class ListingAdminAjax {
 
 		if ( isset( $_POST['term_id'] ) ) {
 			$ajax    = true;
-			$post_id = absint( $_POST['post_id'] );
+			$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 			$term_id = absint( $_POST['term_id'] );
+			// Only show saved field values of a listing the user may edit; otherwise render empty fields.
+			if ( $post_id && ! Functions::current_user_can( 'edit_rtcl_listing', $post_id ) && ! current_user_can( 'edit_others_rtcl_listings' ) ) {
+				$post_id = 0;
+			}
 		}
 		$customFields = Functions::get_custom_fields_html( $term_id, $post_id );
 
@@ -180,7 +184,7 @@ class ListingAdminAjax {
 			if ( ! empty( $childCats ) ) {
 				$child_cats .= "<option value=''>" . Text::get_select_category_text() . '</option>';
 				foreach ( $childCats as $child_cat ) {
-					$child_cats .= "<option value='{$child_cat->term_id}'>{$child_cat->name}</option>";
+					$child_cats .= "<option value='" . absint( $child_cat->term_id ) . "'>" . esc_html( $child_cat->name ) . '</option>';
 				}
 			}
 			wp_send_json(

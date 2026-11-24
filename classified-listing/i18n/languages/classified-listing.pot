@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Classified Listing – AI-Powered Classified ads & Business Directory 6.3.0\n"
+"Project-Id-Version: Classified Listing – AI-Powered Classified ads & Business Directory 6.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/classified-listing\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-16T05:05:54+00:00\n"
+"POT-Creation-Date: 2026-11-24T09:47:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: classified-listing\n"
@@ -134,7 +134,7 @@ msgstr ""
 
 #: app/Controllers/Admin/Meta/AddTermMetaField.php:81
 #: app/Controllers/Admin/RegisterPostType.php:34
-#: app/Helpers/Functions.php:1323
+#: app/Helpers/Functions.php:1426
 msgid "All Categories"
 msgstr ""
 
@@ -495,7 +495,7 @@ msgid "WhatsApp"
 msgstr ""
 
 #: app/Controllers/Admin/Meta/UserMeta.php:80
-#: app/Controllers/Ajax/PublicUser.php:723
+#: app/Controllers/Ajax/PublicUser.php:729
 #: app/Resources/Options.php:3423
 #: app/Services/FormBuilder/AvailableFields.php:491
 #: app/Services/FormBuilder/AvailableFields.php:507
@@ -510,7 +510,7 @@ msgid "Website"
 msgstr ""
 
 #: app/Controllers/Admin/Meta/UserMeta.php:90
-#: app/Controllers/Ajax/PublicUser.php:725
+#: app/Controllers/Ajax/PublicUser.php:731
 #: app/Controllers/Hooks/TemplateHooks.php:1258
 #: app/Resources/Options.php:3399
 #: app/Resources/Options.php:5507
@@ -675,7 +675,7 @@ msgid "Locations"
 msgstr ""
 
 #: app/Controllers/Admin/RegisterPostType.php:79
-#: app/Helpers/Functions.php:1324
+#: app/Helpers/Functions.php:1427
 #: app/Services/Mcp/Services/PageBuilderService.php:1490
 #: app/Services/Mcp/Services/PageBuilderService.php:2119
 msgid "All Locations"
@@ -745,7 +745,7 @@ msgid "Tags"
 msgstr ""
 
 #: app/Controllers/Admin/RegisterPostType.php:123
-#: app/Helpers/Functions.php:1326
+#: app/Helpers/Functions.php:1429
 msgid "All Tags"
 msgstr ""
 
@@ -817,7 +817,7 @@ msgid "New Listing"
 msgstr ""
 
 #: app/Controllers/Admin/RegisterPostType.php:186
-#: app/Controllers/Hooks/FilterHooks.php:72
+#: app/Controllers/Hooks/FilterHooks.php:111
 msgid "All Listings"
 msgstr ""
 
@@ -955,7 +955,7 @@ msgid "No payments found in Trash"
 msgstr ""
 
 #: app/Controllers/Admin/RegisterPostType.php:326
-#: app/Helpers/Functions.php:3618
+#: app/Helpers/Functions.php:3806
 #: app/Resources/Options.php:1778
 #: views/settings/advanced-settings.php:116
 msgid "Payments"
@@ -1215,7 +1215,7 @@ msgstr ""
 #: app/Controllers/Admin/ScriptLoader.php:225
 #: app/Controllers/Ajax/Export.php:26
 #: app/Controllers/Ajax/Export.php:51
-#: app/Controllers/Ajax/Export.php:259
+#: app/Controllers/Ajax/Export.php:268
 #: app/Controllers/Ajax/Import.php:38
 #: app/Controllers/Ajax/Import.php:137
 #: app/Controllers/Ajax/Import.php:164
@@ -1223,14 +1223,14 @@ msgstr ""
 #: app/Controllers/Ajax/Import.php:216
 #: app/Controllers/Ajax/Import.php:293
 #: app/Controllers/Ajax/PublicUser.php:511
-#: app/Controllers/Ajax/PublicUser.php:584
-#: app/Controllers/Ajax/PublicUser.php:636
-#: app/Controllers/Ajax/PublicUser.php:694
-#: app/Controllers/Ajax/PublicUser.php:930
-#: app/Controllers/Ajax/PublicUser.php:963
-#: app/Controllers/Ajax/PublicUser.php:1188
-#: app/Controllers/Ajax/PublicUser.php:1342
-#: app/Controllers/Ajax/PublicUser.php:1459
+#: app/Controllers/Ajax/PublicUser.php:588
+#: app/Controllers/Ajax/PublicUser.php:642
+#: app/Controllers/Ajax/PublicUser.php:700
+#: app/Controllers/Ajax/PublicUser.php:936
+#: app/Controllers/Ajax/PublicUser.php:969
+#: app/Controllers/Ajax/PublicUser.php:1194
+#: app/Controllers/Ajax/PublicUser.php:1356
+#: app/Controllers/Ajax/PublicUser.php:1483
 #: app/Controllers/BlockController.php:89
 #: app/Controllers/BlockController.php:210
 #: app/Controllers/BlockController.php:244
@@ -1417,34 +1417,34 @@ msgstr ""
 
 #. translators: Password length
 #: app/Controllers/Admin/ScriptLoader.php:274
-#: app/Controllers/Hooks/FilterHooks.php:436
+#: app/Controllers/Hooks/FilterHooks.php:475
 #, php-format
 msgid "%d+ characters"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:275
-#: app/Controllers/Hooks/FilterHooks.php:439
+#: app/Controllers/Hooks/FilterHooks.php:478
 msgid "uppercase"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:276
-#: app/Controllers/Hooks/FilterHooks.php:442
+#: app/Controllers/Hooks/FilterHooks.php:481
 msgid "lowercase"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:277
-#: app/Controllers/Hooks/FilterHooks.php:445
+#: app/Controllers/Hooks/FilterHooks.php:484
 msgid "digit"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:278
-#: app/Controllers/Hooks/FilterHooks.php:448
+#: app/Controllers/Hooks/FilterHooks.php:487
 msgid "special character"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:291
-#: app/Helpers/Functions.php:5684
-#: app/Helpers/Functions.php:5686
+#: app/Helpers/Functions.php:6032
+#: app/Helpers/Functions.php:6034
 msgid "Select an option&hellip;"
 msgstr ""
 
@@ -1499,12 +1499,12 @@ msgid "Searching&hellip;"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:308
-#: app/Helpers/Functions.php:5587
+#: app/Helpers/Functions.php:5935
 msgid "required"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:309
-#: app/Helpers/Functions.php:5589
+#: app/Helpers/Functions.php:5937
 #: views/settings/import-google.php:86
 #: views/settings/import-google.php:97
 #: views/settings/import-rss.php:56
@@ -1734,7 +1734,7 @@ msgstr ""
 #. translators: Date formate
 #. translators: 1: month, 2: day, 3: year, 4: hour, 5: minute
 #: app/Controllers/Admin/ScriptLoader.php:1036
-#: app/Helpers/Functions.php:5515
+#: app/Helpers/Functions.php:5863
 #, php-format
 msgid "%1$s %2$s, %3$s @ %4$s:%5$s"
 msgstr ""
@@ -1792,7 +1792,7 @@ msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:1291
 #: app/Controllers/Hooks/TemplateHooks.php:983
-#: app/Helpers/Functions.php:5508
+#: app/Helpers/Functions.php:5856
 #: app/Services/FormBuilder/LocalizedString.php:37
 #: views/settings/listing-type.php:68
 #: views/settings/listing-type.php:70
@@ -1821,7 +1821,7 @@ msgid "Delete"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:1294
-#: app/Helpers/Functions.php:5542
+#: app/Helpers/Functions.php:5890
 #: app/Resources/Gallery.php:466
 #: app/Services/FormBuilder/LocalizedString.php:21
 #: views/settings/listing-type.php:102
@@ -1906,13 +1906,13 @@ msgid "Please enter a valid phone number for the selected country."
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:1658
-#: app/Controllers/Ajax/PublicUser.php:803
+#: app/Controllers/Ajax/PublicUser.php:809
 msgid "Telegram ID must start with @ and be 5–32 characters (letters, numbers and underscore)."
 msgstr ""
 
 #. translators: %s: social platform name, e.g. Facebook
 #: app/Controllers/Admin/ScriptLoader.php:1660
-#: app/Controllers/Ajax/PublicUser.php:835
+#: app/Controllers/Ajax/PublicUser.php:841
 #: app/Services/FormBuilder/FBHelper.php:1055
 #: app/Services/FormBuilder/LocalizedString.php:32
 #, php-format
@@ -1982,23 +1982,23 @@ msgstr ""
 msgid "Please select your location manually."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:84
+#: app/Controllers/Admin/SetupWizard.php:89
 msgid "Setup Wizard"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:85
+#: app/Controllers/Admin/SetupWizard.php:90
 msgid "Setup"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:183
+#: app/Controllers/Admin/SetupWizard.php:188
 msgid "To make sure everything works perfectly, please run the setup wizard to configure your basic settings. It only takes a minute."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:221
+#: app/Controllers/Admin/SetupWizard.php:226
 msgid "Setup process closed."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:230
+#: app/Controllers/Admin/SetupWizard.php:235
 #: app/Controllers/Ajax/AjaxListingType.php:18
 #: app/Controllers/Ajax/AjaxListingType.php:42
 #: app/Controllers/Ajax/AjaxListingType.php:74
@@ -2007,242 +2007,242 @@ msgstr ""
 msgid "Permission denied."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:234
+#: app/Controllers/Admin/SetupWizard.php:239
 #: app/Controllers/Ajax/AjaxListingType.php:22
 #: app/Controllers/Ajax/AjaxListingType.php:46
 #: app/Controllers/Ajax/AjaxListingType.php:78
 #: app/Controllers/Ajax/AjaxListingType.php:152
-#: app/Controllers/Ajax/FormBuilderAjax.php:1680
+#: app/Controllers/Ajax/FormBuilderAjax.php:1708
 msgid "Session error!!"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:253
+#: app/Controllers/Admin/SetupWizard.php:258
 msgid "Invalid setup data."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:259
-#: app/Controllers/Admin/SetupWizard.php:427
-#: app/Controllers/Admin/SetupWizard.php:658
+#: app/Controllers/Admin/SetupWizard.php:264
+#: app/Controllers/Admin/SetupWizard.php:432
+#: app/Controllers/Admin/SetupWizard.php:667
 msgid "No directory types selected."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:344
+#: app/Controllers/Admin/SetupWizard.php:349
 msgid "Setup process completed."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:439
+#: app/Controllers/Admin/SetupWizard.php:448
 #, php-format
 msgid "%s: Form File Not Found"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:451
+#: app/Controllers/Admin/SetupWizard.php:460
 #, php-format
 msgid "%s: Invalid JSON in Form"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:459
+#: app/Controllers/Admin/SetupWizard.php:468
 #: app/Controllers/Ajax/FormBuilderAdminAjax.php:99
 msgid "Imported Form"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:480
+#: app/Controllers/Admin/SetupWizard.php:489
 #, php-format
 msgid "%s: You have a faulty JSON file"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:492
+#: app/Controllers/Admin/SetupWizard.php:501
 #, php-format
 msgid "%s: Form Imported"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:498
+#: app/Controllers/Admin/SetupWizard.php:507
 #, php-format
 msgid "%s: Error while Importing Form"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:506
+#: app/Controllers/Admin/SetupWizard.php:515
 msgid "Form Import Process Completed."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:526
+#: app/Controllers/Admin/SetupWizard.php:535
 msgid "No Directory Types Selected."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:532
+#: app/Controllers/Admin/SetupWizard.php:541
 msgid "Categories File Not Found."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:537
+#: app/Controllers/Admin/SetupWizard.php:546
 msgid "Invalid Categories Format."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:547
+#: app/Controllers/Admin/SetupWizard.php:556
 #, php-format
 msgid "%s: No Categories Found"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:571
+#: app/Controllers/Admin/SetupWizard.php:580
 #, php-format
 msgid "%s: %d Categories Imported"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:576
+#: app/Controllers/Admin/SetupWizard.php:585
 msgid "Categories Import Process Completed."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:597
+#: app/Controllers/Admin/SetupWizard.php:606
 msgid "Please select a country."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:603
+#: app/Controllers/Admin/SetupWizard.php:612
 msgid "Location file not found."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:609
+#: app/Controllers/Admin/SetupWizard.php:618
 msgid "Invalid location format."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:618
+#: app/Controllers/Admin/SetupWizard.php:627
 msgid "Selected country not found in location file."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:672
+#: app/Controllers/Admin/SetupWizard.php:685
 #, php-format
 msgid "%s: Listings File Not Found"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:682
+#: app/Controllers/Admin/SetupWizard.php:695
 #, php-format
 msgid "%s: Error Opening File"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:694
+#: app/Controllers/Admin/SetupWizard.php:707
 #, php-format
 msgid "%s: Invalid CSV Header"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:949
+#: app/Controllers/Admin/SetupWizard.php:962
 #, php-format
 msgid "%s: %d Listings Imported"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:957
+#: app/Controllers/Admin/SetupWizard.php:970
 msgid "Listings Import Process Completed."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:971
+#: app/Controllers/Admin/SetupWizard.php:984
 msgid "Toolkits Addon"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:972
+#: app/Controllers/Admin/SetupWizard.php:985
 msgid "Elementor Widgets & Divi Modules for Classified Listing."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:978
+#: app/Controllers/Admin/SetupWizard.php:991
 msgid "SchemaEngine AI"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:979
+#: app/Controllers/Admin/SetupWizard.php:992
 msgid "Generate AI-powered schema markup for better SEO and rich Google results."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:985
+#: app/Controllers/Admin/SetupWizard.php:998
 msgid "Radius Booking"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:986
+#: app/Controllers/Admin/SetupWizard.php:999
 msgid "WordPress booking plugin for appointments, staff management and reminders."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:992
+#: app/Controllers/Admin/SetupWizard.php:1005
 msgid "The Post Grid"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:993
+#: app/Controllers/Admin/SetupWizard.php:1006
 msgid "Display blog posts in beautiful grid, list, and slider layouts with filters."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:997
+#: app/Controllers/Admin/SetupWizard.php:1010
 msgid "ShopBuilder"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:998
+#: app/Controllers/Admin/SetupWizard.php:1011
 msgid "Build stunning WooCommerce stores with drag-and-drop builder."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1002
+#: app/Controllers/Admin/SetupWizard.php:1015
 msgid "Food Menu"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1003
+#: app/Controllers/Admin/SetupWizard.php:1016
 msgid "Create beautiful restaurant menus, categories, and layouts."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1007
+#: app/Controllers/Admin/SetupWizard.php:1020
 msgid "Testimonial Slider"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1008
+#: app/Controllers/Admin/SetupWizard.php:1021
 msgid "Display customer testimonials with responsive slider and grid layouts."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1012
+#: app/Controllers/Admin/SetupWizard.php:1025
 msgid "Variation Gallery"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1013
+#: app/Controllers/Admin/SetupWizard.php:1026
 msgid "WooCommerce plugin for unlimited additional variation image galleries."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1017
+#: app/Controllers/Admin/SetupWizard.php:1030
 msgid "Variation Swatches"
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1018
+#: app/Controllers/Admin/SetupWizard.php:1031
 msgid "WooCommerce variations into images, colors, labels, and radios."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1112
+#: app/Controllers/Admin/SetupWizard.php:1125
 msgid "You do not have permission to install plugins."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1117
-#: app/Controllers/Admin/SetupWizard.php:1185
-#: app/Controllers/Admin/SetupWizard.php:1262
+#: app/Controllers/Admin/SetupWizard.php:1130
+#: app/Controllers/Admin/SetupWizard.php:1198
+#: app/Controllers/Admin/SetupWizard.php:1275
 msgid "Plugin slug is required."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1122
-#: app/Controllers/Admin/SetupWizard.php:1190
+#: app/Controllers/Admin/SetupWizard.php:1135
+#: app/Controllers/Admin/SetupWizard.php:1203
 msgid "Plugin is not in the allowed list."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1151
+#: app/Controllers/Admin/SetupWizard.php:1164
 msgid "Plugin not found on WordPress.org."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1162
+#: app/Controllers/Admin/SetupWizard.php:1175
 msgid "Plugin installation failed."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1165
+#: app/Controllers/Admin/SetupWizard.php:1178
 msgid "Plugin installed successfully."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1180
+#: app/Controllers/Admin/SetupWizard.php:1193
 msgid "You do not have permission to activate plugins."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1199
+#: app/Controllers/Admin/SetupWizard.php:1212
 msgid "Plugin is not installed."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1228
-#: app/Controllers/Admin/SetupWizard.php:1246
+#: app/Controllers/Admin/SetupWizard.php:1241
+#: app/Controllers/Admin/SetupWizard.php:1259
 msgid "Plugin activated successfully."
 msgstr ""
 
-#: app/Controllers/Admin/SetupWizard.php:1229
+#: app/Controllers/Admin/SetupWizard.php:1242
 msgid "Plugin activation was interrupted."
 msgstr ""
 
@@ -2250,41 +2250,57 @@ msgstr ""
 #: app/Controllers/Ajax/AjaxGallery.php:38
 #: app/Controllers/Ajax/AjaxGallery.php:103
 #: app/Controllers/Ajax/AjaxGallery.php:133
-#: app/Controllers/Ajax/AjaxGallery.php:268
-#: app/Controllers/Ajax/AjaxGallery.php:497
-#: app/Controllers/Ajax/AjaxGallery.php:588
-#: app/Controllers/Ajax/AjaxGallery.php:663
+#: app/Controllers/Ajax/AjaxGallery.php:270
+#: app/Controllers/Ajax/AjaxGallery.php:499
+#: app/Controllers/Ajax/AjaxGallery.php:590
+#: app/Controllers/Ajax/AjaxGallery.php:665
 msgid "Invalid Session. Please refresh the page and try again."
 msgstr ""
 
 #: app/Controllers/AIImageController.php:30
-#: app/Controllers/Ajax/AjaxGallery.php:295
-#: app/Controllers/Ajax/AjaxGallery.php:524
-#: app/Controllers/Ajax/AjaxGallery.php:690
+#: app/Controllers/Ajax/AjaxGallery.php:297
+#: app/Controllers/Ajax/AjaxGallery.php:526
+#: app/Controllers/Ajax/AjaxGallery.php:692
 msgid "You cannot edit images."
 msgstr ""
 
 #: app/Controllers/AIImageController.php:35
-#: app/Controllers/Ajax/FormBuilderAjax.php:722
-#: app/Controllers/Ajax/FormBuilderAjax.php:931
+#: app/Controllers/Ajax/FormBuilderAjax.php:734
+#: app/Controllers/Ajax/FormBuilderAjax.php:944
 msgid "Given file is empty to upload."
 msgstr ""
 
 #: app/Controllers/AIImageController.php:41
-#: app/Controllers/Ajax/AjaxGallery.php:305
+#: app/Controllers/Ajax/AjaxGallery.php:307
 msgid "You do not have permission to edit images for this listing."
 msgstr ""
 
 #: app/Controllers/AIImageController.php:49
-#: app/Controllers/Ajax/AjaxGallery.php:324
-#: app/Controllers/Ajax/AjaxGallery.php:548
-#: app/Controllers/Ajax/AjaxGallery.php:631
-#: app/Controllers/Ajax/AjaxGallery.php:714
+#: app/Controllers/Ajax/AjaxGallery.php:326
+#: app/Controllers/Ajax/AjaxGallery.php:550
+#: app/Controllers/Ajax/AjaxGallery.php:633
+#: app/Controllers/Ajax/AjaxGallery.php:716
 msgid "Incorrect Post or Attachment ID."
 msgstr ""
 
 #: app/Controllers/AIImageController.php:96
 msgid "Image updated successfully."
+msgstr ""
+
+#: app/Controllers/AIImageController.php:133
+msgid "AI image enhancement is disabled."
+msgstr ""
+
+#: app/Controllers/AIImageController.php:143
+msgid "Unsupported image type."
+msgstr ""
+
+#: app/Controllers/AIImageController.php:148
+msgid "Image is too large."
+msgstr ""
+
+#: app/Controllers/AIImageController.php:153
+msgid "Too many image requests. Please try again later."
 msgstr ""
 
 #: app/Controllers/Ajax/AIController.php:20
@@ -2318,18 +2334,18 @@ msgstr ""
 #: app/Controllers/Ajax/FormBuilderAjax.php:575
 #: app/Controllers/Ajax/FormBuilderAjax.php:644
 #: app/Controllers/Ajax/FormBuilderAjax.php:685
-#: app/Controllers/Ajax/FormBuilderAjax.php:840
-#: app/Controllers/Ajax/FormBuilderAjax.php:876
-#: app/Controllers/Ajax/FormBuilderAjax.php:921
-#: app/Controllers/Ajax/FormBuilderAjax.php:1162
-#: app/Controllers/Ajax/FormBuilderAjax.php:1329
-#: app/Controllers/Ajax/FormBuilderAjax.php:1390
-#: app/Controllers/Ajax/FormBuilderAjax.php:1451
-#: app/Controllers/Ajax/FormBuilderAjax.php:1556
-#: app/Controllers/Ajax/FormBuilderAjax.php:1588
-#: app/Controllers/Ajax/FormBuilderAjax.php:1653
-#: app/Controllers/Ajax/PublicUser.php:1881
-#: app/Controllers/Ajax/PublicUser.php:1925
+#: app/Controllers/Ajax/FormBuilderAjax.php:853
+#: app/Controllers/Ajax/FormBuilderAjax.php:889
+#: app/Controllers/Ajax/FormBuilderAjax.php:934
+#: app/Controllers/Ajax/FormBuilderAjax.php:1190
+#: app/Controllers/Ajax/FormBuilderAjax.php:1357
+#: app/Controllers/Ajax/FormBuilderAjax.php:1418
+#: app/Controllers/Ajax/FormBuilderAjax.php:1479
+#: app/Controllers/Ajax/FormBuilderAjax.php:1584
+#: app/Controllers/Ajax/FormBuilderAjax.php:1616
+#: app/Controllers/Ajax/FormBuilderAjax.php:1681
+#: app/Controllers/Ajax/PublicUser.php:1911
+#: app/Controllers/Ajax/PublicUser.php:1955
 msgid "Session error !!"
 msgstr ""
 
@@ -2412,9 +2428,9 @@ msgstr ""
 #: app/Controllers/Ajax/AjaxGallery.php:69
 #: app/Controllers/Ajax/FormBuilderAjax.php:591
 #: app/Controllers/Ajax/FormBuilderAjax.php:652
-#: app/Controllers/Ajax/FormBuilderAjax.php:848
-#: app/Controllers/Ajax/FormBuilderAjax.php:884
-#: app/Controllers/Ajax/FormBuilderAjax.php:1236
+#: app/Controllers/Ajax/FormBuilderAjax.php:861
+#: app/Controllers/Ajax/FormBuilderAjax.php:897
+#: app/Controllers/Ajax/FormBuilderAjax.php:1264
 msgid "Attachment does not exist."
 msgstr ""
 
@@ -2425,15 +2441,15 @@ msgstr ""
 #: app/Controllers/Ajax/AjaxGallery.php:87
 #: app/Controllers/Ajax/FormBuilderAjax.php:597
 #: app/Controllers/Ajax/FormBuilderAjax.php:666
-#: app/Controllers/Ajax/FormBuilderAjax.php:856
-#: app/Controllers/Ajax/FormBuilderAjax.php:892
-#: app/Controllers/Ajax/FormBuilderAjax.php:1250
+#: app/Controllers/Ajax/FormBuilderAjax.php:869
+#: app/Controllers/Ajax/FormBuilderAjax.php:905
+#: app/Controllers/Ajax/FormBuilderAjax.php:1278
 msgid "Incorrect attachment ID."
 msgstr ""
 
 #: app/Controllers/Ajax/AjaxGallery.php:94
 #: app/Controllers/Ajax/FormBuilderAjax.php:608
-#: app/Controllers/Ajax/FormBuilderAjax.php:1304
+#: app/Controllers/Ajax/FormBuilderAjax.php:1332
 #: app/Controllers/Ajax/PublicUser.php:449
 msgid "File could not be deleted."
 msgstr ""
@@ -2451,7 +2467,7 @@ msgid "You do not have permission to reorder images for this listing."
 msgstr ""
 
 #: app/Controllers/Ajax/AjaxGallery.php:142
-#: app/Controllers/Ajax/FormBuilderAjax.php:718
+#: app/Controllers/Ajax/FormBuilderAjax.php:730
 msgid "Registration required to upload listing image."
 msgstr ""
 
@@ -2460,8 +2476,8 @@ msgid "You are not allowed to upload listing images."
 msgstr ""
 
 #: app/Controllers/Ajax/AjaxGallery.php:163
-#: app/Controllers/Ajax/FormBuilderAjax.php:733
-#: app/Controllers/Ajax/FormBuilderAjax.php:1008
+#: app/Controllers/Ajax/FormBuilderAjax.php:745
+#: app/Controllers/Ajax/FormBuilderAjax.php:1021
 msgid "Invalid listing ID."
 msgstr ""
 
@@ -2469,53 +2485,53 @@ msgstr ""
 msgid "You do not have permission to upload images for this listing."
 msgstr ""
 
-#: app/Controllers/Ajax/AjaxGallery.php:242
-#: app/Controllers/Ajax/FormBuilderAjax.php:782
-#: app/Controllers/Ajax/FormBuilderAjax.php:1130
+#: app/Controllers/Ajax/AjaxGallery.php:243
+#: app/Controllers/Ajax/FormBuilderAjax.php:794
+#: app/Controllers/Ajax/FormBuilderAjax.php:1157
 msgid "RTCL Auto Temp"
 msgstr ""
 
-#: app/Controllers/Ajax/AjaxGallery.php:277
+#: app/Controllers/Ajax/AjaxGallery.php:279
 msgid "Registration required to save listing image."
 msgstr ""
 
-#: app/Controllers/Ajax/AjaxGallery.php:286
+#: app/Controllers/Ajax/AjaxGallery.php:288
 msgid "You are not allowed to save listing images."
 msgstr ""
 
-#: app/Controllers/Ajax/AjaxGallery.php:506
+#: app/Controllers/Ajax/AjaxGallery.php:508
 msgid "Registration required to restore listing image."
 msgstr ""
 
-#: app/Controllers/Ajax/AjaxGallery.php:515
+#: app/Controllers/Ajax/AjaxGallery.php:517
 msgid "You are not allowed to restore listing images."
 msgstr ""
 
-#: app/Controllers/Ajax/AjaxGallery.php:537
+#: app/Controllers/Ajax/AjaxGallery.php:539
 msgid "You do not have permission to restore images for this listing."
 msgstr ""
 
-#: app/Controllers/Ajax/AjaxGallery.php:597
+#: app/Controllers/Ajax/AjaxGallery.php:599
 msgid "Registration required to update listing image."
 msgstr ""
 
-#: app/Controllers/Ajax/AjaxGallery.php:606
+#: app/Controllers/Ajax/AjaxGallery.php:608
 msgid "You are not allowed to update listing images."
 msgstr ""
 
-#: app/Controllers/Ajax/AjaxGallery.php:616
+#: app/Controllers/Ajax/AjaxGallery.php:618
 msgid "You do not have permission to update images for this listing."
 msgstr ""
 
-#: app/Controllers/Ajax/AjaxGallery.php:672
+#: app/Controllers/Ajax/AjaxGallery.php:674
 msgid "Registration required to edit listing image."
 msgstr ""
 
-#: app/Controllers/Ajax/AjaxGallery.php:681
+#: app/Controllers/Ajax/AjaxGallery.php:683
 msgid "You are not allowed to edit listing images."
 msgstr ""
 
-#: app/Controllers/Ajax/AjaxGallery.php:704
+#: app/Controllers/Ajax/AjaxGallery.php:706
 msgid "You do not have permission to access images for this listing."
 msgstr ""
 
@@ -2611,7 +2627,7 @@ msgstr ""
 #: app/Controllers/Ajax/ListingAdminAjax.php:85
 #: app/Controllers/Ajax/ListingAdminAjax.php:141
 #: app/Controllers/Ajax/ListingAdminAjax.php:165
-#: app/Controllers/Ajax/PublicUser.php:1437
+#: app/Controllers/Ajax/PublicUser.php:1461
 msgid "Session expired."
 msgstr ""
 
@@ -2626,7 +2642,7 @@ msgstr ""
 
 #: app/Controllers/Ajax/Export.php:22
 #: app/Controllers/Ajax/Export.php:47
-#: app/Controllers/Ajax/Export.php:255
+#: app/Controllers/Ajax/Export.php:264
 #: app/Controllers/Ajax/Import.php:29
 #: app/Controllers/Ajax/Import.php:127
 #: app/Controllers/Ajax/Import.php:154
@@ -2654,6 +2670,7 @@ msgid "Session expired!"
 msgstr ""
 
 #: app/Controllers/Ajax/FilterAjax.php:29
+#: app/Controllers/Blocks/ListingsAjaxController.php:283
 msgid "Unauthorized action!"
 msgstr ""
 
@@ -2694,6 +2711,11 @@ msgstr ""
 #: app/Resources/Options.php:2606
 #: app/Resources/Options.php:2611
 msgid "Radius Filter"
+msgstr ""
+
+#: app/Controllers/Ajax/FilterAjax.php:472
+#: app/Controllers/Ajax/InlineSearchAjax.php:114
+msgid "Invalid taxonomy."
 msgstr ""
 
 #: app/Controllers/Ajax/FilterFormAdminAjax.php:26
@@ -2908,9 +2930,9 @@ msgstr ""
 
 #: app/Controllers/Ajax/FormBuilderAjax.php:80
 #: app/Controllers/Ajax/FormBuilderAjax.php:583
-#: app/Controllers/Ajax/FormBuilderAjax.php:741
-#: app/Controllers/Ajax/FormBuilderAjax.php:1018
-#: app/Controllers/Ajax/FormBuilderAjax.php:1244
+#: app/Controllers/Ajax/FormBuilderAjax.php:753
+#: app/Controllers/Ajax/FormBuilderAjax.php:1031
+#: app/Controllers/Ajax/FormBuilderAjax.php:1272
 #: app/Controllers/Hooks/TemplateHooks.php:2408
 #: app/Shortcodes/ListingForm.php:33
 msgid "You do not have sufficient permissions to access this page."
@@ -2931,18 +2953,18 @@ msgstr ""
 #. translators:  new account email
 #. translators: Email address
 #: app/Controllers/Ajax/FormBuilderAjax.php:152
-#: app/Controllers/Ajax/PublicUser.php:1711
+#: app/Controllers/Ajax/PublicUser.php:1741
 #, php-format
 msgid "A new account is registered, password is sent to your email(%s)."
 msgstr ""
 
 #: app/Controllers/Ajax/FormBuilderAjax.php:534
-#: app/Controllers/Ajax/PublicUser.php:1802
+#: app/Controllers/Ajax/PublicUser.php:1832
 msgid "Thank you for submitting your ad!"
 msgstr ""
 
 #: app/Controllers/Ajax/FormBuilderAjax.php:536
-#: app/Controllers/Ajax/PublicUser.php:1812
+#: app/Controllers/Ajax/PublicUser.php:1842
 msgid "Successfully updated !!!"
 msgstr ""
 
@@ -2967,97 +2989,115 @@ msgid "You do not have sufficient permissions to set."
 msgstr ""
 
 #: app/Controllers/Ajax/FormBuilderAjax.php:698
+#: app/Controllers/Ajax/FormBuilderAjax.php:710
 msgid "Attachment ids not exist."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:714
+#: app/Controllers/Ajax/FormBuilderAjax.php:726
 #: app/Controllers/Ajax/InlineSearchAjax.php:54
 msgid "Unauthorized access!"
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:862
-#: app/Controllers/Ajax/FormBuilderAjax.php:898
+#: app/Controllers/Ajax/FormBuilderAjax.php:875
+#: app/Controllers/Ajax/FormBuilderAjax.php:911
 msgid "Unauthorized access"
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:927
+#: app/Controllers/Ajax/FormBuilderAjax.php:940
 msgid "Registration required to upload listing file."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:938
+#: app/Controllers/Ajax/FormBuilderAjax.php:951
 msgid "From id is empty to upload."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:950
-#: app/Controllers/Ajax/FormBuilderAjax.php:980
+#: app/Controllers/Ajax/FormBuilderAjax.php:963
+#: app/Controllers/Ajax/FormBuilderAjax.php:993
 msgid "Field id is empty to upload."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:957
-#: app/Controllers/Ajax/FormBuilderAjax.php:989
+#: app/Controllers/Ajax/FormBuilderAjax.php:970
+#: app/Controllers/Ajax/FormBuilderAjax.php:1002
 msgid "No field found to upload."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:973
-#: app/Controllers/Ajax/FormBuilderAjax.php:1204
+#: app/Controllers/Ajax/FormBuilderAjax.php:986
+#: app/Controllers/Ajax/FormBuilderAjax.php:1232
 msgid "Repeater field index is not defined."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:997
-#: app/Controllers/Ajax/FormBuilderAjax.php:1228
+#: app/Controllers/Ajax/FormBuilderAjax.php:1010
+#: app/Controllers/Ajax/FormBuilderAjax.php:1256
 msgid "Field name is empty."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1077
+#: app/Controllers/Ajax/FormBuilderAjax.php:1090
 msgid "image"
 msgid_plural "images"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1080
+#: app/Controllers/Ajax/FormBuilderAjax.php:1093
 msgid "Your file upload limit is over."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1169
+#: app/Controllers/Ajax/FormBuilderAjax.php:1117
+msgid "File is too large."
+msgstr ""
+
+#: app/Controllers/Ajax/FormBuilderAjax.php:1197
 msgid "From id is empty to delete."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1181
-#: app/Controllers/Ajax/FormBuilderAjax.php:1211
+#: app/Controllers/Ajax/FormBuilderAjax.php:1209
+#: app/Controllers/Ajax/FormBuilderAjax.php:1239
 msgid "Field id is empty to delete."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1188
-#: app/Controllers/Ajax/FormBuilderAjax.php:1220
+#: app/Controllers/Ajax/FormBuilderAjax.php:1216
+#: app/Controllers/Ajax/FormBuilderAjax.php:1248
 msgid "No field found to delete."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1298
+#: app/Controllers/Ajax/FormBuilderAjax.php:1326
 msgid "No file found to delete."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1596
+#: app/Controllers/Ajax/FormBuilderAjax.php:1624
 msgid "You don't have permission to create tags."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1603
+#: app/Controllers/Ajax/FormBuilderAjax.php:1631
 msgid "Tag name is required"
 msgstr ""
 
 #. translators: %d: maximum allowed characters
-#: app/Controllers/Ajax/FormBuilderAjax.php:1613
+#: app/Controllers/Ajax/FormBuilderAjax.php:1641
 #, php-format
 msgid "Tag name must not exceed %d characters."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1634
-#: app/Controllers/Ajax/FormBuilderAjax.php:1641
+#: app/Controllers/Ajax/FormBuilderAjax.php:1662
+#: app/Controllers/Ajax/FormBuilderAjax.php:1669
 msgid "Error while creating new tag."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1684
+#: app/Controllers/Ajax/FormBuilderAjax.php:1712
 #: app/Controllers/Ajax/PublicUser.php:378
 msgid "Unauthorized access."
+msgstr ""
+
+#: app/Controllers/Ajax/FormBuilderAjax.php:1718
+msgid "Please enter a prompt."
+msgstr ""
+
+#: app/Controllers/Ajax/FormBuilderAjax.php:1733
+msgid "You have reached the AI writing limit. Please try again later."
+msgstr ""
+
+#: app/Controllers/Ajax/FormBuilderAjax.php:1743
+#: app/Controllers/Ajax/FormBuilderAjax.php:1747
+msgid "AI could not generate content right now. Please try again later."
 msgstr ""
 
 #: app/Controllers/Ajax/Import.php:46
@@ -3278,7 +3318,7 @@ msgid "You have no permission!"
 msgstr ""
 
 #: app/Controllers/Ajax/InlineSearchAjax.php:61
-#: app/Controllers/Ajax/InlineSearchAjax.php:139
+#: app/Controllers/Ajax/InlineSearchAjax.php:146
 msgid "Please provide all field!!"
 msgstr ""
 
@@ -3288,7 +3328,7 @@ msgstr ""
 msgid "%1$s (#%2$s &ndash; %3$s)"
 msgstr ""
 
-#: app/Controllers/Ajax/InlineSearchAjax.php:202
+#: app/Controllers/Ajax/InlineSearchAjax.php:209
 msgid "Empty listing title"
 msgstr ""
 
@@ -3297,7 +3337,7 @@ msgid "Successfully sent"
 msgstr ""
 
 #: app/Controllers/Ajax/ListingAdminAjax.php:66
-#: app/Controllers/Ajax/PublicUser.php:1833
+#: app/Controllers/Ajax/PublicUser.php:1863
 msgid "Error!!"
 msgstr ""
 
@@ -3327,6 +3367,8 @@ msgid "You are not allowed to view analytics for this listing."
 msgstr ""
 
 #: app/Controllers/Ajax/ListingAnalyticsAjax.php:57
+#: app/Controllers/Ajax/PublicUser.php:1365
+#: app/Controllers/Ajax/PublicUser.php:1491
 #: app/Services/Mcp/Abilities/ListingAbilities.php:550
 #: app/Services/Mcp/Abilities/ListingAbilities.php:615
 #: app/Services/Mcp/Abilities/ListingAbilities.php:701
@@ -3430,108 +3472,118 @@ msgid "Your listing is renewed!!"
 msgstr ""
 
 #: app/Controllers/Ajax/PublicUser.php:515
-#: app/Controllers/FormHandler.php:273
+#: app/Controllers/FormHandler.php:269
 msgid "User registration is disabled"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:556
-#: app/Controllers/FormHandler.php:329
-msgid "You have successfully registered."
+#: app/Controllers/Ajax/PublicUser.php:519
+#: app/Controllers/Ajax/PublicUser.php:590
+#: app/Controllers/Ajax/PublicUser.php:1359
+#: app/Controllers/Ajax/PublicUser.php:1486
+#: app/Controllers/Ajax/PublicUser.php:1584
+#: app/Controllers/FormHandler.php:203
+#: app/Controllers/FormHandler.php:304
+msgid "Invalid Captcha: Please try again."
 msgstr ""
 
 #: app/Controllers/Ajax/PublicUser.php:560
-#: app/Controllers/FormHandler.php:331
+#: app/Controllers/FormHandler.php:323
+msgid "You have successfully registered."
+msgstr ""
+
+#: app/Controllers/Ajax/PublicUser.php:564
+#: app/Controllers/FormHandler.php:325
 msgid "You have successfully registered on our website, Please check your email and click on the link, we sent a verification mail to verify your email address."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:622
+#: app/Controllers/Ajax/PublicUser.php:628
 msgid "You have successfully logged in."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:640
+#: app/Controllers/Ajax/PublicUser.php:646
 msgid "Unauthorized request!!"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:685
+#: app/Controllers/Ajax/PublicUser.php:691
 msgid "Settings updated successfully."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:707
+#: app/Controllers/Ajax/PublicUser.php:713
 msgid "Invalid email address."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:712
+#: app/Controllers/Ajax/PublicUser.php:718
 msgid "Sorry, that email address already exists!"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:720
+#: app/Controllers/Ajax/PublicUser.php:726
 #: app/Models/Countries.php:1022
 msgid "First name"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:721
+#: app/Controllers/Ajax/PublicUser.php:727
 #: app/Models/Countries.php:1029
 msgid "Last name"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:722
+#: app/Controllers/Ajax/PublicUser.php:728
 msgid "Display name"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:724
+#: app/Controllers/Ajax/PublicUser.php:730
 #: app/Services/FormBuilder/AvailableFields.php:431
 #: templates/listing-form/contact.php:181
 #: templates/myaccount/form-edit-account.php:165
 msgid "Telegram ID"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:726
+#: app/Controllers/Ajax/PublicUser.php:732
 msgid "Zip code"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:727
+#: app/Controllers/Ajax/PublicUser.php:733
 msgid "Biographical info"
 msgstr ""
 
 #. translators: 1: field label, 2: maximum number of characters
-#: app/Controllers/Ajax/PublicUser.php:739
+#: app/Controllers/Ajax/PublicUser.php:745
 #, php-format
 msgid "%1$s must not exceed %2$d characters."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:754
+#: app/Controllers/Ajax/PublicUser.php:760
 msgid "The password field is empty."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:759
-#: app/Controllers/FormHandler.php:300
+#: app/Controllers/Ajax/PublicUser.php:765
+#: app/Controllers/FormHandler.php:296
 msgid "The two passwords you entered don't match."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:795
+#: app/Controllers/Ajax/PublicUser.php:801
 #: templates/myaccount/form-edit-account.php:159
 msgid "Please enter a valid website URL."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:809
+#: app/Controllers/Ajax/PublicUser.php:815
 msgid "Please enter a valid phone number."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:810
+#: app/Controllers/Ajax/PublicUser.php:816
 msgid "Please enter a valid WhatsApp number."
 msgstr ""
 
 #. translators: %s: location level label, e.g. State
-#: app/Controllers/Ajax/PublicUser.php:846
+#: app/Controllers/Ajax/PublicUser.php:852
 #, php-format
 msgid "%s is required."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:925
+#: app/Controllers/Ajax/PublicUser.php:931
 msgid "Your account has been updated."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1124
+#: app/Controllers/Ajax/PublicUser.php:1130
 #: app/Controllers/Hooks/TemplateHooks.php:1195
 #: app/Controllers/Hooks/TemplateHooks.php:1228
 #: templates/listing-form/contact.php:45
@@ -3540,96 +3592,97 @@ msgstr ""
 msgid "Select location"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1345
-#: app/Controllers/Ajax/PublicUser.php:1462
-#: app/Controllers/Ajax/PublicUser.php:1554
-#: app/Controllers/FormHandler.php:203
-msgid "Invalid Captcha: Please try again."
+#: app/Controllers/Ajax/PublicUser.php:1370
+msgid "You have sent too many messages. Please try again later."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1400
-#: app/Controllers/Ajax/PublicUser.php:1492
+#: app/Controllers/Ajax/PublicUser.php:1424
+#: app/Controllers/Ajax/PublicUser.php:1522
 msgid "Your message sent successfully."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1431
+#: app/Controllers/Ajax/PublicUser.php:1455
 msgid "Successfully deleted."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1434
+#: app/Controllers/Ajax/PublicUser.php:1458
 msgid "Permission Error."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1484
+#: app/Controllers/Ajax/PublicUser.php:1493
+msgid "You have sent too many reports. Please try again later."
+msgstr ""
+
+#: app/Controllers/Ajax/PublicUser.php:1514
 msgid "Sorry! Please try again."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1513
+#: app/Controllers/Ajax/PublicUser.php:1543
 msgid "Removed from your favourites."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1518
+#: app/Controllers/Ajax/PublicUser.php:1548
 msgid "Added to your favourites list."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1526
+#: app/Controllers/Ajax/PublicUser.php:1556
 msgid "Add post id to remove"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1529
+#: app/Controllers/Ajax/PublicUser.php:1559
 msgid "Session Expired!"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1566
+#: app/Controllers/Ajax/PublicUser.php:1596
 msgid "Please agree with the terms and conditions."
 msgstr ""
 
 #. translators:  Category not selected
-#: app/Controllers/Ajax/PublicUser.php:1582
+#: app/Controllers/Ajax/PublicUser.php:1612
 #, php-format
 msgid "Category not selected. <a href=\"%s\">Click here to set category</a>"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1594
+#: app/Controllers/Ajax/PublicUser.php:1624
 msgid "Image is required. Please select an image."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1608
+#: app/Controllers/Ajax/PublicUser.php:1638
 #: app/Shortcodes/ListingForm.php:61
 msgid "Please select ad type and category"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1611
+#: app/Controllers/Ajax/PublicUser.php:1641
 #: app/Shortcodes/ListingForm.php:64
 msgid "Please select an ad type"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1615
+#: app/Controllers/Ajax/PublicUser.php:1645
 #: app/Shortcodes/ListingForm.php:68
 msgid "Please select correct type and category"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1619
+#: app/Controllers/Ajax/PublicUser.php:1649
 msgid "Category is not valid"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1623
+#: app/Controllers/Ajax/PublicUser.php:1653
 msgid "Category not selected"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1843
+#: app/Controllers/Ajax/PublicUser.php:1873
 msgid "Session Error !!"
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1906
+#: app/Controllers/Ajax/PublicUser.php:1936
 msgid "Category not selected."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1949
+#: app/Controllers/Ajax/PublicUser.php:1979
 msgid "No category found."
 msgstr ""
 
-#: app/Controllers/Ajax/PublicUser.php:1952
+#: app/Controllers/Ajax/PublicUser.php:1982
 msgid "Type is not selected."
 msgstr ""
 
@@ -3887,9 +3940,9 @@ msgstr ""
 #: app/Controllers/FormHandler.php:203
 #: app/Controllers/FormHandler.php:216
 #: app/Controllers/FormHandler.php:220
-#: app/Controllers/FormHandler.php:339
-#: app/Helpers/Functions.php:4193
-#: app/Helpers/Functions.php:4330
+#: app/Controllers/FormHandler.php:333
+#: app/Helpers/Functions.php:4411
+#: app/Helpers/Functions.php:4548
 msgid "Error:"
 msgstr ""
 
@@ -3897,20 +3950,20 @@ msgstr ""
 msgid "Username is required."
 msgstr ""
 
-#: app/Controllers/FormHandler.php:390
+#: app/Controllers/FormHandler.php:384
 msgid "Please enter your password."
 msgstr ""
 
-#: app/Controllers/FormHandler.php:394
+#: app/Controllers/FormHandler.php:388
 msgid "Passwords do not match."
 msgstr ""
 
-#: app/Controllers/Hooks/ActionHooks.php:39
-#: app/Controllers/Hooks/ActionHooks.php:49
+#: app/Controllers/Hooks/ActionHooks.php:52
+#: app/Controllers/Hooks/ActionHooks.php:62
 msgid "Need to fill all the required field."
 msgstr ""
 
-#: app/Controllers/Hooks/ActionHooks.php:97
+#: app/Controllers/Hooks/ActionHooks.php:110
 #: app/Services/FormBuilder/LocalizedString.php:108
 #: src/form-builder/backend/components/editor/elements/GoogleMapElement.jsx:103
 msgid "Don't show the Map"
@@ -3934,76 +3987,81 @@ msgid "Payment made pending confirmation."
 msgstr ""
 
 #: app/Controllers/Hooks/AppliedBothEndHooks.php:132
+#: app/Controllers/Hooks/AppliedBothEndHooks.php:136
 msgid "No pricing selected to make payment."
 msgstr ""
 
-#: app/Controllers/Hooks/AppliedBothEndHooks.php:135
+#: app/Controllers/Hooks/AppliedBothEndHooks.php:139
 msgid "No payment Gateway selected."
 msgstr ""
 
-#: app/Controllers/Hooks/AppliedBothEndHooks.php:142
+#: app/Controllers/Hooks/AppliedBothEndHooks.php:146
 msgid "No ad selected to make payment."
 msgstr ""
 
+#: app/Controllers/Hooks/AppliedBothEndHooks.php:151
+msgid "You do not have permission to promote this ad."
+msgstr ""
+
 #. translators: $1: Date created, $2 Time created
-#: app/Controllers/Hooks/Comments.php:65
+#: app/Controllers/Hooks/Comments.php:68
 #, php-format
 msgid "added on %1$s at %2$s"
 msgstr ""
 
 #. translators: %s: note author
-#: app/Controllers/Hooks/Comments.php:71
+#: app/Controllers/Hooks/Comments.php:74
 #: views/html-order-notes.php:37
 #, php-format
 msgid "by %s"
 msgstr ""
 
-#: app/Controllers/Hooks/Comments.php:75
+#: app/Controllers/Hooks/Comments.php:78
 #: views/html-order-notes.php:41
 msgid "Delete note"
 msgstr ""
 
-#: app/Controllers/Hooks/Comments.php:126
-#: app/Controllers/Hooks/Comments.php:128
+#: app/Controllers/Hooks/Comments.php:131
+#: app/Controllers/Hooks/Comments.php:133
 msgid "Ad author can't post rating."
-msgstr ""
-
-#: app/Controllers/Hooks/Comments.php:144
-#: app/Controllers/Hooks/Comments.php:146
-msgid "Only ajax can update the comment."
 msgstr ""
 
 #: app/Controllers/Hooks/Comments.php:149
 #: app/Controllers/Hooks/Comments.php:151
+msgid "Only ajax can update the comment."
+msgstr ""
+
+#: app/Controllers/Hooks/Comments.php:154
+#: app/Controllers/Hooks/Comments.php:156
 msgid "You have already a review."
 msgstr ""
 
-#: app/Controllers/Hooks/Comments.php:170
-#: app/Controllers/Hooks/Comments.php:172
+#: app/Controllers/Hooks/Comments.php:175
+#: app/Controllers/Hooks/Comments.php:177
 msgid "Please rate the listing."
 msgstr ""
 
-#: app/Controllers/Hooks/Comments.php:189
-#: app/Controllers/Hooks/Comments.php:191
+#: app/Controllers/Hooks/Comments.php:194
+#: app/Controllers/Hooks/Comments.php:196
 msgid "Please add the review title."
 msgstr ""
 
 #. translators:  maxLimit
-#: app/Controllers/Hooks/FilterHooks.php:166
+#: app/Controllers/Hooks/FilterHooks.php:205
 #, php-format
 msgid "Pasting this exceeds the maximum allowed number of %s characters for the input."
 msgstr ""
 
-#: app/Controllers/Hooks/FilterHooks.php:196
+#: app/Controllers/Hooks/FilterHooks.php:235
 msgid "CL Full Width"
 msgstr ""
 
-#: app/Controllers/Hooks/FilterHooks.php:455
+#: app/Controllers/Hooks/FilterHooks.php:494
 #, php-format
 msgid "Password must be at least %1$d characters with uppercase, lowercase, digit and special character. Missing: %2$s."
 msgstr ""
 
-#: app/Controllers/Hooks/FilterHooks.php:557
+#: app/Controllers/Hooks/FilterHooks.php:596
 #: templates/myaccount/form-registration.php:26
 msgid "Registration"
 msgstr ""
@@ -4024,12 +4082,12 @@ msgid "Select"
 msgstr ""
 
 #: app/Controllers/Hooks/TemplateHooks.php:363
-#: app/Helpers/Functions.php:1656
+#: app/Helpers/Functions.php:1759
 msgid "More"
 msgstr ""
 
 #: app/Controllers/Hooks/TemplateHooks.php:364
-#: app/Helpers/Functions.php:1657
+#: app/Helpers/Functions.php:1760
 msgid "Less"
 msgstr ""
 
@@ -4277,47 +4335,47 @@ msgstr ""
 msgid "Page %d"
 msgstr ""
 
-#: app/Controllers/Query.php:1348
+#: app/Controllers/Query.php:1352
 msgid "Promote your ad"
 msgstr ""
 
-#: app/Controllers/Query.php:1351
+#: app/Controllers/Query.php:1355
 msgid "Order received"
 msgstr ""
 
-#: app/Controllers/Query.php:1354
+#: app/Controllers/Query.php:1358
 msgid "Order failed"
 msgstr ""
 
-#: app/Controllers/Query.php:1357
+#: app/Controllers/Query.php:1361
 msgid "Payments Orders"
 msgstr ""
 
-#: app/Controllers/Query.php:1360
-#: app/Helpers/Functions.php:3616
+#: app/Controllers/Query.php:1364
+#: app/Helpers/Functions.php:3804
 #: app/Resources/Options.php:1763
 #: views/settings/advanced-settings.php:101
 msgid "My Listings"
 msgstr ""
 
-#: app/Controllers/Query.php:1363
+#: app/Controllers/Query.php:1367
 msgid "My Favourites Listings"
 msgstr ""
 
-#: app/Controllers/Query.php:1366
+#: app/Controllers/Query.php:1370
 #: app/Services/FormBuilder/AvailableFields.php:1389
 msgid "Chat"
 msgstr ""
 
-#: app/Controllers/Query.php:1369
+#: app/Controllers/Query.php:1373
 msgid "Account details"
 msgstr ""
 
-#: app/Controllers/Query.php:1372
+#: app/Controllers/Query.php:1376
 msgid "Verify your account"
 msgstr ""
 
-#: app/Controllers/Query.php:1375
+#: app/Controllers/Query.php:1379
 msgid "Lost password"
 msgstr ""
 
@@ -4887,70 +4945,97 @@ msgstr ""
 msgid "Aborting, Order #%d is already complete."
 msgstr ""
 
-#: app/Gateways/Paypal/GatewayPaypal.php:642
+#: app/Gateways/Paypal/GatewayPaypal.php:647
 msgid "IPN payment completed"
 msgstr ""
 
-#: app/Gateways/Paypal/GatewayPaypal.php:647
+#: app/Gateways/Paypal/GatewayPaypal.php:652
 msgid "Payment authorized. Change payment status to processing or complete to capture funds."
 msgstr ""
 
 #. translators: Pending reason
-#: app/Gateways/Paypal/GatewayPaypal.php:651
+#: app/Gateways/Paypal/GatewayPaypal.php:656
 #, php-format
 msgid "Payment pending (%s)."
 msgstr ""
 
 #. translators: status
-#: app/Gateways/Paypal/GatewayPaypal.php:675
+#: app/Gateways/Paypal/GatewayPaypal.php:680
 #, php-format
 msgid "Payment %s via IPN."
 msgstr ""
 
 #. translators: %s: order link.
-#: app/Gateways/Paypal/GatewayPaypal.php:719
+#: app/Gateways/Paypal/GatewayPaypal.php:724
 #, php-format
 msgid "Payment for cancelled order %s received"
 msgstr ""
 
 #. translators: %s: order ID.
-#: app/Gateways/Paypal/GatewayPaypal.php:722
+#: app/Gateways/Paypal/GatewayPaypal.php:727
 #, php-format
 msgid "Order #%s has been marked paid by PayPal IPN, but was previously cancelled. Admin handling required."
 msgstr ""
 
+#: app/Gateways/Paypal/GatewayPaypal.php:739
+#, php-format
+msgid "Payment for order %s reversed"
+msgstr ""
+
+#: app/Gateways/Paypal/GatewayPaypal.php:749
+#, php-format
+msgid "Payment for order %s refunded"
+msgstr ""
+
+#: app/Gateways/Paypal/GatewayPaypal.php:759
+#, php-format
+msgid "Reversal cancelled for order %s"
+msgstr ""
+
+#. translators: 1: PayPal payment status, 2: reason code
+#: app/Gateways/Paypal/GatewayPaypal.php:771
+#, php-format
+msgid "PayPal IPN: payment %1$s (%2$s). Please review this order."
+msgstr ""
+
+#. translators: 1: order link, 2: reason code
+#: app/Gateways/Paypal/GatewayPaypal.php:775
+#, php-format
+msgid "Order %1$s was updated by PayPal IPN (reason: %2$s). Please review it."
+msgstr ""
+
 #. translators: Currency code
-#: app/Gateways/Paypal/GatewayPaypal.php:788
+#: app/Gateways/Paypal/GatewayPaypal.php:841
 #, php-format
 msgid "Validation error: PayPal currencies do not match (code %s)."
 msgstr ""
 
 #. translators: Amount
-#: app/Gateways/Paypal/GatewayPaypal.php:807
+#: app/Gateways/Paypal/GatewayPaypal.php:860
 #, php-format
 msgid "Validation error: PayPal amounts do not match (gross %s)."
 msgstr ""
 
 #. translators: Email address
-#: app/Gateways/Paypal/GatewayPaypal.php:827
+#: app/Gateways/Paypal/GatewayPaypal.php:880
 #, php-format
 msgid "Validation error: PayPal IPN response from a different email address (%s)."
 msgstr ""
 
 #. translators: Error reason
-#: app/Gateways/Paypal/GatewayPaypal.php:885
+#: app/Gateways/Paypal/GatewayPaypal.php:938
 #, php-format
 msgid "Payment could not captured: %s"
 msgstr ""
 
 #. translators: 1: payment via, 2: transaction ID
-#: app/Gateways/Paypal/GatewayPaypal.php:897
+#: app/Gateways/Paypal/GatewayPaypal.php:950
 #, php-format
 msgid "Payment of %1$s was captured - Auth ID: %2$s, Transaction ID: %3$s"
 msgstr ""
 
 #. translators: 1: Auth ID, 2: Status
-#: app/Gateways/Paypal/GatewayPaypal.php:904
+#: app/Gateways/Paypal/GatewayPaypal.php:957
 #, php-format
 msgid "Payment could not captured - Auth ID: %1$s, Status: %2$s"
 msgstr ""
@@ -4990,18 +5075,18 @@ msgid "All cache has been removed."
 msgstr ""
 
 #. translators: 1: price from 2: price to
-#: app/Helpers/Functions.php:802
+#: app/Helpers/Functions.php:821
 #, php-format
 msgctxt "Price range: from-to"
 msgid "<div class=\"rtcl-price-range\">%1$s <span class=\"sep\">&ndash;</span> %2$s</div>"
 msgstr ""
 
-#: app/Helpers/Functions.php:1527
+#: app/Helpers/Functions.php:1630
 #: app/Widgets/Filter.php:342
 msgid "Show More"
 msgstr ""
 
-#: app/Helpers/Functions.php:1919
+#: app/Helpers/Functions.php:2106
 #: app/Helpers/Text.php:111
 #: app/Services/FormBuilder/LocalizedString.php:52
 #: templates/listing-form/category.php:56
@@ -5011,115 +5096,115 @@ msgstr ""
 msgid "Select a category"
 msgstr ""
 
-#: app/Helpers/Functions.php:2055
+#: app/Helpers/Functions.php:2242
 msgid "Select a sub-category"
 msgstr ""
 
-#: app/Helpers/Functions.php:2401
+#: app/Helpers/Functions.php:2588
 msgid "Select an Option"
 msgstr ""
 
 #. translators:  Human read able time
 #. translators: Human read able time.
-#: app/Helpers/Functions.php:3311
+#: app/Helpers/Functions.php:3498
 #: app/Models/Listing.php:934
 #, php-format
 msgid "%s ago"
 msgstr ""
 
-#: app/Helpers/Functions.php:3615
+#: app/Helpers/Functions.php:3803
 msgid "Dashboard"
 msgstr ""
 
-#: app/Helpers/Functions.php:3617
+#: app/Helpers/Functions.php:3805
 #: app/Resources/Options.php:1768
 #: views/settings/advanced-settings.php:106
 msgid "Favourites"
 msgstr ""
 
-#: app/Helpers/Functions.php:3619
+#: app/Helpers/Functions.php:3807
 #: templates/myaccount/form-edit-account.php:38
 msgid "Account Details"
 msgstr ""
 
-#: app/Helpers/Functions.php:3620
+#: app/Helpers/Functions.php:3808
 #: app/Resources/Options.php:1783
 #: templates/myaccount/profile-settings.php:24
 msgid "Privacy Settings"
 msgstr ""
 
-#: app/Helpers/Functions.php:3621
+#: app/Helpers/Functions.php:3809
 #: app/Resources/Options.php:1793
 #: views/settings/advanced-settings.php:126
 msgid "Logout"
 msgstr ""
 
-#: app/Helpers/Functions.php:3622
+#: app/Helpers/Functions.php:3810
 msgid "Add Listing"
 msgstr ""
 
 #. translators: %s template
-#: app/Helpers/Functions.php:3789
+#: app/Helpers/Functions.php:3977
 #, php-format
 msgid "%s does not exist."
 msgstr ""
 
-#: app/Helpers/Functions.php:4007
-#: app/Helpers/Functions.php:4030
-#: app/Helpers/Functions.php:4042
-#: app/Helpers/Functions.php:4065
-#: app/Helpers/Functions.php:4080
-#: app/Helpers/Functions.php:4105
+#: app/Helpers/Functions.php:4225
+#: app/Helpers/Functions.php:4248
+#: app/Helpers/Functions.php:4260
+#: app/Helpers/Functions.php:4283
+#: app/Helpers/Functions.php:4298
+#: app/Helpers/Functions.php:4323
 msgid "This function should not be called before rtcl_init."
 msgstr ""
 
-#: app/Helpers/Functions.php:4243
+#: app/Helpers/Functions.php:4461
 msgid "Please provide a valid email address."
 msgstr ""
 
-#: app/Helpers/Functions.php:4248
+#: app/Helpers/Functions.php:4466
 msgid "An account is already registered with your email address. Please log in."
 msgstr ""
 
-#: app/Helpers/Functions.php:4259
+#: app/Helpers/Functions.php:4477
 msgid "Please enter a valid account username."
 msgstr ""
 
-#: app/Helpers/Functions.php:4264
+#: app/Helpers/Functions.php:4482
 msgid "An account is already registered with that username. Please choose another."
 msgstr ""
 
-#: app/Helpers/Functions.php:4269
+#: app/Helpers/Functions.php:4487
 msgid "Please enter your first name."
 msgstr ""
 
-#: app/Helpers/Functions.php:4272
+#: app/Helpers/Functions.php:4490
 msgid "Please enter your last name."
 msgstr ""
 
-#: app/Helpers/Functions.php:4277
+#: app/Helpers/Functions.php:4495
 msgid "Please enter your phone."
 msgstr ""
 
-#: app/Helpers/Functions.php:4281
+#: app/Helpers/Functions.php:4499
 msgid "An account is already registered with your phone number. Please log in."
 msgstr ""
 
-#: app/Helpers/Functions.php:4286
+#: app/Helpers/Functions.php:4504
 msgid "Please select user type option."
 msgstr ""
 
-#: app/Helpers/Functions.php:4297
+#: app/Helpers/Functions.php:4515
 msgid "Please enter an account password."
 msgstr ""
 
-#: app/Helpers/Functions.php:4331
+#: app/Helpers/Functions.php:4549
 msgid "Couldn&#8217;t register you&hellip; please contact us if you continue to have problems."
 msgstr ""
 
 #. translators: 1: rating 2: rating count
-#: app/Helpers/Functions.php:4919
-#: app/Helpers/Functions.php:4947
+#: app/Helpers/Functions.php:5267
+#: app/Helpers/Functions.php:5295
 #, php-format
 msgid "Rated %1$s out of 5 based on %2$s customer rating"
 msgid_plural "Rated %1$s out of 5 based on %2$s customer ratings"
@@ -5127,80 +5212,80 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: rating
-#: app/Helpers/Functions.php:4927
+#: app/Helpers/Functions.php:5275
 #, php-format
 msgid "Rated %s out of 5"
 msgstr ""
 
-#: app/Helpers/Functions.php:5466
+#: app/Helpers/Functions.php:5814
 msgid "M j, Y @ H:i"
 msgstr ""
 
-#: app/Helpers/Functions.php:5482
+#: app/Helpers/Functions.php:5830
 #: app/Resources/Options.php:5382
 #: app/Services/FormBuilder/LocalizedString.php:139
 msgid "Month"
 msgstr ""
 
 #. translators: 1: month number (01, 02, etc.), 2: month abbreviation
-#: app/Helpers/Functions.php:5489
+#: app/Helpers/Functions.php:5837
 #, php-format
 msgid "%1$s-%2$s"
 msgstr ""
 
-#: app/Helpers/Functions.php:5493
+#: app/Helpers/Functions.php:5841
 #: app/Resources/Options.php:5390
 msgid "Day"
 msgstr ""
 
-#: app/Helpers/Functions.php:5495
+#: app/Helpers/Functions.php:5843
 #: app/Resources/Options.php:5378
 #: app/Services/FormBuilder/LocalizedString.php:140
 msgid "Year"
 msgstr ""
 
-#: app/Helpers/Functions.php:5497
+#: app/Helpers/Functions.php:5845
 #: app/Resources/Options.php:5394
 msgid "Hour"
 msgstr ""
 
-#: app/Helpers/Functions.php:5499
+#: app/Helpers/Functions.php:5847
 msgid "Minute"
 msgstr ""
 
-#: app/Helpers/Functions.php:5503
+#: app/Helpers/Functions.php:5851
 #, php-format
 msgid "Expired on: <b>%1$s</b>"
 msgstr ""
 
-#: app/Helpers/Functions.php:5509
+#: app/Helpers/Functions.php:5857
 msgid "Edit date and time"
 msgstr ""
 
-#: app/Helpers/Functions.php:5512
+#: app/Helpers/Functions.php:5860
 msgid "Date and time"
 msgstr ""
 
-#: app/Helpers/Functions.php:5539
+#: app/Helpers/Functions.php:5887
 #: app/Services/FormBuilder/LocalizedString.php:136
 msgid "OK"
 msgstr ""
 
-#: app/Helpers/Functions.php:5653
-#: app/Helpers/Functions.php:5654
+#: app/Helpers/Functions.php:6001
+#: app/Helpers/Functions.php:6002
 msgid "Select a country / region&hellip;"
 msgstr ""
 
-#: app/Helpers/Functions.php:5663
-#: app/Helpers/Functions.php:5664
+#: app/Helpers/Functions.php:6011
+#: app/Helpers/Functions.php:6012
 msgid "Update country / region"
 msgstr ""
 
-#: app/Helpers/Functions.php:5748
+#: app/Helpers/Functions.php:6096
 msgid "Choose an option"
 msgstr ""
 
-#: app/Helpers/Functions.php:6826
+#: app/Helpers/Functions.php:7174
 msgid "Location search is temporarily unavailable. Please wait a moment and try again."
 msgstr ""
 
@@ -5657,7 +5742,7 @@ msgstr ""
 msgid "Author"
 msgstr ""
 
-#: app/Models/Listing.php:1465
+#: app/Models/Listing.php:1468
 msgid "Free!"
 msgstr ""
 
@@ -5814,44 +5899,44 @@ msgstr ""
 
 #: app/Models/RtclLicense.php:164
 #: app/Models/RtclLicense.php:199
-#: app/Models/RtclLicense.php:253
-#: app/Models/RtclLicense.php:289
-#: app/Models/RtclLicense.php:322
+#: app/Models/RtclLicense.php:260
+#: app/Models/RtclLicense.php:295
+#: app/Models/RtclLicense.php:328
 msgid "An error occurred, please try again."
 msgstr ""
 
 #. translators: Expiration date.
 #. translators: License expired date
 #: app/Models/RtclLicense.php:173
-#: app/Models/RtclLicense.php:262
+#: app/Models/RtclLicense.php:268
 #, php-format
 msgid "Your license key expired on %s."
 msgstr ""
 
 #: app/Models/RtclLicense.php:181
-#: app/Models/RtclLicense.php:270
+#: app/Models/RtclLicense.php:276
 msgid "Your license key has been disabled."
 msgstr ""
 
 #: app/Models/RtclLicense.php:184
-#: app/Models/RtclLicense.php:273
+#: app/Models/RtclLicense.php:279
 msgid "Invalid license."
 msgstr ""
 
 #: app/Models/RtclLicense.php:188
-#: app/Models/RtclLicense.php:277
+#: app/Models/RtclLicense.php:283
 msgid "Your license is not active for this URL."
 msgstr ""
 
 #. translators: License key for item.
 #: app/Models/RtclLicense.php:192
-#: app/Models/RtclLicense.php:282
+#: app/Models/RtclLicense.php:288
 #, php-format
 msgid "This appears to be an invalid license key for %s."
 msgstr ""
 
 #: app/Models/RtclLicense.php:196
-#: app/Models/RtclLicense.php:286
+#: app/Models/RtclLicense.php:292
 msgid "Your license key has reached its activation limit."
 msgstr ""
 
@@ -5863,106 +5948,114 @@ msgstr ""
 msgid "Error to activation license"
 msgstr ""
 
-#: app/Models/RtclLicense.php:297
+#: app/Models/RtclLicense.php:228
+msgid "You do not have permission to manage licenses."
+msgstr ""
+
+#: app/Models/RtclLicense.php:231
+msgid "Session expired. Please reload the page and try again."
+msgstr ""
+
+#: app/Models/RtclLicense.php:303
 msgid "License successfully activated"
 msgstr ""
 
-#: app/Models/RtclLicense.php:328
+#: app/Models/RtclLicense.php:334
 msgid "License successfully deactivated"
 msgstr ""
 
-#: app/Models/RtclLicense.php:350
+#: app/Models/RtclLicense.php:356
 msgid "License check failed."
 msgstr ""
 
-#: app/Models/RtclLicense.php:369
+#: app/Models/RtclLicense.php:375
 msgid "Renew?"
 msgstr ""
 
-#: app/Models/RtclLicense.php:380
+#: app/Models/RtclLicense.php:386
 msgid "License key is active."
 msgstr ""
 
-#: app/Models/RtclLicense.php:382
+#: app/Models/RtclLicense.php:388
 msgid "License type: lifetime."
 msgstr ""
 
-#: app/Models/RtclLicense.php:382
+#: app/Models/RtclLicense.php:388
 #, php-format
 msgid "License valid until %s."
 msgstr ""
 
-#: app/Models/RtclLicense.php:384
+#: app/Models/RtclLicense.php:390
 #, php-format
 msgid "You have %1$s / %2$s sites activated."
 msgstr ""
 
-#: app/Models/RtclLicense.php:389
+#: app/Models/RtclLicense.php:395
 #, php-format
 msgid "License key expired %s."
 msgstr ""
 
-#: app/Models/RtclLicense.php:391
+#: app/Models/RtclLicense.php:397
 msgid "License key has expired."
 msgstr ""
 
-#: app/Models/RtclLicense.php:397
+#: app/Models/RtclLicense.php:403
 msgid "License keys do not match."
 msgstr ""
 
-#: app/Models/RtclLicense.php:399
+#: app/Models/RtclLicense.php:405
 msgid "License is inactive."
 msgstr ""
 
-#: app/Models/RtclLicense.php:401
+#: app/Models/RtclLicense.php:407
 msgid "License key is disabled."
 msgstr ""
 
-#: app/Models/RtclLicense.php:403
+#: app/Models/RtclLicense.php:409
 msgid "Site is inactive."
 msgstr ""
 
-#: app/Models/RtclLicense.php:405
+#: app/Models/RtclLicense.php:411
 msgid "License status is unknown."
 msgstr ""
 
-#: app/Models/RtclLicense.php:444
+#: app/Models/RtclLicense.php:450
 msgid "Deactivate License"
 msgstr ""
 
-#: app/Models/RtclLicense.php:445
+#: app/Models/RtclLicense.php:451
 msgid "Activate License"
 msgstr ""
 
-#: app/Models/RtclLicense.php:576
-#: app/Models/RtclLicense.php:588
+#: app/Models/RtclLicense.php:582
+#: app/Models/RtclLicense.php:594
 msgid "Please enter valid license key for automatic updates."
 msgstr ""
 
-#: app/Models/RtclLicense.php:577
-#: app/Models/RtclLicense.php:589
+#: app/Models/RtclLicense.php:583
+#: app/Models/RtclLicense.php:595
 #: views/settings/misc-map-settings.php:37
 #: views/settings/misc-settings.php:40
 msgid "Click here"
 msgstr ""
 
 #. translators: Version quality. 1: version number, 2: version number. 3: version number 4: detail link
-#: app/Models/RtclLicense.php:676
+#: app/Models/RtclLicense.php:682
 #, php-format
 msgid "There is a new version of %1$s available. %2$sView version %3$s details%4$s."
 msgstr ""
 
 #. translators: Version quality. 1: version number, 2: version number. 3: version number 4: detail link  5: Update link, 6: link
-#: app/Models/RtclLicense.php:685
+#: app/Models/RtclLicense.php:691
 #, php-format
 msgid "There is a new version of %1$s available. %2$sView version %3$s details%4$s or %5$supdate now%6$s."
 msgstr ""
 
-#: app/Models/RtclLicense.php:873
+#: app/Models/RtclLicense.php:879
 msgid "You do not have permission to install plugin updates"
 msgstr ""
 
-#: app/Models/RtclLicense.php:874
+#: app/Models/RtclLicense.php:880
 msgid "Error"
 msgstr ""
 

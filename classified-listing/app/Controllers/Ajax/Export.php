@@ -53,20 +53,20 @@ class Export {
 
 		$export_types = [ 'categories', 'locations', 'types', 'settings' ];
 
-		$download_path = RTCL_PATH . '/assets/export/';
-		$filename      = 'data_' . time() . '.json';
-
-		self::export_as_json( $download_path, $export_types, $filename );
-
+		// The export holds settings secrets (gateway and API keys), so it is sent straight to the
+		// admin's browser instead of being written to a publicly reachable file.
 		$data = [
-			'path'         => rtcl()->get_assets_uri( '/export/' . $filename ),
-			'file_name'    => $filename,
+			'content'      => wp_json_encode( self::get_export_data( $export_types ) ),
+			'file_name'    => 'data_' . time() . '.json',
 			'export_types' => $export_types,
 		];
 
 		wp_send_json_success( $data );
 	}
 
+	/**
+	 * Writes the export to a file. Kept for backward compatibility; the admin export no longer uses it.
+	 */
 	public static function export_as_json( $download_path, $export_types, $filename ) {
 		global $wp_filesystem;
 
@@ -75,6 +75,22 @@ class Export {
 			WP_Filesystem();
 		}
 
+		if ( ! is_dir( $download_path ) ) {
+			mkdir( $download_path );
+		}
+		$wp_filesystem->put_contents( $download_path . $filename, wp_json_encode( self::get_export_data( $export_types ) ) );
+
+		return true;
+	}
+
+	/**
+	 * Builds the categories / locations / types / settings export.
+	 *
+	 * @param array $export_types Types to include.
+	 *
+	 * @return array
+	 */
+	public static function get_export_data( $export_types ) {
 		$results = [];
 
 		if ( in_array( 'categories', $export_types ) ) {
@@ -240,14 +256,7 @@ class Export {
 			$results['settings'] = $settings_data;
 		}
 
-		$results = json_encode( $results );
-
-		if ( ! is_dir( $download_path ) ) {
-			mkdir( $download_path );
-		}
-		$wp_filesystem->put_contents( $download_path . $filename, $results );
-
-		return true;
+		return $results;
 	}
 
 	public static function rtcl_listings_export() {
@@ -454,7 +463,7 @@ class Export {
 	public static function export_as_csv( $data, $filename = "rtcl-listings.csv", $delimiter = "," ) {
 		$f = fopen( 'php://memory', 'w' );
 		foreach ( $data as $line ) {
-			fputcsv( $f, $line, $delimiter );
+			fputcsv( $f, array_map( [ Functions::class, 'csv_escape_cell' ], (array) $line ), $delimiter );
 		}
 		fseek( $f, 0 );
 		header( 'Content-Type: text/csv' );

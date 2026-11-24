@@ -135,7 +135,7 @@ class FormAwareListingService {
 		$postarr = [
 			'post_type'    => rtcl()->post_type,
 			'post_title'   => sanitize_text_field( $data['title'] ?? '' ),
-			'post_content' => wp_kses_post( $data['description'] ?? '' ),
+			'post_content' => \Rtcl\Helpers\Functions::sanitize_user_html( wp_kses_post( $data['description'] ?? '' ) ),
 			'post_excerpt' => sanitize_textarea_field( $data['excerpt'] ?? '' ),
 			'post_status'  => $this->resolveStatus( $data['status'] ?? '' ),
 			'post_author'  => get_current_user_id(),
@@ -576,7 +576,7 @@ class FormAwareListingService {
 			$postarr['post_title'] = sanitize_text_field( $data['title'] );
 		}
 		if ( isset( $data['description'] ) ) {
-			$postarr['post_content'] = wp_kses_post( $data['description'] );
+			$postarr['post_content'] = \Rtcl\Helpers\Functions::sanitize_user_html( wp_kses_post( $data['description'] ) );
 		}
 		if ( isset( $data['excerpt'] ) ) {
 			$postarr['post_excerpt'] = sanitize_textarea_field( $data['excerpt'] );

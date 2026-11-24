@@ -633,7 +633,12 @@ class GatewayPaypal extends PaymentGateway {
 		$this->validate_receiver_email( $payment, $posted['receiver_email'] );
 		$this->save_paypal_meta_data( $payment, $posted );
 
-		if ( 'completed' === $posted['payment_status'] || 'pending' === $posted['payment_status'] ) {
+		/**
+		 * Whether a PayPal "Pending" payment (eCheck, review, unclaimed currency...) completes the order straight away.
+		 * When false the order is put on hold and completes on PayPal's later "Completed" IPN, once funds actually clear.
+		 */
+		$complete_pending = (bool) apply_filters( 'rtcl_paypal_complete_pending_payment', false, $payment, $posted );
+		if ( 'completed' === $posted['payment_status'] || ( 'pending' === $posted['payment_status'] && $complete_pending ) ) {
 			if ( $payment->has_status( 'cancelled' ) ) {
 				$this->payment_status_paid_cancelled_payment( $payment, $posted );
 			}
@@ -641,14 +646,14 @@ class GatewayPaypal extends PaymentGateway {
 			$this->payment_complete( $payment,
 				! empty( $posted['txn_id'] ) ? Functions::clean( $posted['txn_id'] ) : esc_html__( 'IPN payment completed', 'classified-listing' ) );
 		} else {
-			if ( 'authorization' === $posted['pending_reason'] ) {
+			if ( isset( $posted['pending_reason'] ) && 'authorization' === $posted['pending_reason'] ) {
 				$log->info( 'Aborting, Order #' . $payment->get_id() . ' is Authorization.' );
 				$this->payment_on_hold( $payment,
 					esc_html__( 'Payment authorized. Change payment status to processing or complete to capture funds.', 'classified-listing' ) );
 			} else {
 				$log->info( 'Aborting, Order #' . $payment->get_id() . ' is else Authorization.' );
 				/* translators: Pending reason */
-				$this->payment_on_hold( $payment, sprintf( __( 'Payment pending (%s).', 'classified-listing' ), $posted['pending_reason'] ) );
+				$this->payment_on_hold( $payment, sprintf( __( 'Payment pending (%s).', 'classified-listing' ), isset( $posted['pending_reason'] ) ? Functions::clean( $posted['pending_reason'] ) : '' ) );
 			}
 		}
 	}
@@ -721,6 +726,54 @@ class GatewayPaypal extends PaymentGateway {
 			/* translators: %s: order ID. */
 			sprintf( __( 'Order #%s has been marked paid by PayPal IPN, but was previously cancelled. Admin handling required.', 'classified-listing' ),
 				$payment->get_order_number() )
+		);
+	}
+
+	/**
+	 * A completed payment was reversed (e.g. chargeback). Records it and alerts the admin; the status is left for the admin to decide.
+	 *
+	 * @param Payment $payment Payment Object
+	 * @param array   $posted  Posted Data
+	 */
+	protected function payment_status_reversed( $payment, $posted ) {
+		$this->notify_payment_reversal( $payment, $posted, __( 'Payment for order %s reversed', 'classified-listing' ) );
+	}
+
+	/**
+	 * A payment was refunded in PayPal. Records it and alerts the admin.
+	 *
+	 * @param Payment $payment Payment Object
+	 * @param array   $posted  Posted Data
+	 */
+	protected function payment_status_refunded( $payment, $posted ) {
+		$this->notify_payment_reversal( $payment, $posted, __( 'Payment for order %s refunded', 'classified-listing' ) );
+	}
+
+	/**
+	 * A reversal was cancelled in the merchant's favour.
+	 *
+	 * @param Payment $payment Payment Object
+	 * @param array   $posted  Posted Data
+	 */
+	protected function payment_status_canceled_reversal( $payment, $posted ) {
+		$this->notify_payment_reversal( $payment, $posted, __( 'Reversal cancelled for order %s', 'classified-listing' ) );
+	}
+
+	/**
+	 * @param Payment $payment Payment Object
+	 * @param array   $posted  Posted Data
+	 * @param string  $subject Subject with an order placeholder.
+	 */
+	private function notify_payment_reversal( $payment, $posted, $subject ) {
+		$status = isset( $posted['payment_status'] ) ? Functions::clean( $posted['payment_status'] ) : '';
+		$reason = isset( $posted['reason_code'] ) ? Functions::clean( $posted['reason_code'] ) : '';
+		/* translators: 1: PayPal payment status, 2: reason code */
+		$payment->add_note( sprintf( __( 'PayPal IPN: payment %1$s (%2$s). Please review this order.', 'classified-listing' ), $status, $reason ) );
+		$this->send_ipn_email_notification(
+			sprintf( $subject, $payment->get_order_number() ),
+			/* translators: 1: order link, 2: reason code */
+			sprintf( __( 'Order %1$s was updated by PayPal IPN (reason: %2$s). Please review it.', 'classified-listing' ),
+				'<a class="link" href="' . esc_url( $payment->get_edit_order_url() ) . '">' . esc_html( $payment->get_order_number() ) . '</a>', esc_html( $reason ) )
 		);
 	}
 

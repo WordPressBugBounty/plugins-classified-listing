@@ -44,7 +44,7 @@ class AIImageController {
 		$attach_id = absint( Functions::request( "attach_id" ) );
 		$attach    = get_post( $attach_id );
 
-		if ( $attach->post_parent != $post_id ) {
+		if ( ! $attach || $attach->post_parent != $post_id ) {
 			wp_send_json_error( [
 				"error" => __( "Incorrect Post or Attachment ID.", "classified-listing" ),
 			] );
@@ -53,7 +53,7 @@ class AIImageController {
 		Filters::beforeUpload();
 
 		// you can use WP's wp_handle_upload() function:
-		$status = wp_handle_upload( $_FILES['image'], [ 'test_form' => false ] );
+		$status = wp_handle_upload( $_FILES['image'], [ 'test_form' => false, 'mimes' => Functions::get_image_upload_mimes() ] );
 
 		// Get the path to the upload directory.
 		$wp_upload_dir = wp_upload_dir();
@@ -112,7 +112,9 @@ class AIImageController {
 		register_rest_route( 'rtcl/v1', '/ai/image/edits', [
 			'methods'             => 'POST',
 			'callback'            => [ $this, 'process_enhancement' ],
-			'permission_callback' => '__return_true',
+			'permission_callback' => function () {
+				return current_user_can( 'upload_files' );
+			},
 		] );
 	}
 
@@ -126,17 +128,36 @@ class AIImageController {
 			return new WP_Error( 'permission_denied', 'You do not have permission to perform this action.', [ 'status' => 401 ] );
 		}
 
+		// Same switch that shows the enhancer in the listing form.
+		if ( ! Functions::is_image_enhancement_enabled() ) {
+			return new WP_Error( 'feature_disabled', esc_html__( 'AI image enhancement is disabled.', 'classified-listing' ), [ 'status' => 403 ] );
+		}
+
 		$params = $request->get_json_params();
 
-		if ( empty( $params['image_base64'] ) || empty( $params['mime_type'] ) ) {
+		if ( empty( $params['image_base64'] ) || empty( $params['mime_type'] ) || ! is_string( $params['image_base64'] ) || ! is_string( $params['mime_type'] ) ) {
 			return new WP_Error( 'invalid_request', 'No image data provided.', [ 'status' => 401 ] );
+		}
+
+		if ( ! in_array( strtolower( $params['mime_type'] ), (array) apply_filters( 'rtcl_ai_image_allowed_mime_types', [ 'image/jpeg', 'image/jpg', 'image/png', 'image/webp' ] ), true ) ) {
+			return new WP_Error( 'invalid_request', esc_html__( 'Unsupported image type.', 'classified-listing' ), [ 'status' => 400 ] );
+		}
+
+		// Base64 is ~4/3 of the file size; default cap is about 15 MB of image data.
+		if ( strlen( $params['image_base64'] ) > absint( apply_filters( 'rtcl_ai_image_max_base64_length', 20 * MB_IN_BYTES ) ) ) {
+			return new WP_Error( 'invalid_request', esc_html__( 'Image is too large.', 'classified-listing' ), [ 'status' => 413 ] );
+		}
+
+		// Each request is a paid Gemini call.
+		if ( Functions::is_rate_limited( 'ai_image_edit', apply_filters( 'rtcl_ai_image_rate_limit', 30 ), HOUR_IN_SECONDS, 'user_' . get_current_user_id() ) ) {
+			return new WP_Error( 'rate_limited', esc_html__( 'Too many image requests. Please try again later.', 'classified-listing' ), [ 'status' => 429 ] );
 		}
 
 		$image_base64 = sanitize_text_field( $params['image_base64'] );
 		$mime_type    = sanitize_text_field( $params['mime_type'] );
-		$feature      = sanitize_text_field( $params['feature'] );
-		$options      = $params['options'] ?? [];
-		$prompt       = $params['prompt'] ? sanitize_text_field( $params['prompt'] ) : '';
+		$feature      = isset( $params['feature'] ) && is_string( $params['feature'] ) ? sanitize_text_field( $params['feature'] ) : '';
+		$options      = isset( $params['options'] ) && is_array( $params['options'] ) ? $params['options'] : [];
+		$prompt       = ! empty( $params['prompt'] ) && is_string( $params['prompt'] ) ? mb_substr( sanitize_text_field( $params['prompt'] ), 0, 1000 ) : '';
 
 		if ( ! $feature ) {
 			return new WP_Error( 'invalid_request', 'Missing image feature.', [ 'status' => 400 ] );

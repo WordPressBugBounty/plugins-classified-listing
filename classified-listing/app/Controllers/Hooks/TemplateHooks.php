@@ -1170,7 +1170,7 @@ class TemplateHooks {
 							}
 							echo "<option value='" . esc_attr( $location->term_id ) . "'" . esc_attr( $slt ) . ">" .
 							     // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-							     $location->name . "</option>";
+							     esc_html( $location->name ) . "</option>";
 						}
 					} ?>
 				</select>
@@ -1204,7 +1204,7 @@ class TemplateHooks {
 							}
 							echo "<option value='" . esc_attr( $location->term_id ) . "'" . esc_attr( $slt ) . ">" .
 							     // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-							     $location->name . "</option>";
+							     esc_html( $location->name ) . "</option>";
 						}
 					} ?>
 				</select>
@@ -1236,7 +1236,7 @@ class TemplateHooks {
 							}
 							echo "<option value='" . esc_attr( $location->term_id ) . "'" . esc_attr( $slt ) . ">" .
 							     // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-							     $location->name . "</option>";
+							     esc_html( $location->name ) . "</option>";
 						}
 					} ?>
 				</select>
@@ -1675,7 +1675,7 @@ class TemplateHooks {
 	}
 
 	public static function add_phone_at_registration_form() {
-		$is_required = (boolean) apply_filters( 'rtcl_registration_phone_validation', false, '' );
+		$is_required = (bool) apply_filters( 'rtcl_registration_phone_validation', false, '' );
 		?>
 		<div class="rtcl-form-group phone-row">
 			<?php

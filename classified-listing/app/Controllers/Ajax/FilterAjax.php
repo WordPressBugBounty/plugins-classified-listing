@@ -466,6 +466,13 @@ class FilterAjax {
 			],
 		);
 
+		// Only the plugin's own taxonomies can be browsed here.
+		$allowed_taxonomies = (array) apply_filters( 'rtcl_ajax_sub_terms_allowed_taxonomies', [ rtcl()->category, rtcl()->location, rtcl()->tag ] );
+		if ( ! is_string( $args['taxonomy'] ) || ! in_array( $args['taxonomy'], $allowed_taxonomies, true ) ) {
+			wp_send_json_error( esc_html__( 'Invalid taxonomy.', 'classified-listing' ) );
+		}
+		$args['parent'] = is_scalar( $args['parent'] ) ? (int) $args['parent'] : 0;
+
 		wp_send_json_success( Functions::get_ajax_filter_sub_terms_html( $args ) );
 	}
 }

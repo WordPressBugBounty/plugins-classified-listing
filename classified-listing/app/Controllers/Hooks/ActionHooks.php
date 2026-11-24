@@ -24,6 +24,19 @@ class ActionHooks {
 		add_action( 'rtcl_listing_report_abuse_form_validation', [ __CLASS__, 'report_abuse_form_validation' ], 10, 2 );
 		// login form
 		add_action( 'rtcl_login_tab_inner_content', [ __CLASS__, 'email_login_form' ] );
+		// Load reCAPTCHA wherever a login or registration form renders (popups, widgets, theme templates).
+		add_action( 'rtcl_login_tab_inner_content', [ __CLASS__, 'enqueue_login_recaptcha' ], 1 );
+		add_action( 'rtcl_login_form', [ __CLASS__, 'enqueue_login_recaptcha' ] );
+		add_action( 'rtcl_register_form_start', [ __CLASS__, 'enqueue_registration_recaptcha' ] );
+		add_action( 'rtcl_register_form', [ __CLASS__, 'enqueue_registration_recaptcha' ] );
+	}
+
+	public static function enqueue_login_recaptcha() {
+		Functions::enqueue_recaptcha_for_form( 'login' );
+	}
+
+	public static function enqueue_registration_recaptcha() {
+		Functions::enqueue_recaptcha_for_form( 'registration' );
 	}
 
 	public static function email_login_form() {

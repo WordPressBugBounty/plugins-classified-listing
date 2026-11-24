@@ -150,7 +150,7 @@ class RtclLicense {
 				$this->api_url,
 				[
 					'timeout'   => 15,
-					'sslverify' => false,
+					'sslverify' => $this->verify_ssl(),
 					'body'      => $api_params,
 				],
 			);
@@ -223,6 +223,13 @@ class RtclLicense {
 	}
 
 	public function manage_licensing() {
+		// Licence changes are site-level admin actions: require the plugin's manage capability and a valid nonce.
+		if ( ! current_user_can( 'manage_rtcl_options' ) ) {
+			wp_send_json_error( [ 'msg' => esc_html__( 'You do not have permission to manage licenses.', 'classified-listing' ) ], 403 );
+		}
+		if ( ! wp_verify_nonce( isset( $_REQUEST[ rtcl()->nonceId ] ) ? sanitize_text_field( wp_unslash( $_REQUEST[ rtcl()->nonceId ] ) ) : '', rtcl()->nonceText ) ) {
+			wp_send_json_error( [ 'msg' => esc_html__( 'Session expired. Please reload the page and try again.', 'classified-listing' ) ], 403 );
+		}
 		$error         = true;
 		$type          = $value = $data = $message = null;
 		$settings      = Functions::get_option( 'rtcl_tools_settings' );
@@ -243,7 +250,7 @@ class RtclLicense {
 				$this->api_url,
 				[
 					'timeout'   => 15,
-					'sslverify' => false,
+					'sslverify' => $this->verify_ssl(),
 					'body'      => $api_params,
 				],
 			);
@@ -253,7 +260,6 @@ class RtclLicense {
 				$message = ( is_wp_error( $response ) && ! empty( $err ) ) ? $err : esc_html__( 'An error occurred, please try again.', 'classified-listing' );
 			} else {
 				$license_data = json_decode( wp_remote_retrieve_body( $response ) );
-				error_log( print_r( $license_data, true ) );
 				if ( false === $license_data->success ) {
 					switch ( $license_data->error ) {
 						case 'expired':
@@ -311,7 +317,7 @@ class RtclLicense {
 				$this->api_url,
 				[
 					'timeout'   => 15,
-					'sslverify' => false,
+					'sslverify' => $this->verify_ssl(),
 					'body'      => $api_params,
 				],
 			);
@@ -340,7 +346,7 @@ class RtclLicense {
 				$this->api_url,
 				[
 					'timeout'   => 15,
-					'sslverify' => false,
+					'sslverify' => $this->verify_ssl(),
 					'body'      => $api_params,
 				],
 			);
@@ -409,7 +415,7 @@ class RtclLicense {
 		$response = [
 			'status'         => ! empty( $settings[ $this->status_name ] ) && $settings[ $this->status_name ] === 'valid',
 			'msg'            => $message,
-			'license_status' => $settings[ $this->status_name ],
+			'license_status' => $settings[ $this->status_name ] ?? null,
 			'type'           => $type,
 		];
 		if ( $error ) {

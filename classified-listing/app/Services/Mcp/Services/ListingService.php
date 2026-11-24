@@ -67,7 +67,7 @@ class ListingService {
 
 		$post_arg = [
 			'post_title'   => sanitize_text_field( $data['title'] ),
-			'post_content' => isset( $data['description'] ) ? wp_kses_post( $data['description'] ) : '',
+			'post_content' => isset( $data['description'] ) ? \Rtcl\Helpers\Functions::sanitize_user_html( wp_kses_post( $data['description'] ) ) : '',
 			'post_status'  => $new_listing_status,
 			'post_type'    => rtcl()->post_type,
 			'post_author'  => get_current_user_id(),
@@ -133,7 +133,7 @@ class ListingService {
 			$post_arg['post_title'] = sanitize_text_field( $data['title'] );
 		}
 		if ( isset( $data['description'] ) ) {
-			$post_arg['post_content'] = wp_kses_post( $data['description'] );
+			$post_arg['post_content'] = \Rtcl\Helpers\Functions::sanitize_user_html( wp_kses_post( $data['description'] ) );
 		}
 
 		// Handle status change.

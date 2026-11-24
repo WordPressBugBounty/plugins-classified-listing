@@ -318,7 +318,7 @@ class GeminiClient {
 					'x-goog-api-key' => $apiKey,
 				],
 				'body'    => wp_json_encode( $body ),
-				'timeout' => 12000,
+				'timeout' => absint( apply_filters( 'rtcl_ai_image_request_timeout', 300 ) ),
 			],
 		);
 

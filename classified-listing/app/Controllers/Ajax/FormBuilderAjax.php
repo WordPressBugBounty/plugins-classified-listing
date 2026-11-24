@@ -656,7 +656,7 @@ class FormBuilderAjax {
 
 		$listingId = absint( Functions::request( "listingId" ) );
 
-		if ( ( ! $listingId || ! $listing = rtcl()->factory->get_listing( $listingId ) || ! Functions::current_user_can( 'edit_' . rtcl()->post_type, $listingId ) ) || ( ! is_user_logged_in() && ! Functions::is_enable_post_for_unregister() ) ) {
+		if ( ( ! $listingId || ! ( $listing = rtcl()->factory->get_listing( $listingId ) ) || ! Functions::current_user_can( 'edit_' . rtcl()->post_type, $listingId ) ) || ( ! is_user_logged_in() && ! Functions::is_enable_post_for_unregister() ) ) {
 			wp_send_json_error( __( 'You do not have sufficient permissions.', 'classified-listing' ) );
 
 			return;
@@ -688,12 +688,24 @@ class FormBuilderAjax {
 		}
 
 		$listingId = intval( Functions::request( "listingId" ) );
-		if ( ( ! $listingId || ! $listing = rtcl()->factory->get_listing( $listingId ) || ! Functions::current_user_can( 'edit_' . rtcl()->post_type, $listingId ) ) || ( ! is_user_logged_in() && ! Functions::is_enable_post_for_unregister() ) ) {
+		if ( ( ! $listingId || ! ( $listing = rtcl()->factory->get_listing( $listingId ) ) || ! Functions::current_user_can( 'edit_' . rtcl()->post_type, $listingId ) ) || ( ! is_user_logged_in() && ! Functions::is_enable_post_for_unregister() ) ) {
 			wp_send_json_error( __( 'You do not have sufficient permissions to set.', 'classified-listing' ) );
 
 			return;
 		}
 		$attachmentIds = ! empty( $_POST["attachmentIds"] ) && is_array( $_POST["attachmentIds"] ) ? array_filter( array_map( 'absint', $_POST["attachmentIds"] ) ) : [];
+		if ( empty( $attachmentIds ) ) {
+			wp_send_json_error( __( "Attachment ids not exist.", "classified-listing" ) );
+
+			return;
+		}
+		// Only reorder attachments that belong to this listing.
+		$listingAttachments = get_children( [
+			'post_parent' => $listingId,
+			'post_type'   => 'attachment',
+			'fields'      => 'ids',
+		] );
+		$attachmentIds      = array_values( array_intersect( $attachmentIds, array_map( 'absint', (array) $listingAttachments ) ) );
 		if ( empty( $attachmentIds ) ) {
 			wp_send_json_error( __( "Attachment ids not exist.", "classified-listing" ) );
 
@@ -735,7 +747,7 @@ class FormBuilderAjax {
 
 			$parent_post   = $parent_listing->get_listing();
 			$post_author   = (int) $parent_post->post_author;
-			$is_temp_guest = ( 'rtcl-temp' === $parent_post->post_status && 0 === $post_author && Functions::is_enable_post_for_unregister() );
+			$is_temp_guest = ( 0 === $post_author && Functions::is_enable_post_for_unregister() && Functions::is_guest_temp_listing_owner( $parent_post_id ) );
 
 			if ( ! $is_temp_guest && ! Functions::current_user_can( 'edit_' . rtcl()->post_type, $parent_post_id ) ) {
 				wp_send_json_error( apply_filters( 'rtcl_fb_not_found_error_message', __( 'You do not have sufficient permissions to access this page.', 'classified-listing' ), $_REQUEST, 'permission_error' ) );
@@ -744,7 +756,7 @@ class FormBuilderAjax {
 
 		Filters::beforeUpload();
 		// you can use WP's wp_handle_upload() function:
-		$status = wp_handle_upload( $_FILES['image'], [ 'test_form' => false ] );
+		$status = wp_handle_upload( $_FILES['image'], [ 'test_form' => false, 'mimes' => Functions::get_image_upload_mimes() ] );
 
 		// Get the path to the upload directory.
 		$wp_upload_dir = wp_upload_dir();
@@ -786,6 +798,7 @@ class FormBuilderAjax {
 				'post_type'       => rtcl()->post_type,
 				'comments_status' => 'closed',
 			] ) );
+			Functions::assign_guest_temp_listing( $parent_post_id );
 
 			remove_filter( "post_type_link", "__return_empty_string" );
 		} else {
@@ -1012,7 +1025,7 @@ class FormBuilderAjax {
 
 			$parent_post   = $parent_listing->get_listing();
 			$post_author   = (int) $parent_post->post_author;
-			$is_temp_guest = ( 'rtcl-temp' === $parent_post->post_status && 0 === $post_author && Functions::is_enable_post_for_unregister() );
+			$is_temp_guest = ( 0 === $post_author && Functions::is_enable_post_for_unregister() && Functions::is_guest_temp_listing_owner( $listing_id ) );
 
 			if ( ! $is_temp_guest && ! Functions::current_user_can( 'edit_' . rtcl()->post_type, $listing_id ) ) {
 				wp_send_json_error( apply_filters( 'rtcl_fb_not_found_error_message', __( 'You do not have sufficient permissions to access this page.', 'classified-listing' ), $_REQUEST, 'permission_error' ) );
@@ -1088,8 +1101,22 @@ class FormBuilderAjax {
 			Filters::beforeUpload();
 		}
 
-		// you can use WP\'s wp_handle_upload() function:
-		$status = wp_handle_upload( $_FILES['file'], [ 'test_form' => false ] );
+		// Enforce the field's own type and size rules on the server too (the browser checks them first).
+		$upload_overrides = [ 'test_form' => false ];
+		$field_mimes      = Functions::get_upload_mimes_for_types( $field['validation']['allowed_file_types']['value'] ?? [] );
+		if ( ! empty( $field_mimes ) ) {
+			$upload_overrides['mimes'] = $field_mimes;
+		}
+		$max_file_mb = isset( $field['validation']['max_file_size']['value'] ) ? (float) $field['validation']['max_file_size']['value'] : 0;
+		if ( $max_file_mb > 0 && ! empty( $_FILES['file']['size'] ) && (int) $_FILES['file']['size'] > $max_file_mb * MB_IN_BYTES ) {
+			if ( $file_cl_location ) {
+				Filters::afterUpload();
+			}
+			wp_send_json_error( ! empty( $field['validation']['max_file_size']['message'] )
+				? str_replace( '{value}', (string) $max_file_mb, $field['validation']['max_file_size']['message'] )
+				: esc_html__( 'File is too large.', 'classified-listing' ) );
+		}
+		$status = wp_handle_upload( $_FILES['file'], $upload_overrides );
 
 		// Get the path to the upload directory.
 		$wp_upload_dir = wp_upload_dir();
@@ -1134,6 +1161,7 @@ class FormBuilderAjax {
 				'post_type'       => rtcl()->post_type,
 				'comments_status' => 'closed',
 			] ) );
+			Functions::assign_guest_temp_listing( $listing_id );
 
 			remove_filter( 'post_type_link', '__return_empty_string' );
 		}
@@ -1684,17 +1712,39 @@ class FormBuilderAjax {
 			wp_send_json_error( __( 'Unauthorized access.', 'classified-listing' ) );
 		}
 
-		$prompt        = isset( $_POST['prompt'] ) ? sanitize_text_field( wp_unslash( $_POST['prompt'] ) ) : '';
-		$system_prompt = isset( $_POST['systemPrompt'] ) ? sanitize_text_field( wp_unslash( $_POST['systemPrompt'] ) ) : '';
+		$prompt        = isset( $_POST['prompt'] ) && is_string( $_POST['prompt'] ) ? sanitize_text_field( wp_unslash( $_POST['prompt'] ) ) : '';
+		$system_prompt = isset( $_POST['systemPrompt'] ) && is_string( $_POST['systemPrompt'] ) ? sanitize_text_field( wp_unslash( $_POST['systemPrompt'] ) ) : '';
+		if ( '' === $prompt ) {
+			wp_send_json_error( esc_html__( 'Please enter a prompt.', 'classified-listing' ) );
+		}
+
+		// Keep requests the size of a form-field prompt, so the site's AI key cannot be used as a general-purpose proxy.
+		$prompt        = mb_substr( $prompt, 0, absint( apply_filters( 'rtcl_ai_write_prompt_max_length', 2000 ) ) );
+		$system_prompt = mb_substr( $system_prompt, 0, absint( apply_filters( 'rtcl_ai_write_system_prompt_max_length', 1000 ) ) );
+		$system_prompt = trim( 'You write content for a field of a classified listing submission form. Only produce content for that field. ' . $system_prompt );
+
+		// Per-user rate limit (requests per hour, 0 disables).
+		$user_id    = get_current_user_id();
+		$rate_limit = absint( apply_filters( 'rtcl_ai_write_rate_limit', 60, $user_id ) );
+		if ( $rate_limit && ! current_user_can( 'manage_rtcl_options' ) ) {
+			$rate_key = 'rtcl_ai_write_' . $user_id;
+			$used     = absint( get_transient( $rate_key ) );
+			if ( $used >= $rate_limit ) {
+				wp_send_json_error( esc_html__( 'You have reached the AI writing limit. Please try again later.', 'classified-listing' ) );
+			}
+			set_transient( $rate_key, $used + 1, HOUR_IN_SECONDS );
+		}
+
+		$is_admin = current_user_can( 'manage_rtcl_options' );
 		try {
 			$aiService = rtcl()->factory->initializeAIService();
 			$response  = $aiService->generateResponse( $prompt, $system_prompt );
 			if ( is_wp_error( $response ) ) {
-				wp_send_json_error( $response->get_error_message() );
+				wp_send_json_error( $is_admin ? $response->get_error_message() : esc_html__( 'AI could not generate content right now. Please try again later.', 'classified-listing' ) );
 			}
 			wp_send_json_success( [ 'response' => $response ] );
 		} catch ( Exception $e ) {
-			wp_send_json_error( $e->getMessage() );
+			wp_send_json_error( $is_admin ? $e->getMessage() : esc_html__( 'AI could not generate content right now. Please try again later.', 'classified-listing' ) );
 		}
 	}
 

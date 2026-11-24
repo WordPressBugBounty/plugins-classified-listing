@@ -108,6 +108,13 @@ class InlineSearchAjax {
 			],
 		);
 
+		// Only the plugin's own taxonomies can be browsed here.
+		$allowed_taxonomies = (array) apply_filters( 'rtcl_ajax_sub_terms_allowed_taxonomies', [ rtcl()->category, rtcl()->location, rtcl()->tag ] );
+		if ( ! is_string( $args['taxonomy'] ) || ! in_array( $args['taxonomy'], $allowed_taxonomies, true ) ) {
+			wp_send_json_error( esc_html__( 'Invalid taxonomy.', 'classified-listing' ) );
+		}
+		$args['parent'] = is_scalar( $args['parent'] ) ? (int) $args['parent'] : - 1;
+
 		$current_location_id = ! empty( $_REQUEST['current_location_id'] ) ? absint( $_REQUEST['current_location_id'] ) : 0;
 		if ( $current_location_id && ( $current_location = get_term( $current_location_id ) ) && ! is_wp_error( $current_location ) ) {
 			$args['instance']['current_taxonomy'][ rtcl()->location ] = $current_location;

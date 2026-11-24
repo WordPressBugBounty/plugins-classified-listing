@@ -274,8 +274,13 @@ class ListingsAjaxController {
 	}
 
 	public function rtcl_gb_listings_ajax() {
-		if ( ! wp_verify_nonce( $_POST['rtcl_nonce'], 'rtcl-nonce' ) ) {
+		if ( ! wp_verify_nonce( $_POST['rtcl_nonce'] ?? '', 'rtcl-nonce' ) ) {
 			wp_send_json_error( esc_html__( 'Session Expired!!', 'classified-listing' ) );
+		}
+
+		// Block editor preview only.
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			wp_send_json_error( esc_html__( 'Unauthorized action!', 'classified-listing' ) );
 		}
 
 		$settings       = isset( $_POST['attributes'] ) ? map_deep( wp_unslash( $_POST['attributes'] ), 'sanitize_text_field' ) : [];

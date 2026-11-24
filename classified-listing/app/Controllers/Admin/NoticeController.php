@@ -605,6 +605,9 @@ class NoticeController {
 			function () {
 				$currentYear = gmdate( 'Y' );
 				check_ajax_referer( 'rtcl-bf-dismissible-notice', 'nonce' );
+				if ( ! current_user_can( 'manage_options' ) ) {
+					wp_die( '', '', [ 'response' => 403 ] );
+				}
 
 				update_option( 'rtcl_dismiss_admin_notice_' . $currentYear, '1' );
 				wp_die();

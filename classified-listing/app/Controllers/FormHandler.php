@@ -221,15 +221,6 @@ class FormHandler {
 							'classified-listing' ) );
 				}
 
-				// On multisite, ensure user exists on current site, if not add them before allowing login.
-				if ( is_multisite() ) {
-					$user_data = get_user_by( is_email( $creds['user_login'] ) ? 'email' : 'login', $creds['user_login'] );
-
-					if ( $user_data && ! is_user_member_of_blog( $user_data->ID, get_current_blog_id() ) ) {
-						add_user_to_blog( get_current_blog_id(), $user_data->ID, 'customer' );
-					}
-				}
-
 				// Perform the login
 				$user = wp_signon( apply_filters( 'rtcl_login_credentials', $creds ), is_ssl() );
 
@@ -239,6 +230,11 @@ class FormHandler {
 						'<strong>' . esc_html( $creds['user_login'] ) . '</strong>', $message );
 					throw new \Exception( $message );
 				} else {
+					// On multisite, add the user to this site only after the password was accepted (same as the AJAX login).
+					if ( is_multisite() && ! is_user_member_of_blog( $user->ID, get_current_blog_id() ) ) {
+						add_user_to_blog( get_current_blog_id(), $user->ID, 'customer' );
+					}
+
 
 					if ( ! empty( $_REQUEST['redirect_to'] ) ) {
 						$redirect = wp_unslash( $_REQUEST['redirect_to'] );
@@ -304,11 +300,9 @@ class FormHandler {
 					throw new \Exception( $validation_error->get_error_message() );
 				}
 
-				/* 
-				//TODO: check it later
-				if ( Functions::get_option_item('rtcl_misc_settings', 'recaptcha_forms', 'registration', 'multi_checkbox') && !Functions::is_human('registration') ) { 
-					throw new \Exception('<strong>' . __('Error:', 'classified-listing') . '</strong> ' . __('Invalid Captcha: Please try again.', 'classified-listing'));
-				}  */
+				if ( ! Functions::is_human( 'registration' ) ) {
+					throw new \Exception( __( 'Invalid Captcha: Please try again.', 'classified-listing' ) );
+				}
 
 				$new_user_id = Functions::create_new_user( sanitize_email( $email ), Functions::clean( $username ), $password, $args );
 

@@ -855,6 +855,10 @@ class Query {
 							}
 
 							if ( ! empty( $field ) && $field->isFilterable() ) {
+								// Date formats like "j F, Y" contain commas, so the cf_ param parser above split them; rejoin.
+								if ( $field->getElement() === 'date' && is_array( $values ) && array_values( $values ) === $values ) {
+									$values = implode( ',', $values );
+								}
 								if ( is_array( $values ) ) {
 									if ( $field->getElement() === 'number' ) {
 										$values = array_filter( $values );

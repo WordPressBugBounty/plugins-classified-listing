@@ -1065,7 +1065,10 @@ class Listing extends Data {
 	}
 
 	function get_the_content() {
-		return apply_filters( 'rtcl_listing_get_the_content', apply_filters( 'the_content', $this->post_content ) );
+		// Content saved before script hooks were stripped on save is cleaned here.
+		$content = Functions::sanitize_listing_html( $this->post_content, $this->listing );
+
+		return apply_filters( 'rtcl_listing_get_the_content', apply_filters( 'the_content', $content ) );
 	}
 
 	function the_content() {

@@ -5,7 +5,7 @@ Tags: business directory, classifieds, directory plugin, listings, directory
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 6.3.0
+Stable tag: 6.3.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -343,6 +343,18 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 * Español by [4aiur](https://wordpress.org/support/users/4aiur/)
 
 == Changelog ==
+
+= 6.3.1 (Nov 24, 2026) =
+* Fixed: Security - stored XSS in sliders, maps and date pickers; safer uploads, exports and CSV files.
+* Fixed: Security - stricter ownership and admin checks for listings, gallery, checkout, license and order notes.
+* Fixed: Security - reCAPTCHA now verified on the server for all login and registration forms.
+* Fixed: Select field search now matches option labels, including Cyrillic and other non-Latin text.
+* Fixed: Date filter not working with comma or month-name formats like "j F, Y".
+* Fixed: Card icon colors, favourite hover and quick view styling overridden by some themes.
+* Fixed: Rate limits and caching for AI tools, semantic search, contact, report and IP lookup.
+* Fixed: Filter, load-more and image edit requests now validated against site settings and taxonomies.
+* Fixed: PayPal pending payments wait on hold until cleared; reversals and refunds notify admin.
+* Fixed: Multisite login adds users to the site only after a correct password.
 
 = 6.3.0 (Nov 16, 2026) =
 * Added: Built-in MCP integration – let AI clients like Claude manage listings, categories, locations, forms, filters, settings, page building, and more.

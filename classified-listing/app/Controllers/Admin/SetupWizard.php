@@ -68,6 +68,11 @@ class SetupWizard {
 	 * @return void
 	 */
 	public static function suppress_plugin_redirects() {
+		// Only for the admin running the wizard; never for visitors or low-privilege users.
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+
 		// SchemaEngine AI (review-schema) — two redirect paths in Activation::plugin_redirect().
 		if ( ! get_option( 'rtrs_activation_setup_wizard_done' ) ) {
 			update_option( 'rtrs_activation_setup_wizard_done', true );
@@ -430,6 +435,10 @@ class SetupWizard {
 		$results = $form_ids = [];
 
 		foreach ( $selected_types as $slug => $name ) {
+			// Slugs name bundled sample files only (e.g. real_estate); block paths like ../
+			if ( ! is_string( $slug ) || ! preg_match( '/^[a-z0-9_-]+$/i', $slug ) ) {
+				continue;
+			}
 			$form_file = rtcl()->plugin_path() . "/sample-data/wizard/form/{$slug}.json";
 
 			if ( ! file_exists( $form_file ) ) {
@@ -663,6 +672,10 @@ class SetupWizard {
 		$results = [];
 
 		foreach ( $selected_types as $slug => $name ) {
+			// Slugs name bundled sample files only (e.g. real_estate); block paths like ../
+			if ( ! is_string( $slug ) || ! preg_match( '/^[a-z0-9_-]+$/i', $slug ) ) {
+				continue;
+			}
 			$data_file = rtcl()->plugin_path() . "/sample-data/wizard/listings/{$slug}.csv";
 
 			if ( ! file_exists( $data_file ) ) {

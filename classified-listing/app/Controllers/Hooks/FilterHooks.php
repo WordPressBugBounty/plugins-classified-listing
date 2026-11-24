@@ -19,9 +19,48 @@ class FilterHooks {
 	 */
 	protected static $templates;
 
+	/**
+	 * Strips data-* attributes and plugin classes from a listing description written by
+	 * an author without unfiltered_html, so it cannot drive the plugin's scripts.
+	 *
+	 * @param string $content Post content.
+	 *
+	 * @return string
+	 */
+	public static function strip_listing_content_script_hooks( $content ) {
+		$post = get_post();
+		if ( ! $post || rtcl()->post_type !== $post->post_type ) {
+			return $content;
+		}
+
+		return Functions::sanitize_listing_html( $content, $post );
+	}
+
+	/**
+	 * Strips data-* attributes and plugin classes from a listing excerpt written by an
+	 * author without unfiltered_html. Covers excerpts printed by add-ons and themes.
+	 *
+	 * @param string            $excerpt Excerpt.
+	 * @param \WP_Post|int|null $post    Post.
+	 *
+	 * @return string
+	 */
+	public static function strip_listing_excerpt_script_hooks( $excerpt, $post = null ) {
+		$post = get_post( $post );
+		if ( ! $post || rtcl()->post_type !== $post->post_type ) {
+			return $excerpt;
+		}
+
+		return Functions::sanitize_listing_html( $excerpt, $post );
+	}
+
 	public static function init() {
 		self::applyHook();
 		add_filter( 'embed_oembed_html', [ __CLASS__, 'wrap_embed_with_div' ], 10 );
+		// Runs before blocks and shortcodes so only the author's own markup is cleaned.
+		add_filter( 'the_content', [ __CLASS__, 'strip_listing_content_script_hooks' ], 1 );
+		// Manual excerpts keep HTML; add-ons and themes print them in listing cards.
+		add_filter( 'get_the_excerpt', [ __CLASS__, 'strip_listing_excerpt_script_hooks' ], 20, 2 );
 		add_filter( 'rtcl_process_registration_errors', [ __CLASS__, 'password_validation' ], 10, 4 );
 		add_filter( 'rtcl_validate_password_reset', [ __CLASS__, 'validate_password_reset_password' ], 10, 3 );
 		add_filter( 'rtcl_my_account_validate_password_reset', [ __CLASS__, 'my_account_reset_password' ], 10, 2 );

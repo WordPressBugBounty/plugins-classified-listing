@@ -339,7 +339,7 @@ class Import {
 					$fopen = fopen( $filename, 'r' );
 
 					while ( ( $data = fgetcsv( $fopen, 0, ',' ) ) !== false ) {
-						$rows[] = $data;
+						$rows[] = array_map( [ Functions::class, 'csv_unescape_cell' ], $data );
 					}
 
 					$row_count = count( $rows );

@@ -45,9 +45,11 @@ class Geolocation
 	 * @return string
 	 */
 	public static function get_ip_address() {
-		if (isset($_SERVER['HTTP_X_REAL_IP'])) {
-			return sanitize_text_field(wp_unslash($_SERVER['HTTP_X_REAL_IP']));
-		} elseif (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+		// Headers are client-controlled: only accept a well-formed IP, otherwise fall through.
+		$real_ip = isset($_SERVER['HTTP_X_REAL_IP']) ? (string)rest_is_ip_address(trim(sanitize_text_field(wp_unslash($_SERVER['HTTP_X_REAL_IP'])))) : '';
+		if ('' !== $real_ip) {
+			return $real_ip;
+		} elseif (isset($_SERVER['HTTP_X_FORWARDED_FOR']) && rest_is_ip_address(trim(current(preg_split('/,/', sanitize_text_field(wp_unslash($_SERVER['HTTP_X_FORWARDED_FOR'])))))) ) {
 			// Proxy servers can send through this header like this: X-Forwarded-For: client1, proxy1, proxy2
 			// Make sure we always only send through the first IP in the list which should always be the client IP.
 			return (string)rest_is_ip_address(trim(current(preg_split('/,/', sanitize_text_field(wp_unslash($_SERVER['HTTP_X_FORWARDED_FOR']))))));
@@ -65,12 +67,10 @@ class Geolocation
 	 * @return string
 	 */
 	public static function get_external_ip_address() {
-		$external_ip_address = '0.0.0.0';
-
-		if ('' !== self::get_ip_address()) {
-			$transient_name = 'external_ip_address_' . self::get_ip_address();
-			$external_ip_address = get_transient($transient_name);
-		}
+		// The lookup services return this server's public IP, which is the same for every visitor,
+		// so one cache entry is enough (a per-visitor key let crafted headers create unlimited rows).
+		$transient_name      = 'rtcl_external_ip_address';
+		$external_ip_address = get_transient($transient_name);
 		
 		if (false === $external_ip_address) {
 			$external_ip_address = '0.0.0.0';

@@ -535,39 +535,58 @@ class Functions {
 	}
 
 	public static function is_human( $form ) {
+		$result = true;
+		if ( self::is_recaptcha_enabled( $form ) ) {
+			$secret = (string) self::get_option_item( 'rtcl_misc_settings', 'recaptcha_secret_key', '' );
+			/* phpcs:ignore WordPress.Security.NonceVerification.Missing */
+			$response = isset( $_POST['g-recaptcha-response'] ) && is_string( $_POST['g-recaptcha-response'] ) ? sanitize_text_field( wp_unslash( $_POST['g-recaptcha-response'] ) ) : '';
+			$result   = false;
+			if ( '' !== $response ) {
+				// Verify server-to-server; POST keeps the secret key out of URLs and logs.
+				$request = wp_remote_post( 'https://www.google.com/recaptcha/api/siteverify', [
+					'timeout' => 10,
+					'body'    => [
+						'secret'   => $secret,
+						'response' => $response,
+						'remoteip' => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
+					],
+				] );
+				if ( ! is_wp_error( $request ) ) {
+					$data   = json_decode( wp_remote_retrieve_body( $request ), true );
+					$result = is_array( $data ) && isset( $data['success'] ) && true === $data['success'];
+				}
+			}
+		}
+
+		return (bool) apply_filters( 'rtcl_is_human', $result, $form );
+	}
+
+	/**
+	 * Whether reCAPTCHA is configured and enabled for a form.
+	 *
+	 * @param string $form Form key, e.g. login, registration, contact.
+	 *
+	 * @return bool
+	 */
+	public static function is_recaptcha_enabled( $form ) {
 		$misc_settings = self::get_option( 'rtcl_misc_settings' );
 
-		$has_captcha = false;
-		if ( ! empty( $misc_settings['recaptcha_forms'] ) && is_array( $misc_settings['recaptcha_forms'] ) && ! empty( $misc_settings['recaptcha_site_key'] )
-		     && ! empty( $misc_settings['recaptcha_secret_key'] )
-		) {
-			if ( in_array( $form, $misc_settings['recaptcha_forms'] ) ) {
-				$has_captcha = true;
-			}
+		return ! empty( $misc_settings['recaptcha_forms'] ) && is_array( $misc_settings['recaptcha_forms'] )
+		       && ! empty( $misc_settings['recaptcha_site_key'] ) && ! empty( $misc_settings['recaptcha_secret_key'] )
+		       && in_array( $form, $misc_settings['recaptcha_forms'], true );
+	}
+
+	/**
+	 * Loads the reCAPTCHA script on any page that renders a protected form.
+	 *
+	 * @param string $form Form key.
+	 *
+	 * @return void
+	 */
+	public static function enqueue_recaptcha_for_form( $form ) {
+		if ( self::is_recaptcha_enabled( $form ) && wp_script_is( 'rtcl-recaptcha', 'registered' ) ) {
+			wp_enqueue_script( 'rtcl-recaptcha' );
 		}
-
-		if ( $has_captcha ) {
-			/* phpcs:ignore WordPress.Security.NonceVerification.Missing */
-			$response = isset( $_POST['g-recaptcha-response'] ) ? esc_attr( $_POST['g-recaptcha-response'] ) : '';
-
-			if ( '' !== $response ) {
-				// make a GET request to the Google reCAPTCHA Server
-				$request = wp_remote_get( 'https://www.google.com/recaptcha/api/siteverify?secret=' . $misc_settings['recaptcha_secret_key'] . '&response='
-				                          . $response . '&remoteip=' . $_SERVER['REMOTE_ADDR'] );
-
-				// get the request response body
-				$response_body = wp_remote_retrieve_body( $request );
-
-				$result = json_decode( $response_body, true );
-
-				// return true or false, based on users input
-				return true === $result['success'];
-			} else {
-				return false;
-			}
-		}
-
-		return true;
 	}
 
 	/**
@@ -1094,14 +1113,98 @@ class Functions {
 		return $result;
 	}
 
-	public static function user_can_edit_image() {
-		$cap = rtcl()->gallery['image_edit_cap'];
-
-		if ( ( ! empty( $cap ) && $cap === true ) || is_admin() ) {
+	/**
+	 * True when a CSV cell would run as a formula in Excel/Sheets.
+	 * Plain numbers and phone numbers such as "-5" or "+880 1712-345678" are not treated as formulas.
+	 *
+	 * @param mixed $value Cell value.
+	 *
+	 * @return bool
+	 */
+	public static function is_csv_formula( $value ) {
+		if ( ! is_string( $value ) || '' === $value ) {
+			return false;
+		}
+		$first = $value[0];
+		if ( in_array( $first, [ '=', '@', "\t", "\r" ], true ) ) {
 			return true;
 		}
 
-		return false;
+		return in_array( $first, [ '+', '-' ], true ) && ! preg_match( '/^[+-][\d\s().,\-]*$/', $value );
+	}
+
+	/**
+	 * Prefixes formula-like CSV cells with an apostrophe so spreadsheets show them as text.
+	 *
+	 * @param mixed $value Cell value.
+	 *
+	 * @return mixed
+	 */
+	public static function csv_escape_cell( $value ) {
+		return self::is_csv_formula( $value ) ? "'" . $value : $value;
+	}
+
+	/**
+	 * Reverses csv_escape_cell() when importing a CSV the plugin exported.
+	 *
+	 * @param mixed $value Cell value.
+	 *
+	 * @return mixed
+	 */
+	public static function csv_unescape_cell( $value ) {
+		return is_string( $value ) && "'" === substr( $value, 0, 1 ) && self::is_csv_formula( substr( $value, 1 ) ) ? substr( $value, 1 ) : $value;
+	}
+
+	/**
+	 * Image MIME types the site allows, for wp_handle_upload() 'mimes' on image-only uploads.
+	 *
+	 * @return array Extension pattern => MIME type.
+	 */
+	public static function get_image_upload_mimes() {
+		$mimes = array_filter( get_allowed_mime_types(), function ( $mime ) {
+			return is_string( $mime ) && 0 === strpos( $mime, 'image/' ) && 'image/svg+xml' !== $mime;
+		} );
+
+		return (array) apply_filters( 'rtcl_image_upload_mimes', $mimes );
+	}
+
+	/**
+	 * Site-allowed MIME types limited to the given extensions (e.g. [ 'jpg|jpeg|png', 'pdf' ]).
+	 *
+	 * @param array $types Extension lists from a form field's allowed_file_types.
+	 *
+	 * @return array Extension pattern => MIME type; empty when $types is empty (no extra limit).
+	 */
+	public static function get_upload_mimes_for_types( $types ) {
+		$exts = [];
+		foreach ( (array) $types as $type ) {
+			if ( is_string( $type ) ) {
+				$exts = array_merge( $exts, array_map( 'strtolower', array_map( 'trim', explode( '|', $type ) ) ) );
+			}
+		}
+		$exts = array_filter( $exts );
+		if ( empty( $exts ) ) {
+			return [];
+		}
+		$mimes = [];
+		foreach ( get_allowed_mime_types() as $pattern => $mime ) {
+			if ( array_intersect( explode( '|', strtolower( $pattern ) ), $exts ) ) {
+				$mimes[ $pattern ] = $mime;
+			}
+		}
+
+		return $mimes;
+	}
+
+	public static function user_can_edit_image() {
+		$cap = rtcl()->gallery['image_edit_cap'];
+
+		// is_admin() is also true for every admin-ajax.php request, so on AJAX only site managers bypass the setting.
+		$can = ( ! empty( $cap ) && $cap === true )
+		       || ( is_admin() && ! wp_doing_ajax() )
+		       || current_user_can( 'edit_others_rtcl_listings' );
+
+		return (bool) apply_filters( 'rtcl_user_can_edit_image', $can, $cap );
 	}
 
 
@@ -1639,7 +1742,7 @@ class Functions {
 												</div>',
 					esc_attr( $term->taxonomy . '-' . $term->term_id ),
 					$cls . $hideAble,
-					$args['name'],
+					esc_attr( $args['name'] ?? '' ),
 					$term->term_id,
 					$fieldType,
 					in_array( $term->term_id, $values ) ? ' checked' : '',
@@ -1730,8 +1833,10 @@ class Functions {
 				],
 			];
 		}
-		$transient_name = rtcl()->get_transient_name( $transient_id, $taxonomy, 'hierarchy_' . $parent_id );
-		if ( false === ( $terms = get_transient( $transient_name ) ) ) {
+		// Only category and location hierarchies are cached (and cleared on term changes); other taxonomies are always fetched fresh.
+		$cacheable      = in_array( $taxonomy, [ rtcl()->category, rtcl()->location ], true );
+		$transient_name = $cacheable ? rtcl()->get_transient_name( $transient_id, $taxonomy, 'hierarchy_' . $parent_id ) : '';
+		if ( ! $cacheable || false === ( $terms = get_transient( $transient_name ) ) ) {
 			$orderby    = strtolower( self::get_option_item( 'rtcl_archive_listing_settings', 'taxonomy_orderby', 'name' ) );
 			$order      = strtoupper( self::get_option_item( 'rtcl_archive_listing_settings', 'taxonomy_order', 'DESC' ) );
 			$excludeIds = ! empty( $data['exclude'] ) && is_array( $data['exclude'] ) ? array_map( 'absint', $data['exclude'] ) : [];
@@ -1788,7 +1893,9 @@ class Functions {
 					$termsData = $terms;
 				}
 
-				set_transient( $transient_name, $termsData, WEEK_IN_SECONDS );
+				if ( $cacheable ) {
+					set_transient( $transient_name, $termsData, WEEK_IN_SECONDS );
+				}
 				if ( apply_filters( 'rtcl_listing_get_sub_terms_hide_empty', false ) || ! empty( $args['hide_empty'] ) ) {
 					$terms = wp_list_filter( $termsData, [ 'count' => 0 ], 'NOT' );
 				}
@@ -1897,7 +2004,11 @@ class Functions {
 		$user_can        = false;
 		$listing         = $post_id ? rtcl()->factory->get_listing( $post_id ) : null;
 		// If editing, deleting, or reading a listing, get the post and post type object.
-		if ( $listing && ( $current_user_id === $listing->get_author_id() || current_user_can( 'administrator' ) )
+		// A guest (user 0) is never the "author" of author-0 listings; a guest only owns the temp listing its own browser created.
+		$is_owner = $listing && ( $current_user_id > 0
+				? $current_user_id === $listing->get_author_id()
+				: self::is_enable_post_for_unregister() && self::is_guest_temp_listing_owner( $listing->get_id() ) );
+		if ( $listing && ( $is_owner || current_user_can( 'administrator' ) )
 		     && in_array( $capability,
 				[
 					'edit_rtcl_listing',
@@ -1908,6 +2019,82 @@ class Functions {
 		}
 
 		return apply_filters( 'rtcl_current_user_can', $user_can, $capability, $listing );
+	}
+
+	/**
+	 * Returns this browser's guest listing key, optionally creating it.
+	 *
+	 * @param bool $create Create and send the cookie when missing.
+	 *
+	 * @return string Key, or empty string.
+	 */
+	public static function get_guest_listing_key( $create = false ) {
+		$cookie = 'rtcl_guest_listing_key';
+		$key    = isset( $_COOKIE[ $cookie ] ) ? sanitize_text_field( wp_unslash( $_COOKIE[ $cookie ] ) ) : '';
+		if ( ! preg_match( '/^[A-Za-z0-9]{32}$/', $key ) ) {
+			$key = '';
+			if ( $create ) {
+				$key = wp_generate_password( 32, false );
+				add_filter( 'rtcl_cookie_httponly', [ __CLASS__, 'guest_listing_key_httponly' ], 10, 2 );
+				self::setcookie( $cookie, $key, time() + 2 * DAY_IN_SECONDS, is_ssl() );
+				remove_filter( 'rtcl_cookie_httponly', [ __CLASS__, 'guest_listing_key_httponly' ], 10 );
+				$_COOKIE[ $cookie ] = $key;
+			}
+		}
+
+		return $key;
+	}
+
+	/**
+	 * @internal Keeps the guest listing key cookie out of JavaScript.
+	 */
+	public static function guest_listing_key_httponly( $httponly, $name ) {
+		return 'rtcl_guest_listing_key' === $name ? true : $httponly;
+	}
+
+	/**
+	 * Ties a temp listing created by a logged-out visitor to that visitor's browser.
+	 *
+	 * @param int $listing_id Temp listing ID.
+	 *
+	 * @return void
+	 */
+	public static function assign_guest_temp_listing( $listing_id ) {
+		$listing_id = absint( $listing_id );
+		if ( ! $listing_id || is_user_logged_in() ) {
+			return;
+		}
+		$key = self::get_guest_listing_key( true );
+		if ( $key ) {
+			update_post_meta( $listing_id, '_rtcl_guest_key', wp_hash( $key ) );
+		}
+	}
+
+	/**
+	 * Whether the current browser created this guest (author 0) temp listing.
+	 *
+	 * Temp listings created before guest keys existed carry no key; they keep the old
+	 * behaviour for a short grace period so in-progress guest submissions do not break.
+	 *
+	 * @param int $listing_id Listing ID.
+	 *
+	 * @return bool
+	 */
+	public static function is_guest_temp_listing_owner( $listing_id ) {
+		$post = get_post( absint( $listing_id ) );
+		if ( ! $post || rtcl()->post_type !== $post->post_type || 0 !== (int) $post->post_author
+		     || self::get_temp_listing_status() !== $post->post_status ) {
+			return false;
+		}
+		$stored = get_post_meta( $post->ID, '_rtcl_guest_key', true );
+		if ( '' === $stored || false === $stored ) {
+			$grace = (int) apply_filters( 'rtcl_guest_temp_listing_legacy_grace', DAY_IN_SECONDS );
+
+			return ( time() - (int) get_post_time( 'U', true, $post ) ) <= $grace;
+		}
+		$key = self::get_guest_listing_key();
+
+		return '' !== $key && hash_equals( (string) $stored, wp_hash( $key ) );
 	}
 
 	public static function dropdown_terms( $args = [], $echo = true ) {
@@ -1950,7 +2137,7 @@ class Functions {
 			$html .= '<div class="rtcl-terms">';
 			$html .= sprintf(
 				'<input type="hidden" name="%s" class="rtcl-term-hidden" value="%d" />',
-				$args['name'],
+				esc_attr( $args['name'] ?? '' ),
 				$selected,
 			);
 
@@ -2087,7 +2274,7 @@ class Functions {
 					$html .= '<div class="rtcl-terms">';
 					$html .= sprintf(
 						'<input type="hidden" name="%s" class="rtcl-term-hidden" value="%d" />',
-						$args['name'],
+						esc_attr( $args['name'] ?? '' ),
 						$args['selected'],
 					);
 					$html .= sprintf(
@@ -3498,12 +3685,13 @@ class Functions {
 				if ( ! current_user_can( 'administrator' ) && ! current_user_can( 'editor' ) ) {
 					$sanitize_value = strip_shortcodes( $sanitize_value );
 				}
+				$sanitize_value = self::sanitize_user_html( $sanitize_value );
 				break;
 			case 'textarea':
 				$sanitize_value = sanitize_textarea_field( wp_unslash( $value ) );
 				break;
 			case 'html_textarea':
-				$sanitize_value = wp_kses_post( $value );
+				$sanitize_value = self::sanitize_user_html( wp_kses_post( $value ) );
 				break;
 			case 'checkbox':
 				$sanitize_value = array_map( 'esc_attr', is_array( $value ) ? $value : [] );
@@ -3919,6 +4107,36 @@ class Functions {
 				rtcl()->mailer()->emails['Order_Completed_Email_To_Admin']->trigger( $order->get_id(), $order );
 			}
 		}
+	}
+
+	/**
+	 * Simple fixed-window rate limiter for public actions (contact, report abuse...).
+	 *
+	 * @param string $action Action key.
+	 * @param int    $limit  Allowed hits per window; 0 disables the limit.
+	 * @param int    $window Window length in seconds.
+	 * @param string $scope  Extra key (e.g. a listing ID). Defaults to the visitor's IP.
+	 *
+	 * @return bool True when the limit is reached (the hit is not counted).
+	 */
+	public static function is_rate_limited( $action, $limit, $window, $scope = null ) {
+		$limit = absint( $limit );
+		if ( ! $limit || current_user_can( 'manage_rtcl_options' ) ) {
+			return false;
+		}
+		$scope = null === $scope ? self::get_ip_address() : (string) $scope;
+		$key   = 'rtcl_rl_' . md5( $action . '|' . $scope );
+		$data  = get_transient( $key );
+		if ( ! is_array( $data ) || empty( $data['start'] ) || ( time() - (int) $data['start'] ) >= $window ) {
+			$data = [ 'start' => time(), 'count' => 0 ];
+		}
+		if ( (int) $data['count'] >= $limit ) {
+			return true;
+		}
+		$data['count'] = (int) $data['count'] + 1;
+		set_transient( $key, $data, max( 1, $window - ( time() - (int) $data['start'] ) ) );
+
+		return false;
 	}
 
 	public static function get_ip_address() {
@@ -4804,6 +5022,136 @@ class Functions {
 		} else {
 			echo wp_kses_post( wp_unslash( $html ) );
 		}
+	}
+
+	/**
+	 * Whether a user may keep data-* attributes and plugin classes in content they write.
+	 *
+	 * Those attributes configure the plugin's front-end scripts (sliders, maps, date
+	 * pickers), so only users who can already publish unfiltered HTML may keep them.
+	 *
+	 * @param int|null $user_id User ID. Defaults to the current user.
+	 *
+	 * @return bool
+	 */
+	public static function user_can_use_script_hooks( $user_id = null ) {
+		$user_id = null === $user_id ? get_current_user_id() : absint( $user_id );
+		$can     = $user_id && ( user_can( $user_id, 'unfiltered_html' ) || user_can( $user_id, 'manage_options' ) );
+
+		return (bool) apply_filters( 'rtcl_user_can_use_script_hooks', $can, $user_id );
+	}
+
+	/**
+	 * Removes data-* attributes and plugin hook classes (rtcl*, swiper*, pswp*) from HTML.
+	 *
+	 * Stops user-written content (listing descriptions, editor fields) from posing as
+	 * plugin markup and feeding its own options to the plugin's scripts.
+	 *
+	 * @param string $content HTML.
+	 *
+	 * @return string
+	 */
+	public static function strip_script_hooks( $content ) {
+		if ( ! is_string( $content ) || '' === $content || false === strpos( $content, '<' ) ) {
+			return $content;
+		}
+
+		// Drop every data-* attribute: the post allow-list without its data-* wildcard.
+		$allowed = wp_kses_allowed_html( 'post' );
+		foreach ( $allowed as $tag => $attributes ) {
+			if ( ! is_array( $attributes ) ) {
+				continue;
+			}
+			foreach ( array_keys( $attributes ) as $attribute ) {
+				if ( 0 === strpos( strtolower( $attribute ), 'data-' ) ) {
+					unset( $allowed[ $tag ][ $attribute ] );
+				}
+			}
+		}
+		$content = wp_kses( $content, $allowed );
+
+		if ( class_exists( 'WP_HTML_Tag_Processor' ) ) {
+			$processor = new \WP_HTML_Tag_Processor( $content );
+			while ( $processor->next_tag() ) {
+				$class = $processor->get_attribute( 'class' );
+				if ( ! is_string( $class ) || '' === $class ) {
+					continue;
+				}
+				$clean = self::strip_script_hook_classes( $class );
+				if ( $clean === $class ) {
+					continue;
+				}
+				if ( '' === $clean ) {
+					$processor->remove_attribute( 'class' );
+				} else {
+					$processor->set_attribute( 'class', $clean );
+				}
+			}
+
+			return $processor->get_updated_html();
+		}
+
+		// WordPress < 6.2: kses has already normalised attribute quoting.
+		return preg_replace_callback(
+			'/(<[a-zA-Z][^>]*?\sclass\s*=\s*)(["\'])(.*?)\2/s',
+			function ( $matches ) {
+				return $matches[1] . $matches[2] . self::strip_script_hook_classes( $matches[3] ) . $matches[2];
+			},
+			$content
+		);
+	}
+
+	/**
+	 * Removes plugin hook class names (rtcl*, swiper*, pswp*) from a class attribute value.
+	 *
+	 * @param string $class Class attribute value.
+	 *
+	 * @return string
+	 */
+	private static function strip_script_hook_classes( $class ) {
+		$tokens = preg_split( '/\s+/', trim( (string) $class ), - 1, PREG_SPLIT_NO_EMPTY );
+		$keep   = array_filter(
+			$tokens,
+			function ( $token ) {
+				return ! preg_match( '/^(rtcl|swiper|pswp)/i', $token );
+			}
+		);
+
+		return count( $keep ) === count( $tokens ) ? $class : implode( ' ', $keep );
+	}
+
+	/**
+	 * Strips script hooks from HTML written by the current user unless they may keep them.
+	 *
+	 * @param string $content HTML already filtered with wp_kses_post().
+	 *
+	 * @return string
+	 */
+	public static function sanitize_user_html( $content ) {
+		if ( self::user_can_use_script_hooks() ) {
+			return $content;
+		}
+
+		return self::strip_script_hooks( $content );
+	}
+
+	/**
+	 * Strips script hooks from a listing's stored HTML when its author may not keep them.
+	 *
+	 * Protects content saved before hooks were stripped on save.
+	 *
+	 * @param string           $content HTML.
+	 * @param int|\WP_Post|null $post    Listing post. Defaults to the current post.
+	 *
+	 * @return string
+	 */
+	public static function sanitize_listing_html( $content, $post = null ) {
+		$post = get_post( $post );
+		if ( $post && rtcl()->post_type === $post->post_type && self::user_can_use_script_hooks( $post->post_author ) ) {
+			return $content;
+		}
+
+		return self::strip_script_hooks( $content );
 	}
 
 	public static function term_has_children( $term_id, $taxonomy = null ) {
@@ -7230,8 +7578,11 @@ class Functions {
 		$post        = $listing->get_listing();
 		$post_author = (int) $post->post_author;
 
-		// Guest temp posts created during unregistered posting.
-		if ( 'rtcl-temp' === $post->post_status && 0 === $post_author && self::is_enable_post_for_unregister() ) {
+		// Guest temp posts created during unregistered posting: only the browser that created them
+		// (or, for older posts without a key, within the legacy grace period). Logged-in users are
+		// covered too, in case the guest signed in while filling the form.
+		if ( 'rtcl-temp' === $post->post_status && 0 === $post_author && self::is_enable_post_for_unregister()
+		     && self::is_guest_temp_listing_owner( $post_id ) ) {
 			return true;
 		}
 

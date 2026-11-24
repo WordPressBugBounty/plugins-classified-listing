@@ -460,7 +460,7 @@ class PublicUser {
 		     && $user_id = get_current_user_id()
 		) {
 			Filters::beforeUpload();
-			$status = wp_handle_upload( $_FILES['pp'], [ 'test_form' => false ] );
+			$status = wp_handle_upload( $_FILES['pp'], [ 'test_form' => false, 'mimes' => Functions::get_image_upload_mimes() ] );
 			Filters::afterUpload();
 			if ( $status && ! isset( $status['error'] ) ) {
 				// $filename should be the path to a file in the upload directory.
@@ -513,6 +513,10 @@ class PublicUser {
 
 		if ( ! Functions::is_registration_enabled() ) {
 			wp_send_json_error( esc_html__( 'User registration is disabled', 'classified-listing' ) );
+		}
+
+		if ( ! Functions::is_human( 'registration' ) ) {
+			wp_send_json_error( esc_html__( 'Invalid Captcha: Please try again.', 'classified-listing' ) );
 		}
 
 		$username = isset( $_POST['username'] ) ? trim( $_POST['username'] ) : '';
@@ -582,6 +586,8 @@ class PublicUser {
 
 		if ( ! wp_verify_nonce( isset( $_REQUEST[ rtcl()->nonceId ] ) ? $_REQUEST[ rtcl()->nonceId ] : null, rtcl()->nonceText ) ) {
 			$validation_error->add( 'rtcl_session_error', esc_html__( 'Session Expired!!', 'classified-listing' ) );
+		} elseif ( ! Functions::is_human( 'login' ) ) {
+			$validation_error->add( 'rtcl_recaptcha_error', esc_html__( 'Invalid Captcha: Please try again.', 'classified-listing' ) );
 		}
 		$creds            = [
 			'user_login'    => Cipher::decrypt( $_POST['username'], $_POST['__rtcl_wpnonce'] ),
@@ -1212,14 +1218,22 @@ class PublicUser {
 
 		// If MaxMind doesn't have full data (no coordinates), use ip-api.com as fallback
 		if ( empty( $latitude ) || empty( $longitude ) ) {
-			$ip_to_check = $external_ip ?: $local_ip;
-			$api_url     = 'http://ip-api.com/json/' . rawurlencode( $ip_to_check ) . '?fields=status,countryCode,country,city,regionName,lat,lon';
-			$response    = wp_safe_remote_get( $api_url, [ 'timeout' => 5 ] );
+			$ip_to_check = (string) rest_is_ip_address( $external_ip ?: $local_ip );
+			$data        = [];
+			if ( '' !== $ip_to_check ) {
+				// Cache lookups so repeated requests do not hit the external API (and its rate limit) every time.
+				$cache_key = 'rtcl_ip_geo_' . md5( $ip_to_check );
+				$data      = get_transient( $cache_key );
+				if ( false === $data ) {
+					$api_url  = 'http://ip-api.com/json/' . rawurlencode( $ip_to_check ) . '?fields=status,countryCode,country,city,regionName,lat,lon';
+					$response = wp_safe_remote_get( $api_url, [ 'timeout' => 5 ] );
+					$data     = ! is_wp_error( $response ) ? json_decode( wp_remote_retrieve_body( $response ), true ) : [];
+					$data     = is_array( $data ) ? $data : [];
+					set_transient( $cache_key, $data, ! empty( $data['status'] ) && 'success' === $data['status'] ? DAY_IN_SECONDS : 10 * MINUTE_IN_SECONDS );
+				}
+			}
 
-			if ( ! is_wp_error( $response ) ) {
-				$body = wp_remote_retrieve_body( $response );
-				$data = json_decode( $body, true );
-
+			if ( ! empty( $data ) ) {
 				if ( is_array( $data ) && isset( $data['status'] ) && 'success' === $data['status'] ) {
 					if ( ! empty( $data['countryCode'] ) ) {
 						$country_code = $this->sanitize_country_code( $data['countryCode'] );
@@ -1345,7 +1359,17 @@ class PublicUser {
 			$error->add( 'rtcl_recaptcha_error', esc_html__( 'Invalid Captcha: Please try again.', 'classified-listing' ) );
 		}
 
-		$post_id = (int) $_POST['post_id'];
+		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
+		if ( ! $post_id || ! rtcl()->factory->get_listing( $post_id )
+		     || ! in_array( get_post_status( $post_id ), (array) apply_filters( 'rtcl_contact_form_listing_statuses', [ 'publish' ], 'contact' ), true ) ) {
+			$error->add( 'rtcl_invalid_listing', esc_html__( 'Listing not found.', 'classified-listing' ) );
+		} elseif ( empty( $error->errors ) ) {
+			// Generous limits that real visitors will not hit, but stop the form being used to mass-send mail.
+			if ( Functions::is_rate_limited( 'contact_ip', apply_filters( 'rtcl_contact_email_rate_limit', 10, 'ip' ), 10 * MINUTE_IN_SECONDS )
+			     || Functions::is_rate_limited( 'contact_listing', apply_filters( 'rtcl_contact_email_rate_limit', 30, 'listing' ), HOUR_IN_SECONDS, $post_id ) ) {
+				$error->add( 'rtcl_rate_limited', esc_html__( 'You have sent too many messages. Please try again later.', 'classified-listing' ) );
+			}
+		}
 		$name    = isset( $_POST['name'] ) ? sanitize_text_field( $_POST['name'] ) : '';
 		$email   = isset( $_POST['email'] ) ? sanitize_email( $_POST['email'] ) : '';
 		$phone   = isset( $_POST['phone'] ) ? sanitize_text_field( $_POST['phone'] ) : '';
@@ -1461,8 +1485,14 @@ class PublicUser {
 		if ( ! Functions::is_human( 'report_abuse' ) ) {
 			$error->add( 'rtcl_recaptcha_error', esc_html__( 'Invalid Captcha: Please try again.', 'classified-listing' ) );
 		}
-		$post_id = (int) $_POST['post_id'];
-		$message = esc_textarea( $_POST['message'] );
+		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
+		if ( ! $post_id || ! rtcl()->factory->get_listing( $post_id )
+		     || ! in_array( get_post_status( $post_id ), (array) apply_filters( 'rtcl_contact_form_listing_statuses', [ 'publish' ], 'report_abuse' ), true ) ) {
+			$error->add( 'rtcl_invalid_listing', esc_html__( 'Listing not found.', 'classified-listing' ) );
+		} elseif ( empty( $error->errors ) && Functions::is_rate_limited( 'report_abuse_ip', apply_filters( 'rtcl_report_abuse_rate_limit', 5 ), 10 * MINUTE_IN_SECONDS ) ) {
+			$error->add( 'rtcl_rate_limited', esc_html__( 'You have sent too many reports. Please try again later.', 'classified-listing' ) );
+		}
+		$message = isset( $_POST['message'] ) ? esc_textarea( wp_unslash( $_POST['message'] ) ) : '';
 		$data = [
 			'post_id' => $post_id,
 			'message' => $message,
@@ -1597,7 +1627,7 @@ class PublicUser {
 						);
 					}
 					if ( ! Functions::notice_count( 'error' ) ) {
-						if ( ( ! $post_id || ( ( $post = get_post( $post_id ) ) && $post->post_type == rtcl()->post_type ) && $post->post_status = 'rtcl-temp' )
+						if ( ( ! $post_id || ( ( $post = get_post( $post_id ) ) && $post->post_type == rtcl()->post_type ) )
 						     && $raw_cat_id
 						) {
 							$category = get_term_by( 'id', $raw_cat_id, rtcl()->category );
@@ -1899,7 +1929,7 @@ class PublicUser {
 			if ( ! empty( $childCats ) ) {
 				$child_cats .= sprintf( "<option value=''>%s</option>", esc_html( Text::get_select_category_text() ) );
 				foreach ( $childCats as $child_cat ) {
-					$child_cats .= "<option value='{$child_cat->term_id}'>{$child_cat->name}</option>";
+					$child_cats .= "<option value='" . absint( $child_cat->term_id ) . "'>" . esc_html( $child_cat->name ) . '</option>';
 				}
 			}
 		} else {
@@ -1943,7 +1973,7 @@ class PublicUser {
 				$success    = true;
 				$child_cats .= sprintf( "<option value=''>%s</option>", esc_html( Text::get_select_category_text() ) );
 				foreach ( $childCats as $child_cat ) {
-					$child_cats .= "<option value='{$child_cat->term_id}'>{$child_cat->name}</option>";
+					$child_cats .= "<option value='" . absint( $child_cat->term_id ) . "'>" . esc_html( $child_cat->name ) . '</option>';
 				}
 			} else {
 				Functions::add_notice( __( 'No category found.', 'classified-listing' ), 'error' );
@@ -1969,7 +1999,12 @@ class PublicUser {
 		$current_page   = isset( $_POST['current_page'] ) ? absint( $_POST['current_page'] ) : 0;
 		$max_num_pages  = isset( $_POST['max_num_pages'] ) ? absint( $_POST['max_num_pages'] ) : 0;
 		$user_id        = isset( $_POST['user_id'] ) ? absint( $_POST['user_id'] ) : 0;
-		$posts_per_page = isset( $_POST['posts_per_page'] ) ? absint( $_POST['posts_per_page'] ) : - 1;
+		$posts_per_page = isset( $_POST['posts_per_page'] ) ? absint( $_POST['posts_per_page'] ) : 0;
+		// The page sends its own page size; keep crafted requests from loading an unbounded list.
+		if ( ! $posts_per_page ) {
+			$posts_per_page = absint( Functions::get_option_item( 'rtcl_archive_listing_settings', 'listings_per_page', 10 ) ) ?: 10;
+		}
+		$posts_per_page = min( $posts_per_page, max( 1, absint( apply_filters( 'rtcl_user_ad_load_more_max_per_page', 100 ) ) ) );
 
 		if ( $current_page && $max_num_pages && $user_id && $max_num_pages > $current_page ) {
 			$current_page ++;
@@ -1977,7 +2012,7 @@ class PublicUser {
 			$args           = [
 				'post_type'      => rtcl()->post_type,
 				'post_status'    => 'publish',
-				'posts_per_page' => $posts_per_page ? $posts_per_page : - 1,
+				'posts_per_page' => $posts_per_page,
 				'author'         => $user_id,
 				'paged'          => $current_page,
 				'meta_query'     => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query

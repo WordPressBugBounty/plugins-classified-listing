@@ -49,6 +49,24 @@ class EmbeddingService {
 	 * Perform semantic search using cosine similarity
 	 */
 	public function search( $query, $limit = 0, $action = '' ) {
+		$query = trim( (string) preg_replace( '/\s+/u', ' ', (string) $query ) );
+		$query = mb_substr( $query, 0, absint( apply_filters( 'rtcl_semantic_search_max_length', 200 ) ) );
+		if ( mb_strlen( $query ) < 2 ) {
+			return [];
+		}
+
+		// Each uncached search costs a paid embedding API call and scans every stored embedding, so
+		// results are cached briefly and fresh lookups are rate-limited per visitor. An empty result
+		// makes callers fall back to the normal keyword search.
+		$cache_key = 'rtcl_sem_' . md5( mb_strtolower( $query ) . '|' . (int) $limit . '|' . $action );
+		$cached    = get_transient( $cache_key );
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
+		if ( Functions::is_rate_limited( 'semantic_search', apply_filters( 'rtcl_semantic_search_rate_limit', 120 ), 10 * MINUTE_IN_SECONDS ) ) {
+			return [];
+		}
+
 		$query_embedding = $this->client->generateEmbedding( $query );
 		if ( ! $query_embedding ) {
 			return [];
@@ -57,8 +75,11 @@ class EmbeddingService {
 		$rows = EmbeddingModel::get_all();
 
 		$results = ! empty( $rows ) ? $this->find_similar( $query_embedding, $rows, $limit, $action ) : [];
+		$ids     = array_values( array_map( 'absint', wp_list_pluck( $results, 'post_id' ) ) );
 
-		return wp_list_pluck( $results, 'post_id' );
+		set_transient( $cache_key, $ids, absint( apply_filters( 'rtcl_semantic_search_cache_ttl', 15 * MINUTE_IN_SECONDS ) ) );
+
+		return $ids;
 	}
 
 	/**

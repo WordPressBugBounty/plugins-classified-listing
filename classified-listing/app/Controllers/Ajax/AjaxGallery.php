@@ -167,7 +167,7 @@ class AjaxGallery {
 			}
 			$parent_post   = $parent_listing->get_listing();
 			$post_author   = (int) $parent_post->post_author;
-			$is_temp_guest = ( 'rtcl-temp' === $parent_post->post_status && 0 === $post_author && Functions::is_enable_post_for_unregister() );
+			$is_temp_guest = ( 0 === $post_author && Functions::is_enable_post_for_unregister() && Functions::is_guest_temp_listing_owner( $parent_post_id ) );
 
 			if ( ! $is_temp_guest && ! Functions::current_user_can( 'edit_' . rtcl()->post_type, $parent_post_id ) ) {
 				echo wp_json_encode( [
@@ -205,6 +205,7 @@ class AjaxGallery {
 		$status = wp_handle_upload( $_FILES['async-upload'], [
 			'test_form' => true,
 			'action'    => 'rtcl_gallery_upload',
+			'mimes'     => Functions::get_image_upload_mimes(),
 		] );
 
 		if ( isset( $status['error'] ) ) {
@@ -246,6 +247,7 @@ class AjaxGallery {
 				'post_type'       => rtcl()->post_type,
 				'comments_status' => 'closed',
 			] ) );
+			Functions::assign_guest_temp_listing( $parent_post_id );
 
 			remove_filter( "post_type_link", "__return_empty_string" );
 		}

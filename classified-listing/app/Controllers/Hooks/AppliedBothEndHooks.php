@@ -128,7 +128,11 @@ class AppliedBothEndHooks {
 	 * @return \WP_Error
 	 */
 	static function add_rtcl_checkout_validation( $errors, $checkout_data, $pricing, $gateway ) {
-		if ( ! is_a( $pricing, Pricing::class ) && ! $pricing->exists() ) {
+		if ( ! is_a( $pricing, Pricing::class ) || ! $pricing->exists() ) {
+			$errors->add( 'rtcl_checkout_error_empty_pricing', __( "No pricing selected to make payment.", "classified-listing" ) );
+			$pricing = null;
+		} elseif ( ! in_array( get_post_status( $pricing->getId() ), (array) apply_filters( 'rtcl_checkout_allowed_pricing_statuses', [ 'publish', 'private' ], $pricing ), true ) ) {
+			// Draft, pending or trashed plans are not for sale.
 			$errors->add( 'rtcl_checkout_error_empty_pricing', __( "No pricing selected to make payment.", "classified-listing" ) );
 		}
 		if ( ! $gateway || ! is_object( $gateway ) ) {
@@ -140,6 +144,12 @@ class AppliedBothEndHooks {
 		          || ! rtcl()->factory->get_listing( $checkout_data['listing_id'] ) )
 		) {
 			$errors->add( 'rtcl_checkout_error_empty_listing', __( "No ad selected to make payment.", "classified-listing" ) );
+		} elseif ( $pricing && 'regular' === $pricing->getType() ) {
+			// A promotion can only be bought for a listing the user may edit (owner, admin, or e.g. a store manager via rtcl_current_user_can).
+			$listing_id = absint( $checkout_data['listing_id'] );
+			if ( ! Functions::current_user_can( 'edit_' . rtcl()->post_type, $listing_id ) && ! current_user_can( 'edit_others_' . rtcl()->post_type . 's' ) ) {
+				$errors->add( 'rtcl_checkout_error_listing_permission', __( "You do not have permission to promote this ad.", "classified-listing" ) );
+			}
 		}
 
 		return $errors;
