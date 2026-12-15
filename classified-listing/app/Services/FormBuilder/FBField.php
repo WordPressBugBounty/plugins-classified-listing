@@ -326,9 +326,9 @@ class FBField {
 			'showDropdowns'    => true,
 			'timePicker'       => false !== strpos( $dateFormat, 'h:i A' ) || false !== strpos( $dateFormat, 'H:i' ) || false !== strpos( $dateFormat, 'h:i a' ),
 			'timePicker24Hour' => false !== strpos( $dateFormat, 'H:i' ),
-			'locale'           => [
+			'locale'           => array_merge( LocalizedString::date_range_picker_locale(), [
 				'format' => $format,
-			],
+			] ),
 		] );
 
 		return apply_filters( 'rtcl_custom_field_date_options', $options, $this );

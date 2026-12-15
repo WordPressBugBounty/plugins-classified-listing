@@ -5,7 +5,7 @@ Tags: business directory, classifieds, directory plugin, listings, directory
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 6.3.1
+Stable tag: 6.3.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -343,6 +343,19 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 * Español by [4aiur](https://wordpress.org/support/users/4aiur/)
 
 == Changelog ==
+
+= 6.3.3 ( 15 Dec, 2026 ) =
+* Fixed: Ajax Filter date calendar now shows month and weekday names in the site language.
+
+= 6.3.2 (14 Dec, 2026) =
+* Added: ZIP code search - in keyword search and a new Ajax Filter Builder "ZIP Code" item.
+* Fixed: Listing form "No data", phone validation and date month names now follow the site language.
+* Fixed: Listing saves keep unchanged checkboxes, enforce required fields and report failures correctly.
+* Fixed: Security - guests can no longer edit others' unsaved listings. Thanks Priyanshu Kumar Thakur.
+* Fixed: Security - owners can no longer change admin-only fields, category or type after posting.
+* Fixed: Security - stricter listing file/image delete checks; rate limits ignore fake IP headers.
+* Fixed: Security - app login tokens use a per-site secret; app users must log in again.
+* Fixed: PHP deprecation notice in listing emails when the email footer text is empty.
 
 = 6.3.1 (Nov 24, 2026) =
 * Fixed: Security - stored XSS in sliders, maps and date pickers; safer uploads, exports and CSV files.

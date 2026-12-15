@@ -130,7 +130,7 @@ class RtclEmails {
 		do_action( 'rtcl_email_header', $email );
 
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo wpautop( wptexturize( $message ) );
+		echo wpautop( wptexturize( (string) $message ) );
 
 		do_action( 'rtcl_email_footer', $email );
 

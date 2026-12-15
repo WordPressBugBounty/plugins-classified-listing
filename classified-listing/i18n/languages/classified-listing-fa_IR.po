@@ -16299,3 +16299,127 @@ msgstr "%1$s: %2$s%% از %3$s"
 #: src/form-builder/utils/responsive.js:58
 msgid "%1$s: %2$s%%"
 msgstr "%1$s: %2$s%%"
+
+#: app/Services/FormBuilder/LocalizedString.php:47
+msgid "No data"
+msgstr "داده‌ای وجود ندارد"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long"
+msgid "January"
+msgstr "ژانویه"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long"
+msgid "February"
+msgstr "فوریه"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long"
+msgid "March"
+msgstr "مارس"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long"
+msgid "April"
+msgstr "آوریل"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long"
+msgid "May"
+msgstr "مه"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long"
+msgid "June"
+msgstr "ژوئن"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long"
+msgid "July"
+msgstr "ژوئیه"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long"
+msgid "August"
+msgstr "اوت"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long"
+msgid "September"
+msgstr "سپتامبر"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long"
+msgid "October"
+msgstr "اکتبر"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long"
+msgid "November"
+msgstr "نوامبر"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long"
+msgid "December"
+msgstr "دسامبر"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long, after day number"
+msgid "January"
+msgstr "ژانویه"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long, after day number"
+msgid "February"
+msgstr "فوریه"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long, after day number"
+msgid "March"
+msgstr "مارس"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long, after day number"
+msgid "April"
+msgstr "آوریل"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long, after day number"
+msgid "May"
+msgstr "مه"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long, after day number"
+msgid "June"
+msgstr "ژوئن"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long, after day number"
+msgid "July"
+msgstr "ژوئیه"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long, after day number"
+msgid "August"
+msgstr "اوت"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long, after day number"
+msgid "September"
+msgstr "سپتامبر"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long, after day number"
+msgid "October"
+msgstr "اکتبر"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long, after day number"
+msgid "November"
+msgstr "نوامبر"
+
+#: app/Services/FormBuilder/LocalizedString.php
+msgctxt "calendar month long, after day number"
+msgid "December"
+msgstr "دسامبر"

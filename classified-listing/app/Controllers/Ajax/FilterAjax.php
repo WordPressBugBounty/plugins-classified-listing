@@ -258,6 +258,21 @@ class FilterAjax {
 			}
 		}
 
+		$zipcode = Functions::sanitize_zipcode_search( $params['filter_zipcode'] ?? '' );
+		if ( '' !== $zipcode ) {
+			$args['meta_query'][] = [
+				'key'     => 'zipcode',
+				'value'   => $zipcode,
+				'compare' => '=',
+			];
+			$active_filters[]     = [
+				'id'       => 'filter_zipcode',
+				'itemId'   => 'zipcode',
+				'label'    => __( 'ZIP Code', 'classified-listing' ),
+				'selected' => [ 'filter_zipcode' => $zipcode ],
+			];
+		}
+
 		$params['filter_tag'] = ! empty( $params['filter_tag'] ) ? ( is_string( $params['filter_tag'] ) ? explode( ',', $params['filter_tag'] ) : $params['filter_tag'] ) : [];
 		if ( ! empty( $params['filter_tag'] ) ) {
 			$rawIds = array_filter( array_map( 'absint', $params['filter_tag'] ) );

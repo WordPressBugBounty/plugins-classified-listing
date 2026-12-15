@@ -5,6 +5,7 @@ namespace Rtcl\Models;
 use DateTime;
 use Rtcl\Helpers\Functions;
 use Rtcl\Resources\Options;
+use Rtcl\Services\FormBuilder\LocalizedString;
 
 class RtclCFGField {
 
@@ -731,9 +732,9 @@ class RtclCFGField {
 			'showDropdowns'    => true,
 			'timePicker'       => $date_type == 'date_time' || $date_type == 'date_time_range',
 			'timePicker24Hour' => false !== strpos( $js_format, 'HH:mm' ),
-			'locale'           => [
+			'locale'           => array_merge( LocalizedString::date_range_picker_locale(), [
 				'format' => $js_format
-			]
+			] )
 		] );
 
 		return apply_filters( 'rtcl_custom_field_date_options', $options, $this );

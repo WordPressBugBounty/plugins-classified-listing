@@ -239,6 +239,7 @@ class TemplateHooks {
 		add_action( 'rtcl_widget_ajax_filter_render_category', [ __CLASS__, 'ajax_filter_render_category' ], 10, 3 );
 		add_action( 'rtcl_widget_ajax_filter_render_location', [ __CLASS__, 'ajax_filter_render_location' ], 10, 3 );
 		add_action( 'rtcl_widget_ajax_filter_render_tag', [ __CLASS__, 'ajax_filter_render_tag' ], 10, 3 );
+		add_action( 'rtcl_widget_ajax_filter_render_zipcode', [ __CLASS__, 'ajax_filter_render_zipcode' ], 10, 3 );
 		add_action( 'rtcl_widget_ajax_filter_render_price_range', [
 			__CLASS__,
 			'ajax_filter_render_price_range',
@@ -451,6 +452,31 @@ class TemplateHooks {
 		Functions::print_html( $object->render_filter_item( $itemData, $options ), true );
 	}
 
+
+	/**
+	 * @param  array  $itemData
+	 * @param  array  $filterData
+	 * @param  AjaxFilter  $object
+	 *
+	 * @return void
+	 */
+	public static function ajax_filter_render_zipcode( $itemData, $filterData, $object ) {
+		$zipcode            = Functions::sanitize_zipcode_search( $_GET['filter_zipcode'] ?? '' ); /* phpcs:ignore WordPress.Security.NonceVerification.Recommended */
+		$itemData['title']  = ! empty( $itemData['title'] ) ? $itemData['title'] : esc_html__( 'ZIP Code', 'classified-listing' );
+		$placeholder        = ! empty( $itemData['placeholder'] ) ? $itemData['placeholder'] : esc_html__( 'Enter ZIP code', 'classified-listing' );
+		$itemData['active'] = '' !== $zipcode;
+		$field_html         = sprintf(
+			'<div class="rtcl-ajax-filter-text rtcl-ajax-filter-zipcode">
+				<input name="filter_zipcode" type="text" aria-label="%3$s" autocomplete="postal-code" maxlength="12" value="%1$s" class="rtcl-form-control rtcl-filter-text-field" placeholder="%2$s">
+				<i class="rtcl-clear-text rtcl-icon-trash"></i>
+			</div>',
+			esc_attr( $zipcode ),
+			esc_attr( $placeholder ),
+			esc_attr( $itemData['title'] )
+		);
+		$options            = [ 'name' => 'filter_zipcode', 'field_type' => 'text' ];
+		Functions::print_html( $object->render_filter_item( $itemData, $options, $field_html ), true );
+	}
 
 	/**
 	 * @param  array  $itemData

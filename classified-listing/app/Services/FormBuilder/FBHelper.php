@@ -1167,10 +1167,18 @@ class FBHelper {
 	 * @param array $rawFormData
 	 * @param Form | Model $form
 	 * @param Listing | null $listing
+	 * @param array $args {
+	 *     Optional.
+	 *
+	 *     @type bool $is_admin_end    Whether the form is submitted from the admin listing editor.
+	 *     @type bool $skip_admin_only Skip admin-only fields: the caller does not save them for this user.
+	 * }
 	 *
 	 * @return array
 	 */
-	public static function formDataValidation( $rawFormData, $form, $listing ) {
+	public static function formDataValidation( $rawFormData, $form, $listing, $args = [] ) {
+		$isAdminEnd    = ! empty( $args['is_admin_end'] );
+		$skipAdminOnly = ! empty( $args['skip_admin_only'] );
 		$errors = [];
 		$sections = $form->sections;
 		$fields = $form->fields;
@@ -1193,6 +1201,9 @@ class FBHelper {
 						if ( empty( $field ) || empty( $availableFields[$field['element']] ) ) {
 							continue;
 						}
+						if ( $skipAdminOnly && self::isAdminOnlyField( $field ) ) {
+							continue;
+						}
 						$uuid = $field['uuid'];
 						$name = !empty( $field['name'] ) ? $field['name'] : null;
 						// Validate unless the field's conditional logic is enabled AND its condition fails
@@ -1202,8 +1213,13 @@ class FBHelper {
 
 							if ( $field['element'] === 'repeater' ) {
 								$_errors = self::isValidateRepeaterField( $rawFormData[$name] ?? '', $field, $listing );
+							} elseif ( isset( $rawFormData[$name] ) ) {
+								$_errors = self::isValidateField( $rawFormData[$name], $field, $listing );
+							} elseif ( self::isValidatedWhenOmitted( $field, $isAdminEnd ) ) {
+								// A field left out of the request is saved as empty, so it must pass "required" as empty.
+								$_errors = self::isValidateField( '', $field, $listing );
 							} else {
-								$_errors = isset( $rawFormData[$name] ) ? self::isValidateField( $rawFormData[$name], $field, $listing ) : null;
+								$_errors = null;
 							}
 
 							if ( $_errors ) {
@@ -1216,6 +1232,234 @@ class FBHelper {
 		}
 
 		return $errors;
+	}
+
+	/**
+	 * Whether a visible field that is missing from the submitted form data must still be validated (as empty).
+	 *
+	 * The listing save writes an empty value for these elements when their key is absent, so skipping
+	 * validation would let a request that simply omits a required field erase its stored value.
+	 * Elements that are saved through other requests (images, files) or that keep their stored
+	 * value when absent (category, location, pricing, map…) are not listed.
+	 *
+	 * @param array $field      Form field.
+	 * @param bool  $isAdminEnd Whether the form is submitted from the admin listing editor.
+	 *
+	 * @return bool
+	 */
+	public static function isValidatedWhenOmitted( array $field, bool $isAdminEnd = false ): bool {
+		$element = $field['element'] ?? '';
+
+		// Admin-only fields are not rendered for listing owners, so owners never send them.
+		if ( ! $isAdminEnd && self::isAdminOnlyField( $field ) ) {
+			return false;
+		}
+
+		// In the admin editor, title and description come from the WordPress editor, not the form data.
+		if ( $isAdminEnd && in_array( $element, [ 'title', 'description' ], true ) ) {
+			return false;
+		}
+
+		$elements = apply_filters( 'rtcl_fb_validate_omitted_field_elements', [
+			'title',
+			'description',
+			'excerpt',
+			'listing_type',
+			'zipcode',
+			'address',
+			'phone',
+			'whatsapp',
+			'telegram',
+			'email',
+			'website',
+			'text',
+			'textarea',
+			'number',
+			'select',
+			'radio',
+			'checkbox',
+			'date',
+			'url',
+			'color_picker',
+		], $field, $isAdminEnd );
+
+		return is_array( $elements ) && in_array( $element, $elements, true );
+	}
+
+	/**
+	 * Whether a form field is marked "admin use only".
+	 *
+	 * @param array $field Form field.
+	 *
+	 * @return bool
+	 */
+	public static function isAdminOnlyField( array $field ): bool {
+		return in_array( $field['admin_use_only'] ?? false, [ true, 'true', 1, '1' ], true );
+	}
+
+	/**
+	 * Whether the current user may use the admin listing editor's powers: switch the form, change
+	 * the category or listing type after posting, and fill admin-only fields.
+	 *
+	 * @param int $listing_id Listing ID, 0 for a new listing.
+	 *
+	 * @return bool
+	 */
+	public static function currentUserCanAdminEditListing( int $listing_id = 0 ): bool {
+		$can = current_user_can( 'edit_others_' . rtcl()->post_type . 's' );
+
+		return (bool) apply_filters( 'rtcl_fb_current_user_can_admin_edit_listing', $can, $listing_id );
+	}
+
+	/**
+	 * Update a single-value listing meta and report whether the value is stored.
+	 *
+	 * update_post_meta() also returns false when the stored value is already identical, so a false
+	 * result only counts as a failure when the stored value differs from the requested one.
+	 *
+	 * @param int    $listing_id Listing ID.
+	 * @param string $meta_key   Meta key.
+	 * @param mixed  $meta_value Meta value (slashed, like update_post_meta() expects).
+	 *
+	 * @return bool True when the value is stored.
+	 */
+	public static function updateListingMeta( int $listing_id, string $meta_key, $meta_value ): bool {
+		if ( false !== update_post_meta( $listing_id, $meta_key, $meta_value ) ) {
+			return true;
+		}
+
+		// Compare the way the database stores it: an UPDATE that changes no row also returns false.
+		$expected = maybe_serialize( sanitize_meta( $meta_key, wp_unslash( $meta_value ), 'post', get_post_type( $listing_id ) ) );
+		$stored   = get_post_meta( $listing_id, $meta_key, false );
+		if ( empty( $stored ) || ! is_array( $stored ) ) {
+			return false;
+		}
+		foreach ( $stored as $storedValue ) {
+			if ( (string) maybe_serialize( $storedValue ) !== (string) $expected ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * Delete a listing meta and report whether it is gone.
+	 *
+	 * @param int    $listing_id Listing ID.
+	 * @param string $meta_key   Meta key.
+	 *
+	 * @return bool True when no value is stored any more.
+	 */
+	public static function deleteListingMeta( int $listing_id, string $meta_key ): bool {
+		return delete_post_meta( $listing_id, $meta_key ) || ! metadata_exists( 'post', $listing_id, $meta_key );
+	}
+
+	/**
+	 * Store a multi-value listing meta (one row per value, e.g. checkbox fields) without losing data.
+	 *
+	 * Unchanged values are left untouched. New values are added before removed ones are deleted,
+	 * so a failed write never leaves the field emptier than it was before the update.
+	 *
+	 * @param int    $listing_id Listing ID.
+	 * @param string $meta_key   Meta key.
+	 * @param mixed  $values     New values (slashed, like add_post_meta() expects). Empty values are ignored.
+	 *
+	 * @return bool True when every write succeeded.
+	 */
+	public static function updateListingMultiMeta( int $listing_id, string $meta_key, $values ): bool {
+		$newValues = [];
+		foreach ( is_array( $values ) ? $values : [] as $value ) {
+			if ( $value && is_scalar( $value ) ) {
+				$newValues[] = (string) wp_unslash( $value );
+			}
+		}
+		$newValues = array_values( array_unique( $newValues ) );
+
+		// Keep the stored value itself next to its string form: deleting by value needs the original.
+		$oldValues = [];
+		foreach ( get_post_meta( $listing_id, $meta_key, false ) as $storedValue ) {
+			$oldValues[ is_scalar( $storedValue ) ? (string) $storedValue : maybe_serialize( $storedValue ) ] = $storedValue;
+		}
+
+		$toAdd    = array_diff( $newValues, array_map( 'strval', array_keys( $oldValues ) ) );
+		$toDelete = array_diff( array_map( 'strval', array_keys( $oldValues ) ), $newValues );
+
+		foreach ( $toAdd as $value ) {
+			if ( ! add_post_meta( $listing_id, $meta_key, wp_slash( $value ) ) ) {
+				return false; // Stop before deleting anything: the previous values stay in place.
+			}
+		}
+
+		$success = true;
+		foreach ( $toDelete as $key ) {
+			if ( ! delete_post_meta( $listing_id, $meta_key, wp_slash( $oldValues[ $key ] ) ) ) {
+				$success = false;
+			}
+		}
+
+		return $success;
+	}
+
+	/**
+	 * Save the meta data collected from a listing form submission.
+	 *
+	 * Shared by the listing form AJAX handler and the Pro REST API.
+	 *
+	 * @param int   $listing_id Listing ID.
+	 * @param array $metaData   Items of [ 'name' => meta key, 'value' => slashed value, 'field' => form field (optional) ].
+	 * @param array $args {
+	 *     Optional.
+	 *
+	 *     @type bool $skip_ad_type Do not change the listing type (owners cannot change it after posting).
+	 * }
+	 *
+	 * @return string[] Meta keys that could not be saved. Empty when everything was saved.
+	 */
+	public static function saveListingMetaData( int $listing_id, array $metaData, array $args = [] ): array {
+		$skipAdType = ! empty( $args['skip_ad_type'] );
+		$failed     = [];
+
+		foreach ( $metaData as $metaItem ) {
+			if ( empty( $metaItem['name'] ) ) {
+				continue;
+			}
+			$metaItemName = $metaItem['name'];
+			if ( $skipAdType && 'ad_type' === $metaItemName ) {
+				continue;
+			}
+			$metaItemValue = $metaItem['value'] ?? null;
+			$element       = ! empty( $metaItem['field']['element'] ) ? $metaItem['field']['element'] : '';
+
+			if ( 'date' === $element && is_array( $metaItemValue ) && ! empty( $metaItemValue ) ) {
+				foreach ( $metaItemValue as $key => $v ) {
+					if ( ! self::updateListingMeta( $listing_id, $metaItemName . '_' . $key, $v ) ) {
+						$failed[] = $metaItemName . '_' . $key;
+					}
+				}
+				continue;
+			}
+
+			if ( 'date' === $element ) {
+				$saved = self::updateListingMeta( $listing_id, $metaItemName, $metaItemValue );
+			} elseif ( 'checkbox' === $element ) {
+				$saved = self::updateListingMultiMeta( $listing_id, $metaItemName, $metaItemValue );
+			} elseif ( 'social_profiles' === $element ) {
+				$saved = ! empty( $metaItemValue )
+					? self::updateListingMeta( $listing_id, '_rtcl_social_profiles', $metaItemValue )
+					: self::deleteListingMeta( $listing_id, '_rtcl_social_profiles' );
+			} elseif ( $element && null === $metaItemValue ) {
+				$saved = self::deleteListingMeta( $listing_id, $metaItemName );
+			} else {
+				$saved = self::updateListingMeta( $listing_id, $metaItemName, $metaItemValue );
+			}
+
+			if ( ! $saved ) {
+				$failed[] = $metaItemName;
+			}
+		}
+
+		return $failed;
 	}
 
 	/**

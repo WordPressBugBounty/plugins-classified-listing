@@ -2501,6 +2501,25 @@ class Options {
 					],
 				],
 			],
+			'zipcode'       => [
+				'label'  => esc_html__( 'ZIP Code', 'classified-listing' ),
+				'icon'   => 'rtcl-icon-location',
+				'fields' => [
+					[
+						'label'    => esc_html__( 'Item title', 'classified-listing' ),
+						'id'       => 'title',
+						'default'  => __( 'ZIP Code', 'classified-listing' ),
+						'type'     => 'text',
+						'required' => 1,
+					],
+					[
+						'label'   => esc_html__( 'Placeholder', 'classified-listing' ),
+						'id'      => 'placeholder',
+						'default' => __( 'Enter ZIP code', 'classified-listing' ),
+						'type'    => 'text',
+					],
+				],
+			],
 			'tag'           => [
 				'label'    => esc_html__( 'Tags', 'classified-listing' ),
 				'icon'     => 'rtcl-icon-tags',

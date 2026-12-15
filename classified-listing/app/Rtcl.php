@@ -502,12 +502,26 @@ if ( ! class_exists( Rtcl::class ) ) {
 		}
 
 		/**
-		 * Api secret string.
+		 * Secret used to sign and verify the mobile app API tokens (JWT).
+		 *
+		 * Unique per site: derived from the site's own WordPress auth salt, so it is never
+		 * shared between installs or visible in the plugin source. Sites can pin their own
+		 * value with the RTCL_API_JWT_SECRET constant (32+ characters) in wp-config.php.
+		 * Changing the salts or the constant signs every app user out.
 		 *
 		 * @return string
 		 */
 		public function getApiSecret() {
-			return 'jdkahiu99n23948234n2329339nc248239';
+			if ( defined( 'RTCL_API_JWT_SECRET' ) && is_string( RTCL_API_JWT_SECRET ) && strlen( RTCL_API_JWT_SECRET ) >= 32 ) {
+				return RTCL_API_JWT_SECRET;
+			}
+
+			if ( ! function_exists( 'wp_salt' ) ) {
+				// Too early (before pluggable functions load): never fall back to a shared value.
+				return bin2hex( random_bytes( 32 ) );
+			}
+
+			return hash_hmac( 'sha256', 'rtcl_rest_api_jwt', wp_salt( 'auth' ) );
 		}
 
 		/**

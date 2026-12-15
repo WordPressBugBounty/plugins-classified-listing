@@ -40,7 +40,7 @@ defined( 'ABSPATH' ) || exit;
 						<tr>
 							<td colspan="2" valign="middle" id="credit"
 								style="<?php echo esc_attr( Functions::email_template_footer_credit_style( $email ) ); ?>">
-								<?php echo wp_kses_post( wpautop( wptexturize( $email->get_footer_text() ) ) ); ?>
+								<?php echo wp_kses_post( wpautop( wptexturize( (string) $email->get_footer_text() ) ) ); ?>
 							</td>
 						</tr>
 					</table>

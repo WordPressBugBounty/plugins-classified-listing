@@ -16,6 +16,38 @@ class GeoQuery {
 		add_filter( 'posts_join', [ $this, 'posts_join' ], 10, 2 );
 		add_filter( 'posts_where', [ $this, 'posts_where' ], 10, 2 );
 		add_filter( 'posts_orderby', [ $this, 'posts_orderby' ], 10, 2 );
+		add_filter( 'posts_search', [ $this, 'posts_search_zipcode' ], 10, 2 );
+	}
+
+	/**
+	 * Let a keyword search that looks like a ZIP / postal code also match the listing's zipcode meta.
+	 *
+	 * @param string    $search Search SQL built by WP_Query.
+	 * @param \WP_Query $query  Query object.
+	 *
+	 * @return string
+	 */
+	public function posts_search_zipcode( $search, $query ) {
+		global $wpdb;
+		if ( empty( $search ) || ! apply_filters( 'rtcl_search_by_zipcode', true ) ) {
+			return $search;
+		}
+		$post_type = (array) $query->get( 'post_type' );
+		if ( ! in_array( rtcl()->post_type, $post_type, true ) ) {
+			return $search;
+		}
+		$term = trim( (string) $query->get( 's' ) );
+		// Postal codes only: letters, digits, space or dash, 3-12 chars, at least one digit.
+		if ( ! preg_match( '/^(?=.*\d)[A-Za-z0-9\- ]{3,12}$/', $term ) ) {
+			return $search;
+		}
+		$zip_sql = $wpdb->prepare(
+			"{$wpdb->posts}.ID IN ( SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'zipcode' AND meta_value = %s )",
+			$term
+		);
+		$new     = preg_replace( '/^\s*AND\s*\(/', ' AND ( ' . $zip_sql . ' OR (', $search, 1, $count );
+
+		return $count ? $new . ')' : $search;
 	}
 
 	// add a calculated "distance" parameter to the sql query, using a haversine formula

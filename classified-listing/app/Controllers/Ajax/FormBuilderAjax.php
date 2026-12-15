@@ -72,9 +72,12 @@ class FormBuilderAjax {
 			return;
 		}
 
+		// The browser only reports that the form sits in the admin editor (title and description come from
+		// the WordPress editor there). Admin powers are decided here, from the user's capability.
 		$isAdminEnd  = ! empty( $_POST['isAdminEnd'] );
 		$postingType = 'new';
 		$listing_id  = ! empty( $_POST['listingId'] ) ? absint( $_POST['listingId'] ) : 0;
+		$canAdminEdit = $isAdminEnd && FBHelper::currentUserCanAdminEditListing( $listing_id );
 		$listing     = null;
 		if ( ( $listing_id && ( ! ( $listing = rtcl()->factory->get_listing( $listing_id ) ) || ( $isAdminEnd && ! current_user_can( 'edit_rtcl_listing', $listing_id ) ) || ( ! $isAdminEnd && ! Functions::current_user_can( 'edit_' . rtcl()->post_type, $listing_id ) ) ) ) || ( ! is_user_logged_in() && ! Functions::is_enable_post_for_unregister() ) ) {
 			wp_send_json_error( apply_filters( 'rtcl_fb_not_found_error_message', __( 'You do not have sufficient permissions to access this page.', 'classified-listing' ), $_REQUEST, 'permission_error' ) );
@@ -88,7 +91,7 @@ class FormBuilderAjax {
 			$form_id = absint( get_post_meta( $listing_id, '_rtcl_form_id', true ) );
 		}
 
-		if ( ( $isAdminEnd || ( $listing && ! $form_id ) ) && ! empty( $_POST['formId'] ) ) {
+		if ( ( $canAdminEdit || ( $listing && ! $form_id ) ) && ! empty( $_POST['formId'] ) ) {
 			$form_id = absint( $_POST['formId'] );
 		}
 
@@ -111,7 +114,10 @@ class FormBuilderAjax {
 
 			return;
 		}
-		$errors = FBHelper::formDataValidation( $formData, $form, $listing );
+		$errors = FBHelper::formDataValidation( $formData, $form, $listing, [
+			'is_admin_end'    => $isAdminEnd,
+			'skip_admin_only' => ! $canAdminEdit,
+		] );
 
 		if ( ! empty( $errors ) ) {
 			wp_send_json_error( apply_filters( 'rtcl_error_validation_update_listing', [ 'errors' => $errors ], $formData, $sections ) );
@@ -198,6 +204,10 @@ class FormBuilderAjax {
 		}
 
 		foreach ( $fields as $fieldId => $field ) {
+			// Only admins may set admin-only fields; for everyone else the stored value stays as it is.
+			if ( ! $canAdminEdit && FBHelper::isAdminOnlyField( $field ) ) {
+				continue;
+			}
 			$name     = ! empty( $field['name'] ) ? $field['name'] : '';
 			$element  = $field['element'];
 			$rawValue = $formData[ $name ] ?? '';
@@ -450,15 +460,26 @@ class FormBuilderAjax {
 			'value' => $form_id,
 		];
 
-		if ( ! empty( $taxonomy['category'] ) && ( $isAdminEnd || $postingType === 'new' || ( $listing && $postingType === 'update' && empty( $listing->get_categories() ) ) ) ) {
-			wp_set_object_terms( $listing_id, $taxonomy['category'], rtcl()->category );
+		$failedMeta = [];
+		// Only a real write error counts: a taxonomy that is not registered (e.g. locations in geo mode) was never saved.
+		$termsFailed = static function ( $result, $taxonomyName ) {
+			return is_wp_error( $result ) && taxonomy_exists( $taxonomyName );
+		};
+		if ( ! empty( $taxonomy['category'] ) && ( $canAdminEdit || $postingType === 'new' || ( $listing && $postingType === 'update' && empty( $listing->get_categories() ) ) ) ) {
+			if ( $termsFailed( wp_set_object_terms( $listing_id, $taxonomy['category'], rtcl()->category ), rtcl()->category ) ) {
+				$failedMeta[] = rtcl()->category;
+			}
 		}
 
 		if ( ! empty( $taxonomy['location'] ) ) {
-			wp_set_object_terms( $listing_id, $taxonomy['location'], rtcl()->location );
+			if ( $termsFailed( wp_set_object_terms( $listing_id, $taxonomy['location'], rtcl()->location ), rtcl()->location ) ) {
+				$failedMeta[] = rtcl()->location;
+			}
 		}
 
-		wp_set_object_terms( $listing_id, ! empty( $taxonomy['tag'] ) ? $taxonomy['tag'] : null, rtcl()->tag );
+		if ( $termsFailed( wp_set_object_terms( $listing_id, ! empty( $taxonomy['tag'] ) ? $taxonomy['tag'] : null, rtcl()->tag ), rtcl()->tag ) ) {
+			$failedMeta[] = rtcl()->tag;
+		}
 
 		if ( FBHelper::isEnableSlugBuilder( $form ) ) {
 			$generated_slug = FBHelper::generateSlugFromBuilder( $form, $formData, $listing_id );
@@ -477,50 +498,21 @@ class FormBuilderAjax {
 
 		$metaData = apply_filters( 'rtcl_fb_metadata_fields_before_save', $metaData, $postingType );
 		/* meta data */
-		if ( ! empty( $metaData ) ) {
-			foreach ( $metaData as $metaItem ) {
-				if ( ! empty( $metaItem['name'] ) ) {
-					$metaItemName = $metaItem['name'];
-					if ( ! $isAdminEnd && ( $postingType === 'update' && 'ad_type' === $metaItemName && $listing->get_ad_type() ) ) {
-						continue;
-					}
-					$metaItemValue = $metaItem['value'];
-					if ( ! empty( $metaItem['field'] ) ) {
-						if ( $metaItem['field']['element'] === 'date' ) {
-							if ( is_array( $metaItemValue ) && ! empty( $metaItemValue ) ) {
-								foreach ( $metaItemValue as $key => $v ) {
-									update_post_meta( $listing_id, $metaItemName . '_' . $key, $v );
-								}
-							} else {
-								update_post_meta( $listing_id, $metaItemName, $metaItemValue );
-							}
-						} elseif ( $metaItem['field']['element'] === 'checkbox' ) {
-							delete_post_meta( $listing_id, $metaItemName );
-							if ( is_array( $metaItemValue ) && ! empty( $metaItemValue ) ) {
-								foreach ( $metaItemValue as $val ) {
-									if ( $val ) {
-										add_post_meta( $listing_id, $metaItemName, $val );
-									}
-								}
-							}
-						} elseif ( $metaItem['field']['element'] === 'social_profiles' ) {
-							if ( ! empty( $metaItemValue ) ) {
-								update_post_meta( $listing->get_id(), '_rtcl_social_profiles', $metaItemValue );
-							} else {
-								delete_post_meta( $listing->get_id(), '_rtcl_social_profiles' );
-							}
-						} else {
-							if ( $metaItemValue === null ) {
-								delete_post_meta( $listing_id, $metaItemName );
-							} else {
-								update_post_meta( $listing_id, $metaItemName, $metaItemValue );
-							}
-						}
-					} else {
-						update_post_meta( $listing_id, $metaItemName, $metaItemValue );
-					}
-				}
+		$failedMeta = array_merge( $failedMeta, FBHelper::saveListingMetaData( $listing_id, is_array( $metaData ) ? $metaData : [], [
+			'skip_ad_type' => ! $canAdminEdit && 'update' === $postingType && $listing->get_ad_type(),
+		] ) );
+
+		// Never report success when part of the listing could not be stored.
+		if ( ! empty( $failedMeta ) ) {
+			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+				error_log( sprintf( 'Classified Listing: listing #%d could not save: %s', $listing_id, implode( ', ', $failedMeta ) ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 			}
+			do_action( 'rtcl_listing_form_save_failed', $listing_id, $failedMeta, $postingType );
+			wp_send_json_error( apply_filters( 'rtcl_error_update_listing', [
+				'meta_save_error' => esc_html__( 'Some of your changes could not be saved. Please try again.', 'classified-listing' ),
+			] ) );
+
+			return;
 		}
 
 		if ( $postingType == 'new' ) {
@@ -579,7 +571,7 @@ class FormBuilderAjax {
 		$listing_id = absint( Functions::request( "listingId" ) );
 		$listing    = rtcl()->factory->get_listing( $listing_id );
 
-		if ( $listing && ! Functions::current_user_can( 'edit_' . rtcl()->post_type, $listing_id ) ) {
+		if ( ! $listing || ! Functions::current_user_can( 'edit_' . rtcl()->post_type, $listing_id ) ) {
 			wp_send_json_error( apply_filters( 'rtcl_fb_not_found_error_message', __( 'You do not have sufficient permissions to access this page.', 'classified-listing' ), $_REQUEST, 'permission_error' ) );
 
 			return;
@@ -1268,7 +1260,7 @@ class FormBuilderAjax {
 		$listing_id = absint( Functions::request( "listingId" ) );
 		$listing    = rtcl()->factory->get_listing( $listing_id );
 
-		if ( $listing && ! Functions::current_user_can( 'edit_' . rtcl()->post_type, $listing_id ) ) {
+		if ( ! $listing || ! Functions::current_user_can( 'edit_' . rtcl()->post_type, $listing_id ) ) {
 			wp_send_json_error( apply_filters( 'rtcl_fb_not_found_error_message', __( 'You do not have sufficient permissions to access this page.', 'classified-listing' ), $_REQUEST, 'permission_error' ) );
 
 			return;

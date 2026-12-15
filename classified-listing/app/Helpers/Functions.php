@@ -2073,8 +2073,9 @@ class Functions {
 	/**
 	 * Whether the current browser created this guest (author 0) temp listing.
 	 *
-	 * Temp listings created before guest keys existed carry no key; they keep the old
-	 * behaviour for a short grace period so in-progress guest submissions do not break.
+	 * Ownership is proven only by the browser's guest key. A temp listing without a stored
+	 * key (e.g. created before guest keys existed) has no provable owner and is never
+	 * treated as owned by a guest.
 	 *
 	 * @param int $listing_id Listing ID.
 	 *
@@ -2087,14 +2088,12 @@ class Functions {
 			return false;
 		}
 		$stored = get_post_meta( $post->ID, '_rtcl_guest_key', true );
-		if ( '' === $stored || false === $stored ) {
-			$grace = (int) apply_filters( 'rtcl_guest_temp_listing_legacy_grace', DAY_IN_SECONDS );
-
-			return ( time() - (int) get_post_time( 'U', true, $post ) ) <= $grace;
+		if ( ! is_string( $stored ) || '' === $stored ) {
+			return false;
 		}
 		$key = self::get_guest_listing_key();
 
-		return '' !== $key && hash_equals( (string) $stored, wp_hash( $key ) );
+		return '' !== $key && hash_equals( $stored, wp_hash( $key ) );
 	}
 
 	public static function dropdown_terms( $args = [], $echo = true ) {
@@ -4124,7 +4123,22 @@ class Functions {
 		if ( ! $limit || current_user_can( 'manage_rtcl_options' ) ) {
 			return false;
 		}
-		$scope = null === $scope ? self::get_ip_address() : (string) $scope;
+		if ( null === $scope ) {
+			$scope = self::get_ip_address();
+			// get_ip_address() trusts proxy headers (X-Real-IP / X-Forwarded-For) that any client can fake,
+			// so a forged value per request would get a fresh limit each time. Also cap the real connection
+			// address. It is looser (several visitors can share one proxy/CDN address) and only applies when
+			// the two differ, so normal visitors keep today's behaviour.
+			$remote = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) rest_is_ip_address( sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			if ( $remote && $remote !== $scope ) {
+				$multiplier = max( 1, absint( apply_filters( 'rtcl_rate_limit_connection_multiplier', 5, $action ) ) );
+				if ( self::is_rate_limited( $action . '|connection', $limit * $multiplier, $window, 'connection|' . $remote ) ) {
+					return true;
+				}
+			}
+		} else {
+			$scope = (string) $scope;
+		}
 		$key   = 'rtcl_rl_' . md5( $action . '|' . $scope );
 		$data  = get_transient( $key );
 		if ( ! is_array( $data ) || empty( $data['start'] ) || ( time() - (int) $data['start'] ) >= $window ) {
@@ -7464,6 +7478,23 @@ class Functions {
 	}
 
 	/**
+	 * Clean a ZIP / postal code typed into a search field.
+	 * Keeps letters, digits, spaces and dashes; returns '' when nothing valid is left.
+	 *
+	 * @param  mixed  $value
+	 *
+	 * @return string
+	 */
+	public static function sanitize_zipcode_search( $value ): string {
+		if ( ! is_scalar( $value ) ) {
+			return '';
+		}
+		$value = trim( preg_replace( '/[^A-Za-z0-9\- ]/', '', sanitize_text_field( wp_unslash( (string) $value ) ) ) );
+
+		return (string) apply_filters( 'rtcl_sanitize_zipcode_search', substr( $value, 0, 12 ), $value );
+	}
+
+	/**
 	 * Whether a stored phone / WhatsApp value contains an actual local number, as opposed to
 	 * a dial-code-only value (e.g. "+1", "+880", "++1") that the phone widget can leave behind
 	 * when a country is selected but no number is typed. Used to hide empty numbers on the
@@ -7578,9 +7609,9 @@ class Functions {
 		$post        = $listing->get_listing();
 		$post_author = (int) $post->post_author;
 
-		// Guest temp posts created during unregistered posting: only the browser that created them
-		// (or, for older posts without a key, within the legacy grace period). Logged-in users are
-		// covered too, in case the guest signed in while filling the form.
+		// Guest temp posts created during unregistered posting: only the browser holding the post's
+		// guest key (posts without a key have no provable owner). Logged-in users are covered too,
+		// in case the guest signed in while filling the form.
 		if ( 'rtcl-temp' === $post->post_status && 0 === $post_author && self::is_enable_post_for_unregister()
 		     && self::is_guest_temp_listing_owner( $post_id ) ) {
 			return true;

@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Classified Listing – AI-Powered Classified ads & Business Directory 6.3.1\n"
+"Project-Id-Version: Classified Listing – AI-Powered Classified ads & Business Directory 6.3.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/classified-listing\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-24T09:47:19+00:00\n"
+"POT-Creation-Date: 2026-12-15T04:08:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: classified-listing\n"
@@ -54,7 +54,7 @@ msgid "Listings"
 msgstr ""
 
 #: app/Controllers/Admin/AddConfig.php:37
-#: app/Resources/Options.php:6078
+#: app/Resources/Options.php:6097
 #: views/settings/moderation-settings.php:40
 msgid "Listing Form"
 msgstr ""
@@ -95,12 +95,12 @@ msgid "Contact Details"
 msgstr ""
 
 #: app/Controllers/Admin/Meta/AddMetaBox.php:75
-#: app/Resources/Options.php:5553
+#: app/Resources/Options.php:5572
 msgid "Gallery"
 msgstr ""
 
 #: app/Controllers/Admin/Meta/AddMetaBox.php:83
-#: app/Resources/Options.php:5554
+#: app/Resources/Options.php:5573
 #: app/Services/FormBuilder/FormPreDefined.php:216
 #: templates/listing-form/video-urls.php:15
 msgid "Video URL"
@@ -147,7 +147,7 @@ msgstr ""
 #: app/Controllers/Admin/Meta/AddTermMetaField.php:360
 #: app/Controllers/Admin/Meta/AddTermMetaField.php:498
 #: app/Controllers/Admin/Meta/AddTermMetaField.php:654
-#: app/Resources/Options.php:2694
+#: app/Resources/Options.php:2713
 #: app/Resources/OrderOptions.php:43
 #: views/widgets/categories.php:52
 msgid "Order"
@@ -199,7 +199,7 @@ msgstr ""
 
 #: app/Controllers/Admin/Meta/AddTermMetaField.php:474
 #: app/Controllers/Admin/Meta/AddTermMetaField.php:614
-#: app/Resources/Options.php:3357
+#: app/Resources/Options.php:3376
 #: app/Resources/PricingOptions.php:39
 #: app/Services/FormBuilder/AvailableFields.php:1134
 #: app/Services/FormBuilder/ElementCustomization.php:634
@@ -217,7 +217,7 @@ msgstr ""
 #: app/Controllers/Admin/Meta/AddTermMetaField.php:619
 #: app/Models/SettingsAPI.php:1732
 #: app/Resources/Options.php:537
-#: app/Resources/Options.php:3360
+#: app/Resources/Options.php:3379
 #: app/Resources/PricingOptions.php:22
 #: app/Resources/PricingOptions.php:324
 #: app/Widgets/AjaxFilter.php:124
@@ -232,13 +232,13 @@ msgid "Views"
 msgstr ""
 
 #: app/Controllers/Admin/Meta/ListingMetaColumn.php:32
-#: app/Controllers/Hooks/TemplateHooks.php:1377
+#: app/Controllers/Hooks/TemplateHooks.php:1403
 #: app/Helpers/Installer.php:338
 #: app/Models/Pricing.php:91
 #: app/Resources/Gallery.php:204
 #: app/Resources/Gallery.php:286
-#: app/Resources/Options.php:2982
-#: app/Services/FormBuilder/LocalizedString.php:58
+#: app/Resources/Options.php:3001
+#: app/Services/FormBuilder/LocalizedString.php:64
 #: templates/checkout/promotions.php:34
 #: views/settings/general-listing_label-settings.php:31
 #: src/blocks/pricing-table/inspector.js:265
@@ -247,7 +247,7 @@ msgid "Featured"
 msgstr ""
 
 #: app/Controllers/Admin/Meta/ListingMetaColumn.php:33
-#: app/Resources/Options.php:2769
+#: app/Resources/Options.php:2788
 #: app/Services/FormBuilder/ElementCustomization.php:688
 #: src/blocks/container/inspector.js:638
 #: src/blocks/listing-ads/constants.js:83
@@ -273,7 +273,7 @@ msgid "Status"
 msgstr ""
 
 #: app/Controllers/Admin/Meta/ListingMetaColumn.php:40
-#: app/Services/FormBuilder/LocalizedString.php:209
+#: app/Services/FormBuilder/LocalizedString.php:282
 #: src/form-builder/backend/components/TranslationModal.jsx:627
 msgid "Form"
 msgstr ""
@@ -329,7 +329,7 @@ msgid "Mark as"
 msgstr ""
 
 #: app/Controllers/Admin/Meta/ListingSubmitBoxMice.php:66
-#: app/Resources/Options.php:2706
+#: app/Resources/Options.php:2725
 #: src/blocks/all-location/inspector.js:195
 #: src/blocks/listing-ads/inspector.js:305
 msgid "View"
@@ -345,7 +345,7 @@ msgstr ""
 
 #: app/Controllers/Admin/Meta/ListingSubmitBoxMice.php:111
 #: app/Controllers/Admin/ScriptLoader.php:1293
-#: app/Controllers/Hooks/TemplateHooks.php:1584
+#: app/Controllers/Hooks/TemplateHooks.php:1610
 #: app/Resources/OrderOptions.php:22
 #: app/Resources/OrderOptions.php:23
 #: app/Services/FormBuilder/AvailableFields.php:1146
@@ -364,7 +364,7 @@ msgid "Order ID"
 msgstr ""
 
 #: app/Controllers/Admin/Meta/OrderMetaColumn.php:75
-#: app/Resources/Options.php:3251
+#: app/Resources/Options.php:3270
 #: app/Services/FormBuilder/LocalizedString.php:14
 #: app/Widgets/Filter.php:353
 #: templates/block/listing-search/search.php:212
@@ -386,8 +386,8 @@ msgid "Transaction ID"
 msgstr ""
 
 #: app/Controllers/Admin/Meta/OrderMetaColumn.php:78
-#: app/Resources/Options.php:3242
-#: app/Resources/Options.php:3256
+#: app/Resources/Options.php:3261
+#: app/Resources/Options.php:3275
 #: templates/checkout/payment-info.php:35
 #: templates/emails/email-order-details.php:60
 #: templates/myaccount/payment-history.php:30
@@ -413,12 +413,12 @@ msgstr ""
 #: app/Controllers/Admin/Meta/PricingMetaColumn.php:38
 #: app/Resources/ListingDetails.php:173
 #: app/Resources/Options.php:553
-#: app/Resources/Options.php:2688
-#: app/Resources/Options.php:3868
-#: app/Resources/Options.php:5505
-#: app/Resources/Options.php:5519
-#: app/Resources/Options.php:5537
-#: app/Resources/Options.php:5550
+#: app/Resources/Options.php:2707
+#: app/Resources/Options.php:3887
+#: app/Resources/Options.php:5524
+#: app/Resources/Options.php:5538
+#: app/Resources/Options.php:5556
+#: app/Resources/Options.php:5569
 #: app/Resources/OrderOptions.php:188
 #: app/Resources/PricingOptions.php:84
 #: app/Services/FormBuilder/AvailableFields.php:159
@@ -459,7 +459,7 @@ msgid "Additional Information"
 msgstr ""
 
 #: app/Controllers/Admin/Meta/UserMeta.php:38
-#: app/Controllers/Hooks/TemplateHooks.php:1654
+#: app/Controllers/Hooks/TemplateHooks.php:1680
 #: app/Controllers/Settings/AdminSettings.php:110
 msgid "Account Type"
 msgstr ""
@@ -472,8 +472,8 @@ msgstr ""
 #: app/Helpers/ListingStats.php:97
 #: app/Models/Countries.php:1922
 #: app/Resources/Options.php:132
-#: app/Resources/Options.php:3405
-#: app/Resources/Options.php:5558
+#: app/Resources/Options.php:3424
+#: app/Resources/Options.php:5577
 #: app/Services/FormBuilder/AvailableFields.php:369
 #: app/Services/FormBuilder/AvailableFields.php:388
 #: app/Services/FormBuilder/AvailableFields.php:1420
@@ -496,7 +496,7 @@ msgstr ""
 
 #: app/Controllers/Admin/Meta/UserMeta.php:80
 #: app/Controllers/Ajax/PublicUser.php:729
-#: app/Resources/Options.php:3423
+#: app/Resources/Options.php:3442
 #: app/Services/FormBuilder/AvailableFields.php:491
 #: app/Services/FormBuilder/AvailableFields.php:507
 #: app/Services/FormBuilder/AvailableFields.php:1422
@@ -511,10 +511,10 @@ msgstr ""
 
 #: app/Controllers/Admin/Meta/UserMeta.php:90
 #: app/Controllers/Ajax/PublicUser.php:731
-#: app/Controllers/Hooks/TemplateHooks.php:1258
-#: app/Resources/Options.php:3399
-#: app/Resources/Options.php:5507
-#: app/Resources/Options.php:5557
+#: app/Controllers/Hooks/TemplateHooks.php:1284
+#: app/Resources/Options.php:3418
+#: app/Resources/Options.php:5526
+#: app/Resources/Options.php:5576
 #: app/Services/FormBuilder/AvailableFields.php:312
 #: app/Services/FormBuilder/AvailableFields.php:330
 #: app/Services/Importers/FieldCatalog.php:69
@@ -733,10 +733,10 @@ msgid "Tag"
 msgstr ""
 
 #: app/Controllers/Admin/RegisterPostType.php:122
-#: app/Controllers/Ajax/FilterAjax.php:281
-#: app/Resources/Options.php:2505
-#: app/Resources/Options.php:5503
-#: app/Resources/Options.php:5552
+#: app/Controllers/Ajax/FilterAjax.php:296
+#: app/Resources/Options.php:2524
+#: app/Resources/Options.php:5522
+#: app/Resources/Options.php:5571
 #: app/Services/Mcp/Services/FormService.php:1679
 #: app/Services/Mcp/Services/Import/SchemaService.php:835
 #: templates/listing-form/information.php:182
@@ -955,7 +955,7 @@ msgid "No payments found in Trash"
 msgstr ""
 
 #: app/Controllers/Admin/RegisterPostType.php:326
-#: app/Helpers/Functions.php:3806
+#: app/Helpers/Functions.php:3805
 #: app/Resources/Options.php:1778
 #: views/settings/advanced-settings.php:116
 msgid "Payments"
@@ -1071,7 +1071,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: app/Controllers/Admin/RegisterPostType.php:421
-#: app/Resources/Options.php:3026
+#: app/Resources/Options.php:3045
 msgctxt "Payment status"
 msgid "Created"
 msgstr ""
@@ -1085,7 +1085,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: app/Controllers/Admin/RegisterPostType.php:433
-#: app/Resources/Options.php:3022
+#: app/Resources/Options.php:3041
 msgctxt "Payment status"
 msgid "Completed"
 msgstr ""
@@ -1099,7 +1099,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: app/Controllers/Admin/RegisterPostType.php:445
-#: app/Resources/Options.php:3025
+#: app/Resources/Options.php:3044
 msgctxt "Payment status"
 msgid "Failed"
 msgstr ""
@@ -1113,7 +1113,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: app/Controllers/Admin/RegisterPostType.php:455
-#: app/Resources/Options.php:3023
+#: app/Resources/Options.php:3042
 msgctxt "Payment status"
 msgid "Cancelled"
 msgstr ""
@@ -1127,7 +1127,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: app/Controllers/Admin/RegisterPostType.php:467
-#: app/Resources/Options.php:3024
+#: app/Resources/Options.php:3043
 msgctxt "Payment status"
 msgid "Refunded"
 msgstr ""
@@ -1141,7 +1141,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: app/Controllers/Admin/RegisterPostType.php:479
-#: app/Resources/Options.php:3021
+#: app/Resources/Options.php:3040
 msgctxt "Payment status"
 msgid "On hold"
 msgstr ""
@@ -1155,7 +1155,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: app/Controllers/Admin/RegisterPostType.php:490
-#: app/Resources/Options.php:3020
+#: app/Resources/Options.php:3039
 msgctxt "Payment status"
 msgid "Processing"
 msgstr ""
@@ -1175,7 +1175,7 @@ msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:205
 #: app/Resources/Gallery.php:341
-#: app/Services/FormBuilder/LocalizedString.php:75
+#: app/Services/FormBuilder/LocalizedString.php:81
 msgid "Edit Image"
 msgstr ""
 
@@ -1443,8 +1443,8 @@ msgid "special character"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:291
-#: app/Helpers/Functions.php:6032
-#: app/Helpers/Functions.php:6034
+#: app/Helpers/Functions.php:6046
+#: app/Helpers/Functions.php:6048
 msgid "Select an option&hellip;"
 msgstr ""
 
@@ -1499,12 +1499,12 @@ msgid "Searching&hellip;"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:308
-#: app/Helpers/Functions.php:5935
+#: app/Helpers/Functions.php:5949
 msgid "required"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:309
-#: app/Helpers/Functions.php:5937
+#: app/Helpers/Functions.php:5951
 #: views/settings/import-google.php:86
 #: views/settings/import-google.php:97
 #: views/settings/import-rss.php:56
@@ -1544,13 +1544,13 @@ msgid "Please enter in monetary decimal (%s) format without thousand separators 
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:747
-#: app/Models/RtclCFGField.php:246
+#: app/Models/RtclCFGField.php:247
 msgid "Are you sure?"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:754
-#: app/Controllers/Hooks/TemplateHooks.php:396
-#: app/Controllers/Hooks/TemplateHooks.php:442
+#: app/Controllers/Hooks/TemplateHooks.php:397
+#: app/Controllers/Hooks/TemplateHooks.php:443
 #: app/Resources/ListingDetails.php:69
 #: app/Resources/Options.php:2407
 #: app/Services/FormBuilder/AvailableFields.php:182
@@ -1568,11 +1568,11 @@ msgid "Category"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:755
-#: app/Controllers/Hooks/TemplateHooks.php:851
-#: app/Controllers/Hooks/TemplateHooks.php:1293
+#: app/Controllers/Hooks/TemplateHooks.php:877
+#: app/Controllers/Hooks/TemplateHooks.php:1319
 #: app/Resources/Options.php:62
 #: app/Resources/Options.php:2473
-#: app/Resources/Options.php:5555
+#: app/Resources/Options.php:5574
 #: app/Services/FormBuilder/AvailableFields.php:246
 #: app/Services/FormBuilder/AvailableFields.php:259
 #: app/Services/FormBuilder/AvailableFields.php:270
@@ -1613,7 +1613,7 @@ msgid "Delete Permanently"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:763
-#: app/Controllers/Hooks/TemplateHooks.php:2483
+#: app/Controllers/Hooks/TemplateHooks.php:2509
 msgid "Proceed to payment"
 msgstr ""
 
@@ -1650,7 +1650,7 @@ msgstr ""
 #. translators: 1: related to , 2: Related form
 #. translators: related something
 #: app/Controllers/Admin/ScriptLoader.php:812
-#: app/Controllers/Hooks/TemplateHooks.php:870
+#: app/Controllers/Hooks/TemplateHooks.php:896
 #, php-format
 msgid "Need to discuss something related to '%1$s' from %2$s"
 msgstr ""
@@ -1698,14 +1698,14 @@ msgid "Show All"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:869
-#: app/Controllers/Hooks/TemplateHooks.php:1968
+#: app/Controllers/Hooks/TemplateHooks.php:1994
 #: templates/global/pagination.php:21
 #: src/form-builder/backend/components/DirectoryAIForm.jsx:383
 msgid "Previous"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:870
-#: app/Controllers/Hooks/TemplateHooks.php:1969
+#: app/Controllers/Hooks/TemplateHooks.php:1995
 #: templates/global/pagination.php:41
 msgid "Next"
 msgstr ""
@@ -1734,7 +1734,7 @@ msgstr ""
 #. translators: Date formate
 #. translators: 1: month, 2: day, 3: year, 4: hour, 5: minute
 #: app/Controllers/Admin/ScriptLoader.php:1036
-#: app/Helpers/Functions.php:5863
+#: app/Helpers/Functions.php:5877
 #, php-format
 msgid "%1$s %2$s, %3$s @ %4$s:%5$s"
 msgstr ""
@@ -1776,7 +1776,7 @@ msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:1090
 #: app/Controllers/BusinessHoursController.php:548
-#: app/Controllers/Hooks/TemplateHooks.php:2363
+#: app/Controllers/Hooks/TemplateHooks.php:2389
 #: app/Resources/Gallery.php:539
 #: app/Services/FormBuilder/LocalizedString.php:10
 #: app/Services/FormBuilder/LocalizedString.php:17
@@ -1791,8 +1791,8 @@ msgid "Something went wrong. Please try again."
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:1291
-#: app/Controllers/Hooks/TemplateHooks.php:983
-#: app/Helpers/Functions.php:5856
+#: app/Controllers/Hooks/TemplateHooks.php:1009
+#: app/Helpers/Functions.php:5870
 #: app/Services/FormBuilder/LocalizedString.php:37
 #: views/settings/listing-type.php:68
 #: views/settings/listing-type.php:70
@@ -1804,8 +1804,8 @@ msgid "Edit"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:1292
-#: app/Controllers/Hooks/TemplateHooks.php:999
-#: app/Controllers/Hooks/TemplateHooks.php:1006
+#: app/Controllers/Hooks/TemplateHooks.php:1025
+#: app/Controllers/Hooks/TemplateHooks.php:1032
 #: app/Services/FormBuilder/LocalizedString.php:38
 #: templates/myaccount/favourite-listings.php:118
 #: views/settings/import-history.php:217
@@ -1821,9 +1821,10 @@ msgid "Delete"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:1294
-#: app/Helpers/Functions.php:5890
+#: app/Helpers/Functions.php:5904
 #: app/Resources/Gallery.php:466
 #: app/Services/FormBuilder/LocalizedString.php:21
+#: app/Services/FormBuilder/LocalizedString.php:258
 #: views/settings/listing-type.php:102
 #: src/blocks/container/actions.js:147
 #: src/form-builder/backend/components/editor/sidebar/Customizer/ChangeElementType.jsx:72
@@ -1881,27 +1882,28 @@ msgid "Type id is required."
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:1655
-#: app/Controllers/Hooks/TemplateHooks.php:263
+#: app/Controllers/Hooks/TemplateHooks.php:264
+#: app/Services/FormBuilder/LocalizedString.php:51
 #: templates/block/listing-search/search.php:291
 #: templates/widgets/search/inline.php:168
 #: templates/widgets/search/inline.php:180
 #: views/settings/import-google.php:75
 #: views/settings/import-google.php:150
 #: src/blocks/listing-search/layout/style-1.js:115
-#: src/form-builder/frontend/components/elements/Phone.jsx:421
+#: src/form-builder/frontend/components/elements/Phone.jsx:427
 msgid "Search"
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:1656
-#: src/form-builder/frontend/components/elements/Phone.jsx:87
+#: app/Services/FormBuilder/LocalizedString.php:49
+#: src/form-builder/frontend/components/elements/Phone.jsx:20
 #: src/form-builder/frontend/components/Form.jsx:82
 msgid "Please select a country code."
 msgstr ""
 
 #: app/Controllers/Admin/ScriptLoader.php:1657
-#: src/form-builder/frontend/components/elements/Phone.jsx:102
-#: src/form-builder/frontend/components/elements/Phone.jsx:107
-#: src/form-builder/frontend/components/elements/Phone.jsx:112
+#: app/Services/FormBuilder/LocalizedString.php:50
+#: src/form-builder/frontend/components/elements/Phone.jsx:21
 msgid "Please enter a valid phone number for the selected country."
 msgstr ""
 
@@ -2012,7 +2014,7 @@ msgstr ""
 #: app/Controllers/Ajax/AjaxListingType.php:46
 #: app/Controllers/Ajax/AjaxListingType.php:78
 #: app/Controllers/Ajax/AjaxListingType.php:152
-#: app/Controllers/Ajax/FormBuilderAjax.php:1708
+#: app/Controllers/Ajax/FormBuilderAjax.php:1700
 msgid "Session error!!"
 msgstr ""
 
@@ -2265,8 +2267,8 @@ msgid "You cannot edit images."
 msgstr ""
 
 #: app/Controllers/AIImageController.php:35
-#: app/Controllers/Ajax/FormBuilderAjax.php:734
-#: app/Controllers/Ajax/FormBuilderAjax.php:944
+#: app/Controllers/Ajax/FormBuilderAjax.php:726
+#: app/Controllers/Ajax/FormBuilderAjax.php:936
 msgid "Given file is empty to upload."
 msgstr ""
 
@@ -2331,19 +2333,19 @@ msgstr ""
 #: app/Controllers/Ajax/FormBuilderAdminAjax.php:837
 #: app/Controllers/Ajax/FormBuilderAdminAjax.php:868
 #: app/Controllers/Ajax/FormBuilderAjax.php:70
-#: app/Controllers/Ajax/FormBuilderAjax.php:575
-#: app/Controllers/Ajax/FormBuilderAjax.php:644
-#: app/Controllers/Ajax/FormBuilderAjax.php:685
-#: app/Controllers/Ajax/FormBuilderAjax.php:853
-#: app/Controllers/Ajax/FormBuilderAjax.php:889
-#: app/Controllers/Ajax/FormBuilderAjax.php:934
-#: app/Controllers/Ajax/FormBuilderAjax.php:1190
-#: app/Controllers/Ajax/FormBuilderAjax.php:1357
-#: app/Controllers/Ajax/FormBuilderAjax.php:1418
-#: app/Controllers/Ajax/FormBuilderAjax.php:1479
-#: app/Controllers/Ajax/FormBuilderAjax.php:1584
-#: app/Controllers/Ajax/FormBuilderAjax.php:1616
-#: app/Controllers/Ajax/FormBuilderAjax.php:1681
+#: app/Controllers/Ajax/FormBuilderAjax.php:567
+#: app/Controllers/Ajax/FormBuilderAjax.php:636
+#: app/Controllers/Ajax/FormBuilderAjax.php:677
+#: app/Controllers/Ajax/FormBuilderAjax.php:845
+#: app/Controllers/Ajax/FormBuilderAjax.php:881
+#: app/Controllers/Ajax/FormBuilderAjax.php:926
+#: app/Controllers/Ajax/FormBuilderAjax.php:1182
+#: app/Controllers/Ajax/FormBuilderAjax.php:1349
+#: app/Controllers/Ajax/FormBuilderAjax.php:1410
+#: app/Controllers/Ajax/FormBuilderAjax.php:1471
+#: app/Controllers/Ajax/FormBuilderAjax.php:1576
+#: app/Controllers/Ajax/FormBuilderAjax.php:1608
+#: app/Controllers/Ajax/FormBuilderAjax.php:1673
 #: app/Controllers/Ajax/PublicUser.php:1911
 #: app/Controllers/Ajax/PublicUser.php:1955
 msgid "Session error !!"
@@ -2426,11 +2428,11 @@ msgid "You do not have permission to delete images for this listing."
 msgstr ""
 
 #: app/Controllers/Ajax/AjaxGallery.php:69
-#: app/Controllers/Ajax/FormBuilderAjax.php:591
-#: app/Controllers/Ajax/FormBuilderAjax.php:652
-#: app/Controllers/Ajax/FormBuilderAjax.php:861
-#: app/Controllers/Ajax/FormBuilderAjax.php:897
-#: app/Controllers/Ajax/FormBuilderAjax.php:1264
+#: app/Controllers/Ajax/FormBuilderAjax.php:583
+#: app/Controllers/Ajax/FormBuilderAjax.php:644
+#: app/Controllers/Ajax/FormBuilderAjax.php:853
+#: app/Controllers/Ajax/FormBuilderAjax.php:889
+#: app/Controllers/Ajax/FormBuilderAjax.php:1256
 msgid "Attachment does not exist."
 msgstr ""
 
@@ -2439,17 +2441,17 @@ msgid "You are not allowed to delete listing images."
 msgstr ""
 
 #: app/Controllers/Ajax/AjaxGallery.php:87
-#: app/Controllers/Ajax/FormBuilderAjax.php:597
-#: app/Controllers/Ajax/FormBuilderAjax.php:666
-#: app/Controllers/Ajax/FormBuilderAjax.php:869
-#: app/Controllers/Ajax/FormBuilderAjax.php:905
-#: app/Controllers/Ajax/FormBuilderAjax.php:1278
+#: app/Controllers/Ajax/FormBuilderAjax.php:589
+#: app/Controllers/Ajax/FormBuilderAjax.php:658
+#: app/Controllers/Ajax/FormBuilderAjax.php:861
+#: app/Controllers/Ajax/FormBuilderAjax.php:897
+#: app/Controllers/Ajax/FormBuilderAjax.php:1270
 msgid "Incorrect attachment ID."
 msgstr ""
 
 #: app/Controllers/Ajax/AjaxGallery.php:94
-#: app/Controllers/Ajax/FormBuilderAjax.php:608
-#: app/Controllers/Ajax/FormBuilderAjax.php:1332
+#: app/Controllers/Ajax/FormBuilderAjax.php:600
+#: app/Controllers/Ajax/FormBuilderAjax.php:1324
 #: app/Controllers/Ajax/PublicUser.php:449
 msgid "File could not be deleted."
 msgstr ""
@@ -2467,7 +2469,7 @@ msgid "You do not have permission to reorder images for this listing."
 msgstr ""
 
 #: app/Controllers/Ajax/AjaxGallery.php:142
-#: app/Controllers/Ajax/FormBuilderAjax.php:730
+#: app/Controllers/Ajax/FormBuilderAjax.php:722
 msgid "Registration required to upload listing image."
 msgstr ""
 
@@ -2476,8 +2478,8 @@ msgid "You are not allowed to upload listing images."
 msgstr ""
 
 #: app/Controllers/Ajax/AjaxGallery.php:163
-#: app/Controllers/Ajax/FormBuilderAjax.php:745
-#: app/Controllers/Ajax/FormBuilderAjax.php:1021
+#: app/Controllers/Ajax/FormBuilderAjax.php:737
+#: app/Controllers/Ajax/FormBuilderAjax.php:1013
 msgid "Invalid listing ID."
 msgstr ""
 
@@ -2486,8 +2488,8 @@ msgid "You do not have permission to upload images for this listing."
 msgstr ""
 
 #: app/Controllers/Ajax/AjaxGallery.php:243
-#: app/Controllers/Ajax/FormBuilderAjax.php:794
-#: app/Controllers/Ajax/FormBuilderAjax.php:1157
+#: app/Controllers/Ajax/FormBuilderAjax.php:786
+#: app/Controllers/Ajax/FormBuilderAjax.php:1149
 msgid "RTCL Auto Temp"
 msgstr ""
 
@@ -2693,27 +2695,35 @@ msgid "Keyword"
 msgstr ""
 
 #: app/Controllers/Ajax/FilterAjax.php:189
-#: app/Controllers/Hooks/TemplateHooks.php:311
-#: app/Resources/Options.php:2556
-#: app/Resources/Options.php:5504
-#: app/Resources/Options.php:5518
-#: app/Resources/Options.php:5536
-#: app/Resources/Options.php:5547
+#: app/Controllers/Hooks/TemplateHooks.php:312
+#: app/Resources/Options.php:2575
+#: app/Resources/Options.php:5523
+#: app/Resources/Options.php:5537
+#: app/Resources/Options.php:5555
+#: app/Resources/Options.php:5566
 #: templates/listing-form/category.php:31
 msgid "Ad Type"
 msgstr ""
 
-#: app/Controllers/Ajax/FilterAjax.php:364
+#: app/Controllers/Ajax/FilterAjax.php:271
+#: app/Controllers/Hooks/TemplateHooks.php:465
+#: app/Models/Countries.php:1800
+#: app/Resources/Options.php:2505
+#: app/Resources/Options.php:2511
+msgid "ZIP Code"
+msgstr ""
+
+#: app/Controllers/Ajax/FilterAjax.php:379
 msgid "Price Filter"
 msgstr ""
 
-#: app/Controllers/Ajax/FilterAjax.php:398
-#: app/Resources/Options.php:2606
-#: app/Resources/Options.php:2611
+#: app/Controllers/Ajax/FilterAjax.php:413
+#: app/Resources/Options.php:2625
+#: app/Resources/Options.php:2630
 msgid "Radius Filter"
 msgstr ""
 
-#: app/Controllers/Ajax/FilterAjax.php:472
+#: app/Controllers/Ajax/FilterAjax.php:487
 #: app/Controllers/Ajax/InlineSearchAjax.php:114
 msgid "Invalid taxonomy."
 msgstr ""
@@ -2928,175 +2938,179 @@ msgstr ""
 msgid "Invalid AI service type."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:80
-#: app/Controllers/Ajax/FormBuilderAjax.php:583
-#: app/Controllers/Ajax/FormBuilderAjax.php:753
-#: app/Controllers/Ajax/FormBuilderAjax.php:1031
-#: app/Controllers/Ajax/FormBuilderAjax.php:1272
-#: app/Controllers/Hooks/TemplateHooks.php:2408
+#: app/Controllers/Ajax/FormBuilderAjax.php:83
+#: app/Controllers/Ajax/FormBuilderAjax.php:575
+#: app/Controllers/Ajax/FormBuilderAjax.php:745
+#: app/Controllers/Ajax/FormBuilderAjax.php:1023
+#: app/Controllers/Ajax/FormBuilderAjax.php:1264
+#: app/Controllers/Hooks/TemplateHooks.php:2434
 #: app/Shortcodes/ListingForm.php:33
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:96
+#: app/Controllers/Ajax/FormBuilderAjax.php:99
 msgid "Form not found !!"
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:110
+#: app/Controllers/Ajax/FormBuilderAjax.php:113
 msgid "Missing form field"
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:144
+#: app/Controllers/Ajax/FormBuilderAjax.php:150
 msgid "Missing required email to register user"
 msgstr ""
 
 #. translators:  new account email
 #. translators: Email address
-#: app/Controllers/Ajax/FormBuilderAjax.php:152
+#: app/Controllers/Ajax/FormBuilderAjax.php:158
 #: app/Controllers/Ajax/PublicUser.php:1741
 #, php-format
 msgid "A new account is registered, password is sent to your email(%s)."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:534
+#: app/Controllers/Ajax/FormBuilderAjax.php:512
+msgid "Some of your changes could not be saved. Please try again."
+msgstr ""
+
+#: app/Controllers/Ajax/FormBuilderAjax.php:526
 #: app/Controllers/Ajax/PublicUser.php:1832
 msgid "Thank you for submitting your ad!"
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:536
+#: app/Controllers/Ajax/FormBuilderAjax.php:528
 #: app/Controllers/Ajax/PublicUser.php:1842
 msgid "Successfully updated !!!"
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:660
+#: app/Controllers/Ajax/FormBuilderAjax.php:652
 msgid "You do not have sufficient permissions."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:672
+#: app/Controllers/Ajax/FormBuilderAjax.php:664
 msgid "File is already as featured."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:676
+#: app/Controllers/Ajax/FormBuilderAjax.php:668
 msgid "Error while making feature."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:679
+#: app/Controllers/Ajax/FormBuilderAjax.php:671
 msgid "Image successfully featured."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:692
+#: app/Controllers/Ajax/FormBuilderAjax.php:684
 msgid "You do not have sufficient permissions to set."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:698
-#: app/Controllers/Ajax/FormBuilderAjax.php:710
+#: app/Controllers/Ajax/FormBuilderAjax.php:690
+#: app/Controllers/Ajax/FormBuilderAjax.php:702
 msgid "Attachment ids not exist."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:726
+#: app/Controllers/Ajax/FormBuilderAjax.php:718
 #: app/Controllers/Ajax/InlineSearchAjax.php:54
 msgid "Unauthorized access!"
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:875
-#: app/Controllers/Ajax/FormBuilderAjax.php:911
+#: app/Controllers/Ajax/FormBuilderAjax.php:867
+#: app/Controllers/Ajax/FormBuilderAjax.php:903
 msgid "Unauthorized access"
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:940
+#: app/Controllers/Ajax/FormBuilderAjax.php:932
 msgid "Registration required to upload listing file."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:951
+#: app/Controllers/Ajax/FormBuilderAjax.php:943
 msgid "From id is empty to upload."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:963
-#: app/Controllers/Ajax/FormBuilderAjax.php:993
+#: app/Controllers/Ajax/FormBuilderAjax.php:955
+#: app/Controllers/Ajax/FormBuilderAjax.php:985
 msgid "Field id is empty to upload."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:970
-#: app/Controllers/Ajax/FormBuilderAjax.php:1002
+#: app/Controllers/Ajax/FormBuilderAjax.php:962
+#: app/Controllers/Ajax/FormBuilderAjax.php:994
 msgid "No field found to upload."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:986
-#: app/Controllers/Ajax/FormBuilderAjax.php:1232
+#: app/Controllers/Ajax/FormBuilderAjax.php:978
+#: app/Controllers/Ajax/FormBuilderAjax.php:1224
 msgid "Repeater field index is not defined."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1010
-#: app/Controllers/Ajax/FormBuilderAjax.php:1256
+#: app/Controllers/Ajax/FormBuilderAjax.php:1002
+#: app/Controllers/Ajax/FormBuilderAjax.php:1248
 msgid "Field name is empty."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1090
+#: app/Controllers/Ajax/FormBuilderAjax.php:1082
 msgid "image"
 msgid_plural "images"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1093
+#: app/Controllers/Ajax/FormBuilderAjax.php:1085
 msgid "Your file upload limit is over."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1117
+#: app/Controllers/Ajax/FormBuilderAjax.php:1109
 msgid "File is too large."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1197
+#: app/Controllers/Ajax/FormBuilderAjax.php:1189
 msgid "From id is empty to delete."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1209
-#: app/Controllers/Ajax/FormBuilderAjax.php:1239
+#: app/Controllers/Ajax/FormBuilderAjax.php:1201
+#: app/Controllers/Ajax/FormBuilderAjax.php:1231
 msgid "Field id is empty to delete."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1216
-#: app/Controllers/Ajax/FormBuilderAjax.php:1248
+#: app/Controllers/Ajax/FormBuilderAjax.php:1208
+#: app/Controllers/Ajax/FormBuilderAjax.php:1240
 msgid "No field found to delete."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1326
+#: app/Controllers/Ajax/FormBuilderAjax.php:1318
 msgid "No file found to delete."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1624
+#: app/Controllers/Ajax/FormBuilderAjax.php:1616
 msgid "You don't have permission to create tags."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1631
+#: app/Controllers/Ajax/FormBuilderAjax.php:1623
 msgid "Tag name is required"
 msgstr ""
 
 #. translators: %d: maximum allowed characters
-#: app/Controllers/Ajax/FormBuilderAjax.php:1641
+#: app/Controllers/Ajax/FormBuilderAjax.php:1633
 #, php-format
 msgid "Tag name must not exceed %d characters."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1662
-#: app/Controllers/Ajax/FormBuilderAjax.php:1669
+#: app/Controllers/Ajax/FormBuilderAjax.php:1654
+#: app/Controllers/Ajax/FormBuilderAjax.php:1661
 msgid "Error while creating new tag."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1712
+#: app/Controllers/Ajax/FormBuilderAjax.php:1704
 #: app/Controllers/Ajax/PublicUser.php:378
 msgid "Unauthorized access."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1718
+#: app/Controllers/Ajax/FormBuilderAjax.php:1710
 msgid "Please enter a prompt."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1733
+#: app/Controllers/Ajax/FormBuilderAjax.php:1725
 msgid "You have reached the AI writing limit. Please try again later."
 msgstr ""
 
-#: app/Controllers/Ajax/FormBuilderAjax.php:1743
-#: app/Controllers/Ajax/FormBuilderAjax.php:1747
+#: app/Controllers/Ajax/FormBuilderAjax.php:1735
+#: app/Controllers/Ajax/FormBuilderAjax.php:1739
 msgid "AI could not generate content right now. Please try again later."
 msgstr ""
 
@@ -3342,7 +3356,7 @@ msgid "Error!!"
 msgstr ""
 
 #: app/Controllers/Ajax/ListingAdminAjax.php:69
-#: app/Services/FormBuilder/LocalizedString.php:211
+#: app/Services/FormBuilder/LocalizedString.php:284
 msgid "Please select all field"
 msgstr ""
 
@@ -3584,8 +3598,8 @@ msgid "Your account has been updated."
 msgstr ""
 
 #: app/Controllers/Ajax/PublicUser.php:1130
-#: app/Controllers/Hooks/TemplateHooks.php:1195
-#: app/Controllers/Hooks/TemplateHooks.php:1228
+#: app/Controllers/Hooks/TemplateHooks.php:1221
+#: app/Controllers/Hooks/TemplateHooks.php:1254
 #: templates/listing-form/contact.php:45
 #: templates/listing-form/contact.php:75
 #: templates/listing-form/contact.php:104
@@ -3769,7 +3783,7 @@ msgstr ""
 #: app/Controllers/Blocks/AdminAjaxController.php:396
 #: app/Resources/Options.php:310
 #: app/Resources/Options.php:334
-#: app/Resources/Options.php:2974
+#: app/Resources/Options.php:2993
 #: app/Services/FormBuilder/ElementCustomization.php:1547
 #: views/settings/reports.php:178
 #: views/settings/reports.php:219
@@ -3835,12 +3849,13 @@ msgstr ""
 
 #: app/Controllers/BusinessHoursController.php:286
 #: app/Controllers/BusinessHoursController.php:295
+#: app/Services/FormBuilder/LocalizedString.php:257
 msgid "Apply"
 msgstr ""
 
 #: app/Controllers/BusinessHoursController.php:287
 #: app/Controllers/BusinessHoursController.php:296
-#: app/Services/FormBuilder/LocalizedString.php:137
+#: app/Services/FormBuilder/LocalizedString.php:143
 #: app/Services/Mcp/Admin/GuidelinesPage.php:639
 #: views/settings/import-google.php:131
 msgid "Clear"
@@ -3941,8 +3956,8 @@ msgstr ""
 #: app/Controllers/FormHandler.php:216
 #: app/Controllers/FormHandler.php:220
 #: app/Controllers/FormHandler.php:333
-#: app/Helpers/Functions.php:4411
-#: app/Helpers/Functions.php:4548
+#: app/Helpers/Functions.php:4425
+#: app/Helpers/Functions.php:4562
 msgid "Error:"
 msgstr ""
 
@@ -3964,7 +3979,7 @@ msgid "Need to fill all the required field."
 msgstr ""
 
 #: app/Controllers/Hooks/ActionHooks.php:110
-#: app/Services/FormBuilder/LocalizedString.php:108
+#: app/Services/FormBuilder/LocalizedString.php:114
 #: src/form-builder/backend/components/editor/elements/GoogleMapElement.jsx:103
 msgid "Don't show the Map"
 msgstr ""
@@ -4066,66 +4081,71 @@ msgstr ""
 msgid "Registration"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:264
+#: app/Controllers/Hooks/TemplateHooks.php:265
 #: app/Resources/Options.php:2388
 #: app/Resources/Options.php:2395
 msgid "Search ..."
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:283
+#: app/Controllers/Hooks/TemplateHooks.php:284
 msgid "AI Best Matches"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:350
-#: app/Resources/Options.php:3299
+#: app/Controllers/Hooks/TemplateHooks.php:351
+#: app/Resources/Options.php:3318
 msgid "Select"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:363
+#: app/Controllers/Hooks/TemplateHooks.php:364
 #: app/Helpers/Functions.php:1759
 msgid "More"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:364
+#: app/Controllers/Hooks/TemplateHooks.php:365
 #: app/Helpers/Functions.php:1760
 msgid "Less"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:479
-#: app/Resources/Options.php:2517
+#: app/Controllers/Hooks/TemplateHooks.php:466
+#: app/Resources/Options.php:2518
+msgid "Enter ZIP code"
+msgstr ""
+
+#: app/Controllers/Hooks/TemplateHooks.php:505
+#: app/Resources/Options.php:2536
 #: app/Services/FormBuilder/AvailableFields.php:205
 #: app/Services/FormBuilder/AvailableFields.php:218
 #: app/Widgets/Filter.php:259
 msgid "Tag"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:519
+#: app/Controllers/Hooks/TemplateHooks.php:545
 #: app/Widgets/Filter.php:379
 #: templates/widgets/search/inline.php:149
 #: templates/widgets/search/vertical.php:149
 msgid "min"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:520
+#: app/Controllers/Hooks/TemplateHooks.php:546
 #: app/Widgets/Filter.php:381
 #: templates/widgets/search/inline.php:157
 #: templates/widgets/search/vertical.php:157
 msgid "max"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:523
-#: app/Resources/Options.php:2574
-#: app/Resources/Options.php:2580
-#: app/Resources/Options.php:3869
+#: app/Controllers/Hooks/TemplateHooks.php:549
+#: app/Resources/Options.php:2593
+#: app/Resources/Options.php:2599
+#: app/Resources/Options.php:3888
 #: app/Widgets/Filter.php:392
 #: templates/widgets/search/vertical.php:144
 msgid "Price Range"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:565
-#: app/Controllers/Hooks/TemplateHooks.php:1316
+#: app/Controllers/Hooks/TemplateHooks.php:591
+#: app/Controllers/Hooks/TemplateHooks.php:1342
 #: app/Helpers/Text.php:107
-#: app/Services/FormBuilder/LocalizedString.php:48
+#: app/Services/FormBuilder/LocalizedString.php:54
 #: app/Widgets/Filter.php:426
 #: templates/block/listing-search/search.php:58
 #: templates/listing-form/contact.php:144
@@ -4137,114 +4157,114 @@ msgstr ""
 msgid "Select a location"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:568
+#: app/Controllers/Hooks/TemplateHooks.php:594
 #: app/Widgets/Filter.php:427
 msgid "Radius"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:569
+#: app/Controllers/Hooks/TemplateHooks.php:595
 #: app/Widgets/Filter.php:422
 #: templates/widgets/search/inline.php:50
 #: templates/widgets/search/vertical.php:56
 msgid "km"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:569
-#: app/Resources/Options.php:2620
+#: app/Controllers/Hooks/TemplateHooks.php:595
+#: app/Resources/Options.php:2639
 #: app/Widgets/Filter.php:422
 #: templates/widgets/search/inline.php:50
 #: templates/widgets/search/vertical.php:56
 msgid "Miles"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:575
+#: app/Controllers/Hooks/TemplateHooks.php:601
 #: app/Widgets/Filter.php:437
 #: src/blocks/listing-search/inspector.js:126
 msgid "Radius Search"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:620
+#: app/Controllers/Hooks/TemplateHooks.php:646
 msgid "Tax "
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:661
+#: app/Controllers/Hooks/TemplateHooks.php:687
 msgid "View all my listings"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:673
+#: app/Controllers/Hooks/TemplateHooks.php:699
 msgid "View details"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:702
+#: app/Controllers/Hooks/TemplateHooks.php:728
 msgid "Visit Website"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:781
+#: app/Controllers/Hooks/TemplateHooks.php:807
 msgid "Contact Number"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:790
+#: app/Controllers/Hooks/TemplateHooks.php:816
 msgid "Click to reveal phone number"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:884
+#: app/Controllers/Hooks/TemplateHooks.php:910
 msgid "Message to Telegram"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:918
+#: app/Controllers/Hooks/TemplateHooks.php:944
 #: app/Resources/Options.php:1811
 #: views/settings/advanced-settings.php:142
 msgid "Promote"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:956
+#: app/Controllers/Hooks/TemplateHooks.php:982
 msgid "Renew"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1076
+#: app/Controllers/Hooks/TemplateHooks.php:1102
 msgid "Update Account"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1087
+#: app/Controllers/Hooks/TemplateHooks.php:1113
 msgid "Social Profile"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1120
+#: app/Controllers/Hooks/TemplateHooks.php:1146
 msgid "Click to automatically detect your location using IP address and fill in the location fields."
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1121
+#: app/Controllers/Hooks/TemplateHooks.php:1147
 msgid "Click to automatically detect your location using GPS and fill in the location fields."
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1142
-#: app/Controllers/Hooks/TemplateHooks.php:1296
+#: app/Controllers/Hooks/TemplateHooks.php:1168
+#: app/Controllers/Hooks/TemplateHooks.php:1322
 msgid "Auto-detect location"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1160
+#: app/Controllers/Hooks/TemplateHooks.php:1186
 msgid "Select state"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1248
-#: app/Resources/Options.php:3393
-#: app/Resources/Options.php:5508
-#: app/Resources/Options.php:5556
+#: app/Controllers/Hooks/TemplateHooks.php:1274
+#: app/Resources/Options.php:3412
+#: app/Resources/Options.php:5527
+#: app/Resources/Options.php:5575
 #: app/Services/Mcp/Services/FormService.php:1688
 #: app/Services/Mcp/Services/Import/SchemaService.php:894
 #: templates/listing-form/contact.php:123
 msgid "Zip Code"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1277
+#: app/Controllers/Hooks/TemplateHooks.php:1303
 msgid "Click to automatically detect your location using IP address and fill in the address field."
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1278
+#: app/Controllers/Hooks/TemplateHooks.php:1304
 msgid "Click to automatically detect your location using GPS and fill in the address field."
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1336
+#: app/Controllers/Hooks/TemplateHooks.php:1362
 #: app/Resources/Options.php:140
 #: app/Resources/Options.php:1554
 #: app/Services/FormBuilder/AvailableFields.php:292
@@ -4253,22 +4273,22 @@ msgstr ""
 msgid "Map"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1397
+#: app/Controllers/Hooks/TemplateHooks.php:1423
 #: app/Helpers/Installer.php:334
 #: views/settings/extensions/extension.php:233
 #: views/settings/general-listing_label-settings.php:18
 msgid "New"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1563
+#: app/Controllers/Hooks/TemplateHooks.php:1589
 msgid "Apply filters"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1571
+#: app/Controllers/Hooks/TemplateHooks.php:1597
 msgid "Clear filters"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1586
+#: app/Controllers/Hooks/TemplateHooks.php:1612
 #: app/Services/FormBuilder/AvailableFields.php:1141
 #: app/Services/FormBuilder/FormPreDefined.php:32
 #: app/Services/FormBuilder/FormPreDefined.php:265
@@ -4282,48 +4302,48 @@ msgstr ""
 msgid "Submit"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1615
+#: app/Controllers/Hooks/TemplateHooks.php:1641
 #: templates/myaccount/form-edit-account.php:97
 msgid "First Name"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1629
+#: app/Controllers/Hooks/TemplateHooks.php:1655
 #: templates/myaccount/form-edit-account.php:105
 msgid "Last Name"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1685
+#: app/Controllers/Hooks/TemplateHooks.php:1711
 msgid "Phone Number"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:1835
+#: app/Controllers/Hooks/TemplateHooks.php:1861
 msgid "Relevance"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:2351
+#: app/Controllers/Hooks/TemplateHooks.php:2377
 msgid "Log in to continue"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:2387
+#: app/Controllers/Hooks/TemplateHooks.php:2413
 #: templates/myaccount/form-login.php:35
 #: templates/myaccount/form-login.php:99
 #: templates/myaccount/form-registration.php:94
 msgid "Register"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:2390
+#: app/Controllers/Hooks/TemplateHooks.php:2416
 msgid "Forgot your password?"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:2411
+#: app/Controllers/Hooks/TemplateHooks.php:2437
 msgid "Please review your order, and click purchase once you are ready to proceed."
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:2426
+#: app/Controllers/Hooks/TemplateHooks.php:2452
 msgid "Given Listing Id is not a valid listing"
 msgstr ""
 
-#: app/Controllers/Hooks/TemplateHooks.php:2477
+#: app/Controllers/Hooks/TemplateHooks.php:2503
 msgid "Go to My Account"
 msgstr ""
 
@@ -4335,47 +4355,47 @@ msgstr ""
 msgid "Page %d"
 msgstr ""
 
-#: app/Controllers/Query.php:1352
+#: app/Controllers/Query.php:1361
 msgid "Promote your ad"
 msgstr ""
 
-#: app/Controllers/Query.php:1355
+#: app/Controllers/Query.php:1364
 msgid "Order received"
 msgstr ""
 
-#: app/Controllers/Query.php:1358
+#: app/Controllers/Query.php:1367
 msgid "Order failed"
 msgstr ""
 
-#: app/Controllers/Query.php:1361
+#: app/Controllers/Query.php:1370
 msgid "Payments Orders"
 msgstr ""
 
-#: app/Controllers/Query.php:1364
-#: app/Helpers/Functions.php:3804
+#: app/Controllers/Query.php:1373
+#: app/Helpers/Functions.php:3803
 #: app/Resources/Options.php:1763
 #: views/settings/advanced-settings.php:101
 msgid "My Listings"
 msgstr ""
 
-#: app/Controllers/Query.php:1367
+#: app/Controllers/Query.php:1376
 msgid "My Favourites Listings"
 msgstr ""
 
-#: app/Controllers/Query.php:1370
+#: app/Controllers/Query.php:1379
 #: app/Services/FormBuilder/AvailableFields.php:1389
 msgid "Chat"
 msgstr ""
 
-#: app/Controllers/Query.php:1373
+#: app/Controllers/Query.php:1382
 msgid "Account details"
 msgstr ""
 
-#: app/Controllers/Query.php:1376
+#: app/Controllers/Query.php:1385
 msgid "Verify your account"
 msgstr ""
 
-#: app/Controllers/Query.php:1379
+#: app/Controllers/Query.php:1388
 msgid "Lost password"
 msgstr ""
 
@@ -4397,7 +4417,7 @@ msgstr ""
 #: app/Controllers/Settings/AdminSettings.php:280
 #: app/Controllers/Settings/AdminSettings.php:406
 #: app/Controllers/Settings/AdminSettings.php:407
-#: app/Services/FormBuilder/LocalizedString.php:218
+#: app/Services/FormBuilder/LocalizedString.php:291
 #: views/settings/admin-settings-display.php:14
 #: src/form-builder/backend/components/TopNavMenu.jsx:14
 msgid "Settings"
@@ -4427,7 +4447,7 @@ msgstr ""
 
 #: app/Controllers/Settings/AdminSettings.php:384
 #: app/Controllers/Settings/AdminSettings.php:385
-#: app/Services/FormBuilder/LocalizedString.php:219
+#: app/Services/FormBuilder/LocalizedString.php:292
 #: app/Services/Mcp/McpIntegration.php:84
 msgid "Form Builder"
 msgstr ""
@@ -4669,10 +4689,10 @@ msgstr ""
 #: app/Gateways/Paypal/GatewayPaypal.php:301
 #: app/Resources/Gallery.php:296
 #: app/Resources/Options.php:552
-#: app/Resources/Options.php:2655
-#: app/Resources/Options.php:2686
-#: app/Resources/Options.php:2816
-#: app/Resources/Options.php:2870
+#: app/Resources/Options.php:2674
+#: app/Resources/Options.php:2705
+#: app/Resources/Options.php:2835
+#: app/Resources/Options.php:2889
 #: app/Services/FormBuilder/AvailableFields.php:41
 #: app/Services/FormBuilder/AvailableFields.php:64
 #: app/Services/Mcp/Services/FormAwareListingService.php:246
@@ -4710,12 +4730,12 @@ msgstr ""
 #: app/Gateways/Offline/GatewayOffline.php:55
 #: app/Gateways/Paypal/GatewayPaypal.php:307
 #: app/Resources/Gallery.php:301
-#: app/Resources/Options.php:5551
+#: app/Resources/Options.php:5570
 #: app/Resources/PricingOptions.php:113
 #: app/Services/FormBuilder/AvailableFields.php:79
 #: app/Services/FormBuilder/AvailableFields.php:103
 #: app/Services/FormBuilder/ElementCustomization.php:1126
-#: app/Services/FormBuilder/LocalizedString.php:56
+#: app/Services/FormBuilder/LocalizedString.php:62
 #: app/Services/Importers/FieldCatalog.php:62
 #: app/Services/Mcp/Services/FormService.php:1674
 #: app/Services/Mcp/Services/Import/SchemaService.php:800
@@ -5086,9 +5106,9 @@ msgstr ""
 msgid "Show More"
 msgstr ""
 
-#: app/Helpers/Functions.php:2106
+#: app/Helpers/Functions.php:2105
 #: app/Helpers/Text.php:111
-#: app/Services/FormBuilder/LocalizedString.php:52
+#: app/Services/FormBuilder/LocalizedString.php:58
 #: templates/listing-form/category.php:56
 #: templates/widgets/search/vertical.php:99
 #: templates/widgets/search/vertical.php:109
@@ -5096,115 +5116,115 @@ msgstr ""
 msgid "Select a category"
 msgstr ""
 
-#: app/Helpers/Functions.php:2242
+#: app/Helpers/Functions.php:2241
 msgid "Select a sub-category"
 msgstr ""
 
-#: app/Helpers/Functions.php:2588
+#: app/Helpers/Functions.php:2587
 msgid "Select an Option"
 msgstr ""
 
 #. translators:  Human read able time
 #. translators: Human read able time.
-#: app/Helpers/Functions.php:3498
+#: app/Helpers/Functions.php:3497
 #: app/Models/Listing.php:934
 #, php-format
 msgid "%s ago"
 msgstr ""
 
-#: app/Helpers/Functions.php:3803
+#: app/Helpers/Functions.php:3802
 msgid "Dashboard"
 msgstr ""
 
-#: app/Helpers/Functions.php:3805
+#: app/Helpers/Functions.php:3804
 #: app/Resources/Options.php:1768
 #: views/settings/advanced-settings.php:106
 msgid "Favourites"
 msgstr ""
 
-#: app/Helpers/Functions.php:3807
+#: app/Helpers/Functions.php:3806
 #: templates/myaccount/form-edit-account.php:38
 msgid "Account Details"
 msgstr ""
 
-#: app/Helpers/Functions.php:3808
+#: app/Helpers/Functions.php:3807
 #: app/Resources/Options.php:1783
 #: templates/myaccount/profile-settings.php:24
 msgid "Privacy Settings"
 msgstr ""
 
-#: app/Helpers/Functions.php:3809
+#: app/Helpers/Functions.php:3808
 #: app/Resources/Options.php:1793
 #: views/settings/advanced-settings.php:126
 msgid "Logout"
 msgstr ""
 
-#: app/Helpers/Functions.php:3810
+#: app/Helpers/Functions.php:3809
 msgid "Add Listing"
 msgstr ""
 
 #. translators: %s template
-#: app/Helpers/Functions.php:3977
+#: app/Helpers/Functions.php:3976
 #, php-format
 msgid "%s does not exist."
 msgstr ""
 
-#: app/Helpers/Functions.php:4225
-#: app/Helpers/Functions.php:4248
-#: app/Helpers/Functions.php:4260
-#: app/Helpers/Functions.php:4283
-#: app/Helpers/Functions.php:4298
-#: app/Helpers/Functions.php:4323
+#: app/Helpers/Functions.php:4239
+#: app/Helpers/Functions.php:4262
+#: app/Helpers/Functions.php:4274
+#: app/Helpers/Functions.php:4297
+#: app/Helpers/Functions.php:4312
+#: app/Helpers/Functions.php:4337
 msgid "This function should not be called before rtcl_init."
 msgstr ""
 
-#: app/Helpers/Functions.php:4461
+#: app/Helpers/Functions.php:4475
 msgid "Please provide a valid email address."
 msgstr ""
 
-#: app/Helpers/Functions.php:4466
+#: app/Helpers/Functions.php:4480
 msgid "An account is already registered with your email address. Please log in."
 msgstr ""
 
-#: app/Helpers/Functions.php:4477
+#: app/Helpers/Functions.php:4491
 msgid "Please enter a valid account username."
 msgstr ""
 
-#: app/Helpers/Functions.php:4482
+#: app/Helpers/Functions.php:4496
 msgid "An account is already registered with that username. Please choose another."
 msgstr ""
 
-#: app/Helpers/Functions.php:4487
+#: app/Helpers/Functions.php:4501
 msgid "Please enter your first name."
 msgstr ""
 
-#: app/Helpers/Functions.php:4490
+#: app/Helpers/Functions.php:4504
 msgid "Please enter your last name."
 msgstr ""
 
-#: app/Helpers/Functions.php:4495
+#: app/Helpers/Functions.php:4509
 msgid "Please enter your phone."
 msgstr ""
 
-#: app/Helpers/Functions.php:4499
+#: app/Helpers/Functions.php:4513
 msgid "An account is already registered with your phone number. Please log in."
 msgstr ""
 
-#: app/Helpers/Functions.php:4504
+#: app/Helpers/Functions.php:4518
 msgid "Please select user type option."
 msgstr ""
 
-#: app/Helpers/Functions.php:4515
+#: app/Helpers/Functions.php:4529
 msgid "Please enter an account password."
 msgstr ""
 
-#: app/Helpers/Functions.php:4549
+#: app/Helpers/Functions.php:4563
 msgid "Couldn&#8217;t register you&hellip; please contact us if you continue to have problems."
 msgstr ""
 
 #. translators: 1: rating 2: rating count
-#: app/Helpers/Functions.php:5267
-#: app/Helpers/Functions.php:5295
+#: app/Helpers/Functions.php:5281
+#: app/Helpers/Functions.php:5309
 #, php-format
 msgid "Rated %1$s out of 5 based on %2$s customer rating"
 msgid_plural "Rated %1$s out of 5 based on %2$s customer ratings"
@@ -5212,80 +5232,80 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: rating
-#: app/Helpers/Functions.php:5275
+#: app/Helpers/Functions.php:5289
 #, php-format
 msgid "Rated %s out of 5"
 msgstr ""
 
-#: app/Helpers/Functions.php:5814
+#: app/Helpers/Functions.php:5828
 msgid "M j, Y @ H:i"
 msgstr ""
 
-#: app/Helpers/Functions.php:5830
-#: app/Resources/Options.php:5382
-#: app/Services/FormBuilder/LocalizedString.php:139
+#: app/Helpers/Functions.php:5844
+#: app/Resources/Options.php:5401
+#: app/Services/FormBuilder/LocalizedString.php:145
 msgid "Month"
 msgstr ""
 
 #. translators: 1: month number (01, 02, etc.), 2: month abbreviation
-#: app/Helpers/Functions.php:5837
+#: app/Helpers/Functions.php:5851
 #, php-format
 msgid "%1$s-%2$s"
 msgstr ""
 
-#: app/Helpers/Functions.php:5841
-#: app/Resources/Options.php:5390
+#: app/Helpers/Functions.php:5855
+#: app/Resources/Options.php:5409
 msgid "Day"
 msgstr ""
 
-#: app/Helpers/Functions.php:5843
-#: app/Resources/Options.php:5378
-#: app/Services/FormBuilder/LocalizedString.php:140
+#: app/Helpers/Functions.php:5857
+#: app/Resources/Options.php:5397
+#: app/Services/FormBuilder/LocalizedString.php:146
 msgid "Year"
 msgstr ""
 
-#: app/Helpers/Functions.php:5845
-#: app/Resources/Options.php:5394
+#: app/Helpers/Functions.php:5859
+#: app/Resources/Options.php:5413
 msgid "Hour"
 msgstr ""
 
-#: app/Helpers/Functions.php:5847
+#: app/Helpers/Functions.php:5861
 msgid "Minute"
 msgstr ""
 
-#: app/Helpers/Functions.php:5851
+#: app/Helpers/Functions.php:5865
 #, php-format
 msgid "Expired on: <b>%1$s</b>"
 msgstr ""
 
-#: app/Helpers/Functions.php:5857
+#: app/Helpers/Functions.php:5871
 msgid "Edit date and time"
 msgstr ""
 
-#: app/Helpers/Functions.php:5860
+#: app/Helpers/Functions.php:5874
 msgid "Date and time"
 msgstr ""
 
-#: app/Helpers/Functions.php:5887
-#: app/Services/FormBuilder/LocalizedString.php:136
+#: app/Helpers/Functions.php:5901
+#: app/Services/FormBuilder/LocalizedString.php:142
 msgid "OK"
 msgstr ""
 
-#: app/Helpers/Functions.php:6001
-#: app/Helpers/Functions.php:6002
+#: app/Helpers/Functions.php:6015
+#: app/Helpers/Functions.php:6016
 msgid "Select a country / region&hellip;"
 msgstr ""
 
-#: app/Helpers/Functions.php:6011
-#: app/Helpers/Functions.php:6012
+#: app/Helpers/Functions.php:6025
+#: app/Helpers/Functions.php:6026
 msgid "Update country / region"
 msgstr ""
 
-#: app/Helpers/Functions.php:6096
+#: app/Helpers/Functions.php:6110
 msgid "Choose an option"
 msgstr ""
 
-#: app/Helpers/Functions.php:7174
+#: app/Helpers/Functions.php:7188
 msgid "Location search is temporarily unavailable. Please wait a moment and try again."
 msgstr ""
 
@@ -5695,10 +5715,6 @@ msgstr ""
 msgid "Town / Village"
 msgstr ""
 
-#: app/Models/Countries.php:1800
-msgid "ZIP Code"
-msgstr ""
-
 #: app/Models/Countries.php:1932
 #: templates/myaccount/form-login.php:55
 #: templates/myaccount/form-registration.php:48
@@ -5796,27 +5812,27 @@ msgctxt "User role"
 msgid "Listing manager"
 msgstr ""
 
-#: app/Models/RtclCFGField.php:206
+#: app/Models/RtclCFGField.php:207
 msgid "Untitled"
 msgstr ""
 
-#: app/Models/RtclCFGField.php:220
+#: app/Models/RtclCFGField.php:221
 msgid "Toggle for Meta field"
 msgstr ""
 
-#: app/Models/RtclCFGField.php:246
+#: app/Models/RtclCFGField.php:247
 msgid "Remove field"
 msgstr ""
 
-#: app/Models/RtclCFGField.php:267
+#: app/Models/RtclCFGField.php:268
 msgid "Display text"
 msgstr ""
 
-#: app/Models/RtclCFGField.php:268
+#: app/Models/RtclCFGField.php:269
 msgid "Value"
 msgstr ""
 
-#: app/Models/RtclCFGField.php:269
+#: app/Models/RtclCFGField.php:270
 #: app/Services/FormBuilder/ElementCustomization.php:676
 #: app/Services/FormBuilder/ElementCustomization.php:1279
 #: app/Services/FormBuilder/ElementCustomization.php:1654
@@ -5835,15 +5851,15 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
-#: app/Models/RtclCFGField.php:311
+#: app/Models/RtclCFGField.php:312
 msgid "No Default"
 msgstr ""
 
-#: app/Models/RtclCFGField.php:315
+#: app/Models/RtclCFGField.php:316
 msgid "Add Option"
 msgstr ""
 
-#: app/Models/RtclCFGField.php:376
+#: app/Models/RtclCFGField.php:377
 #: app/Services/FormBuilder/ElementCustomization.php:1170
 #: app/Services/FormBuilder/ElementCustomization.php:1623
 #: app/Services/FormBuilder/ValidationRuleSettings.php:50
@@ -5854,7 +5870,7 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: app/Models/RtclCFGField.php:377
+#: app/Models/RtclCFGField.php:378
 #: app/Services/FormBuilder/ElementCustomization.php:1174
 #: app/Services/FormBuilder/ElementCustomization.php:1627
 #: app/Services/FormBuilder/ValidationRuleSettings.php:54
@@ -5865,20 +5881,20 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: app/Models/RtclCFGField.php:797
+#: app/Models/RtclCFGField.php:798
 msgid "Show this field if"
 msgstr ""
 
-#: app/Models/RtclCFGField.php:797
-#: app/Models/RtclCFGField.php:896
+#: app/Models/RtclCFGField.php:798
+#: app/Models/RtclCFGField.php:897
 msgid "or"
 msgstr ""
 
-#: app/Models/RtclCFGField.php:883
+#: app/Models/RtclCFGField.php:884
 msgid "and"
 msgstr ""
 
-#: app/Models/RtclCFGField.php:899
+#: app/Models/RtclCFGField.php:900
 msgid "Add rule group"
 msgstr ""
 
@@ -6163,7 +6179,7 @@ msgid "Delete File"
 msgstr ""
 
 #: app/Resources/Gallery.php:230
-#: app/Services/FormBuilder/LocalizedString.php:66
+#: app/Services/FormBuilder/LocalizedString.php:72
 msgid "Attachment Details"
 msgstr ""
 
@@ -6189,7 +6205,7 @@ msgid "Create thumbnail from full size image."
 msgstr ""
 
 #: app/Resources/Gallery.php:345
-#: app/Services/FormBuilder/LocalizedString.php:78
+#: app/Services/FormBuilder/LocalizedString.php:84
 msgid "Create Image"
 msgstr ""
 
@@ -6226,22 +6242,22 @@ msgid "Crop"
 msgstr ""
 
 #: app/Resources/Gallery.php:424
-#: app/Services/FormBuilder/LocalizedString.php:81
+#: app/Services/FormBuilder/LocalizedString.php:87
 msgid "Rotate 90 degrees"
 msgstr ""
 
 #: app/Resources/Gallery.php:428
-#: app/Services/FormBuilder/LocalizedString.php:82
+#: app/Services/FormBuilder/LocalizedString.php:88
 msgid "Rotate -90 degrees"
 msgstr ""
 
 #: app/Resources/Gallery.php:432
-#: app/Services/FormBuilder/LocalizedString.php:83
+#: app/Services/FormBuilder/LocalizedString.php:89
 msgid "Flip Vertically"
 msgstr ""
 
 #: app/Resources/Gallery.php:436
-#: app/Services/FormBuilder/LocalizedString.php:84
+#: app/Services/FormBuilder/LocalizedString.php:90
 msgid "Flip Horizontally"
 msgstr ""
 
@@ -6384,7 +6400,7 @@ msgid "Pricing:"
 msgstr ""
 
 #: app/Resources/ListingDetails.php:150
-#: app/Resources/Options.php:5549
+#: app/Resources/Options.php:5568
 #: app/Services/FormBuilder/AvailableFields.php:157
 #: app/Services/FormBuilder/ElementCustomization.php:856
 #: app/Services/Mcp/Services/FormService.php:904
@@ -6429,7 +6445,7 @@ msgstr ""
 #: app/Resources/Options.php:66
 #: app/Resources/Options.php:442
 #: app/Resources/Options.php:724
-#: app/Services/FormBuilder/LocalizedString.php:115
+#: app/Services/FormBuilder/LocalizedString.php:121
 #: views/settings/general-currency-settings.php:20
 #: views/settings/payment-settings.php:40
 #: src/form-builder/backend/components/editor/elements/PricingElement.jsx:92
@@ -6449,8 +6465,8 @@ msgid "Listing Details Page"
 msgstr ""
 
 #: app/Resources/Options.php:91
-#: app/Resources/Options.php:3417
-#: app/Resources/Options.php:5561
+#: app/Resources/Options.php:3436
+#: app/Resources/Options.php:5580
 #: app/Services/FormBuilder/AvailableFields.php:464
 #: app/Services/FormBuilder/AvailableFields.php:480
 #: app/Services/FormBuilder/AvailableFields.php:1421
@@ -6485,7 +6501,7 @@ msgid "Page Setup & Permalink"
 msgstr ""
 
 #: app/Resources/Options.php:119
-#: app/Resources/Options.php:2874
+#: app/Resources/Options.php:2893
 #: src/blocks/all-location/inspector.js:204
 #: src/blocks/all-location/inspector.js:214
 #: src/blocks/container/inspector.js:724
@@ -6599,7 +6615,7 @@ msgstr ""
 #: app/Resources/Options.php:283
 #: app/Resources/Options.php:296
 #: app/Resources/Options.php:2335
-#: app/Resources/Options.php:2991
+#: app/Resources/Options.php:3010
 #: app/Services/Mcp/Services/Import/SchemaService.php:1014
 #: templates/myaccount/my-listings.php:29
 #: views/settings/import-google.php:27
@@ -6609,7 +6625,7 @@ msgstr ""
 
 #: app/Resources/Options.php:284
 #: app/Resources/Options.php:297
-#: app/Resources/Options.php:2992
+#: app/Resources/Options.php:3011
 #: app/Services/Mcp/Services/PaymentService.php:332
 #: templates/myaccount/my-listings.php:30
 msgid "Pending"
@@ -6618,8 +6634,8 @@ msgstr ""
 #: app/Resources/Options.php:285
 #: app/Resources/Options.php:298
 #: app/Resources/Options.php:2337
-#: app/Resources/Options.php:2993
-#: app/Services/FormBuilder/LocalizedString.php:227
+#: app/Resources/Options.php:3012
+#: app/Services/FormBuilder/LocalizedString.php:300
 #: app/Services/Mcp/Services/Import/SchemaService.php:1016
 #: views/settings/import-google.php:29
 #: views/settings/import-rss.php:21
@@ -6628,13 +6644,13 @@ msgstr ""
 
 #: app/Resources/Options.php:286
 #: app/Resources/Options.php:299
-#: app/Resources/Options.php:2994
+#: app/Resources/Options.php:3013
 msgid "Reviewed"
 msgstr ""
 
 #: app/Resources/Options.php:287
 #: app/Resources/Options.php:300
-#: app/Resources/Options.php:2995
+#: app/Resources/Options.php:3014
 #: templates/myaccount/my-listings.php:31
 msgid "Expired"
 msgstr ""
@@ -6656,13 +6672,13 @@ msgstr ""
 
 #: app/Resources/Options.php:308
 #: app/Resources/Options.php:332
-#: app/Resources/Options.php:2972
+#: app/Resources/Options.php:2991
 msgid "Account"
 msgstr ""
 
 #: app/Resources/Options.php:309
 #: app/Resources/Options.php:333
-#: app/Resources/Options.php:2973
+#: app/Resources/Options.php:2992
 msgid "Regular submission"
 msgstr ""
 
@@ -6834,40 +6850,40 @@ msgid "Enable Social Share"
 msgstr ""
 
 #: app/Resources/Options.php:483
-#: app/Resources/Options.php:2911
-#: app/Resources/Options.php:5758
+#: app/Resources/Options.php:2930
+#: app/Resources/Options.php:5777
 msgid "Facebook"
 msgstr ""
 
 #: app/Resources/Options.php:484
-#: app/Resources/Options.php:2912
-#: app/Resources/Options.php:5759
+#: app/Resources/Options.php:2931
+#: app/Resources/Options.php:5778
 msgid "Twitter"
 msgstr ""
 
 #: app/Resources/Options.php:485
-#: app/Resources/Options.php:2915
+#: app/Resources/Options.php:2934
 msgid "LinkedIn"
 msgstr ""
 
 #: app/Resources/Options.php:486
-#: app/Resources/Options.php:2916
-#: app/Resources/Options.php:5761
+#: app/Resources/Options.php:2935
+#: app/Resources/Options.php:5780
 msgid "Pinterest"
 msgstr ""
 
 #: app/Resources/Options.php:487
-#: app/Resources/Options.php:5764
+#: app/Resources/Options.php:5783
 msgid "VK"
 msgstr ""
 
 #: app/Resources/Options.php:488
-#: app/Resources/Options.php:5762
+#: app/Resources/Options.php:5781
 msgid "WhatsApp (Only at mobile)"
 msgstr ""
 
 #: app/Resources/Options.php:489
-#: app/Resources/Options.php:5763
+#: app/Resources/Options.php:5782
 msgid "Telegram (Only at mobile)"
 msgstr ""
 
@@ -7119,7 +7135,7 @@ msgid "Sidebar Position"
 msgstr ""
 
 #: app/Resources/Options.php:675
-#: app/Resources/Options.php:3009
+#: app/Resources/Options.php:3028
 #: app/Services/FormBuilder/ElementCustomization.php:692
 #: app/Services/FormBuilder/ElementCustomization.php:1154
 #: src/blocks/container/inspector.js:639
@@ -7130,8 +7146,8 @@ msgid "Right"
 msgstr ""
 
 #: app/Resources/Options.php:676
-#: app/Resources/Options.php:2770
-#: app/Resources/Options.php:3010
+#: app/Resources/Options.php:2789
+#: app/Resources/Options.php:3029
 #: app/Services/FormBuilder/ElementCustomization.php:680
 #: app/Services/FormBuilder/ElementCustomization.php:1146
 #: src/blocks/container/inspector.js:641
@@ -7143,7 +7159,7 @@ msgid "Left"
 msgstr ""
 
 #: app/Resources/Options.php:677
-#: app/Resources/Options.php:3011
+#: app/Resources/Options.php:3030
 #: app/Services/FormBuilder/ElementCustomization.php:684
 #: src/blocks/container/inspector.js:640
 msgid "Bottom"
@@ -7155,7 +7171,7 @@ msgid "Show in Listing Detail Page"
 msgstr ""
 
 #: app/Resources/Options.php:700
-#: app/Resources/Options.php:6053
+#: app/Resources/Options.php:6072
 #: views/settings/moderation-settings.php:14
 #: views/settings/payment-settings.php:14
 msgid "General Settings"
@@ -8552,30 +8568,32 @@ msgstr ""
 #: app/Resources/Options.php:2385
 #: app/Resources/Options.php:2405
 #: app/Resources/Options.php:2471
-#: app/Resources/Options.php:2515
-#: app/Resources/Options.php:2554
-#: app/Resources/Options.php:2578
-#: app/Resources/Options.php:2609
+#: app/Resources/Options.php:2509
+#: app/Resources/Options.php:2534
+#: app/Resources/Options.php:2573
+#: app/Resources/Options.php:2597
+#: app/Resources/Options.php:2628
 msgid "Item title"
 msgstr ""
 
 #: app/Resources/Options.php:2393
+#: app/Resources/Options.php:2516
 #: app/Services/FormBuilder/ElementCustomization.php:795
 msgid "Placeholder"
 msgstr ""
 
 #: app/Resources/Options.php:2412
 #: app/Resources/Options.php:2478
-#: app/Resources/Options.php:2522
-#: app/Resources/Options.php:2561
+#: app/Resources/Options.php:2541
+#: app/Resources/Options.php:2580
 msgid "Form field type"
 msgstr ""
 
 #: app/Resources/Options.php:2416
 #: app/Resources/Options.php:2482
-#: app/Resources/Options.php:2526
-#: app/Resources/Options.php:2565
-#: app/Resources/Options.php:3321
+#: app/Resources/Options.php:2545
+#: app/Resources/Options.php:2584
+#: app/Resources/Options.php:3340
 #: app/Services/FormBuilder/AvailableFields.php:982
 #: app/Services/FormBuilder/AvailableFields.php:1017
 #: app/Services/FormBuilder/ElementCustomization.php:1568
@@ -8584,9 +8602,9 @@ msgstr ""
 
 #: app/Resources/Options.php:2417
 #: app/Resources/Options.php:2483
-#: app/Resources/Options.php:2527
-#: app/Resources/Options.php:2566
-#: app/Resources/Options.php:3310
+#: app/Resources/Options.php:2546
+#: app/Resources/Options.php:2585
+#: app/Resources/Options.php:3329
 #: app/Services/FormBuilder/AvailableFields.php:941
 #: app/Services/FormBuilder/AvailableFields.php:971
 #: app/Services/FormBuilder/ElementCustomization.php:1572
@@ -8615,13 +8633,13 @@ msgstr ""
 
 #: app/Resources/Options.php:2439
 #: app/Resources/Options.php:2488
-#: app/Resources/Options.php:2532
+#: app/Resources/Options.php:2551
 msgid "Hide empty"
 msgstr ""
 
 #: app/Resources/Options.php:2444
 #: app/Resources/Options.php:2493
-#: app/Resources/Options.php:2538
+#: app/Resources/Options.php:2557
 msgid "Show count"
 msgstr ""
 
@@ -8635,69 +8653,69 @@ msgstr ""
 
 #: app/Resources/Options.php:2460
 #: app/Resources/Options.php:2498
-#: app/Resources/Options.php:2543
+#: app/Resources/Options.php:2562
 msgid "More Less"
 msgstr ""
 
-#: app/Resources/Options.php:2550
+#: app/Resources/Options.php:2569
 msgid "Listing Ad Types"
 msgstr ""
 
-#: app/Resources/Options.php:2567
+#: app/Resources/Options.php:2586
 #: app/Services/FormBuilder/AvailableFields.php:883
 #: app/Services/FormBuilder/AvailableFields.php:910
 msgid "Dropdown"
 msgstr ""
 
-#: app/Resources/Options.php:2585
+#: app/Resources/Options.php:2604
 msgid "Default Min Price"
 msgstr ""
 
-#: app/Resources/Options.php:2591
+#: app/Resources/Options.php:2610
 msgid "Default Max Price"
 msgstr ""
 
-#: app/Resources/Options.php:2597
+#: app/Resources/Options.php:2616
 msgid "Range step"
 msgstr ""
 
-#: app/Resources/Options.php:2616
+#: app/Resources/Options.php:2635
 msgid "Distance unit"
 msgstr ""
 
-#: app/Resources/Options.php:2621
+#: app/Resources/Options.php:2640
 msgid "Kilometers"
 msgstr ""
 
-#: app/Resources/Options.php:2659
+#: app/Resources/Options.php:2678
 msgid "Filter by Location"
 msgstr ""
 
-#: app/Resources/Options.php:2663
+#: app/Resources/Options.php:2682
 msgid "Filter by Category"
 msgstr ""
 
-#: app/Resources/Options.php:2667
+#: app/Resources/Options.php:2686
 msgid "Filter by ad Type"
 msgstr ""
 
-#: app/Resources/Options.php:2670
+#: app/Resources/Options.php:2689
 msgid "Featured only"
 msgstr ""
 
-#: app/Resources/Options.php:2671
+#: app/Resources/Options.php:2690
 msgid "All Type"
 msgstr ""
 
-#: app/Resources/Options.php:2675
+#: app/Resources/Options.php:2694
 msgid "Related Listings"
 msgstr ""
 
-#: app/Resources/Options.php:2679
+#: app/Resources/Options.php:2698
 msgid "Limit / Listing per page(pagination)"
 msgstr ""
 
-#: app/Resources/Options.php:2683
+#: app/Resources/Options.php:2702
 #: views/widgets/categories.php:31
 #: src/blocks/all-location/inspector.js:293
 #: src/blocks/listing-ads/inspector.js:420
@@ -8705,256 +8723,256 @@ msgstr ""
 msgid "Order By"
 msgstr ""
 
-#: app/Resources/Options.php:2687
+#: app/Resources/Options.php:2706
 #: views/settings/archive_listing-settings.php:65
 msgid "Date posted"
 msgstr ""
 
-#: app/Resources/Options.php:2689
-#: app/Resources/Options.php:5498
-#: app/Resources/Options.php:5531
+#: app/Resources/Options.php:2708
+#: app/Resources/Options.php:5517
+#: app/Resources/Options.php:5550
 #: views/settings/archive_listing-settings.php:67
 msgid "Views count"
 msgstr ""
 
-#: app/Resources/Options.php:2690
+#: app/Resources/Options.php:2709
 msgid "Random"
 msgstr ""
 
-#: app/Resources/Options.php:2697
+#: app/Resources/Options.php:2716
 #: views/widgets/categories.php:57
 msgid "ASC"
 msgstr ""
 
-#: app/Resources/Options.php:2698
+#: app/Resources/Options.php:2717
 #: views/widgets/categories.php:58
 msgid "DESC"
 msgstr ""
 
-#: app/Resources/Options.php:2702
+#: app/Resources/Options.php:2721
 msgid "Display Options"
 msgstr ""
 
-#: app/Resources/Options.php:2710
+#: app/Resources/Options.php:2729
 #: src/blocks/container/inspector.js:286
 msgid "Grid"
 msgstr ""
 
-#: app/Resources/Options.php:2711
+#: app/Resources/Options.php:2730
 msgid "Slider"
 msgstr ""
 
-#: app/Resources/Options.php:2716
+#: app/Resources/Options.php:2735
 msgid "Number of columns / Items to display at slider"
 msgstr ""
 
-#: app/Resources/Options.php:2731
+#: app/Resources/Options.php:2750
 msgid "Number of items at Tab (Slider)"
 msgstr ""
 
-#: app/Resources/Options.php:2746
+#: app/Resources/Options.php:2765
 msgid "Number of items at Mobile (Slider)"
 msgstr ""
 
-#: app/Resources/Options.php:2761
+#: app/Resources/Options.php:2780
 #: src/blocks/all-location/inspector.js:386
 msgid "Show Image"
 msgstr ""
 
-#: app/Resources/Options.php:2766
+#: app/Resources/Options.php:2785
 #: app/Services/Mcp/Services/PageBuilderService.php:1310
 msgid "Image Position"
 msgstr ""
 
-#: app/Resources/Options.php:2775
+#: app/Resources/Options.php:2794
 msgid "Show Category"
 msgstr ""
 
-#: app/Resources/Options.php:2780
+#: app/Resources/Options.php:2799
 msgid "Show Location"
 msgstr ""
 
-#: app/Resources/Options.php:2785
+#: app/Resources/Options.php:2804
 msgid "Show Labels"
 msgstr ""
 
-#: app/Resources/Options.php:2790
+#: app/Resources/Options.php:2809
 msgid "Show Price"
 msgstr ""
 
-#: app/Resources/Options.php:2795
+#: app/Resources/Options.php:2814
 msgid "Show Date"
 msgstr ""
 
-#: app/Resources/Options.php:2800
+#: app/Resources/Options.php:2819
 msgid "Show User"
 msgstr ""
 
-#: app/Resources/Options.php:2805
+#: app/Resources/Options.php:2824
 msgid "Show Views"
 msgstr ""
 
-#: app/Resources/Options.php:2820
-#: app/Resources/Options.php:2882
+#: app/Resources/Options.php:2839
+#: app/Resources/Options.php:2901
 msgid "Search by Category"
 msgstr ""
 
-#: app/Resources/Options.php:2824
+#: app/Resources/Options.php:2843
 msgid "Search by Tag"
 msgstr ""
 
-#: app/Resources/Options.php:2828
-#: app/Resources/Options.php:2886
+#: app/Resources/Options.php:2847
+#: app/Resources/Options.php:2905
 msgid "Search by Location"
 msgstr ""
 
-#: app/Resources/Options.php:2832
-#: app/Resources/Options.php:2890
+#: app/Resources/Options.php:2851
+#: app/Resources/Options.php:2909
 msgid "Radius Search (Location search will turn off)"
 msgstr ""
 
-#: app/Resources/Options.php:2836
+#: app/Resources/Options.php:2855
 msgid "Search by ad Types"
 msgstr ""
 
-#: app/Resources/Options.php:2840
-#: app/Resources/Options.php:2898
+#: app/Resources/Options.php:2859
+#: app/Resources/Options.php:2917
 msgid "Search by Price"
 msgstr ""
 
-#: app/Resources/Options.php:2844
+#: app/Resources/Options.php:2863
 msgid "Hide empty Category / Location"
 msgstr ""
 
-#: app/Resources/Options.php:2848
+#: app/Resources/Options.php:2867
 msgid "Show count for Category / Location"
 msgstr ""
 
-#: app/Resources/Options.php:2852
+#: app/Resources/Options.php:2871
 msgid "Ajax load for Category / Location to increase PageSpeed."
 msgstr ""
 
-#: app/Resources/Options.php:2856
+#: app/Resources/Options.php:2875
 msgid "All Categories / All Locations link"
 msgstr ""
 
-#: app/Resources/Options.php:2877
+#: app/Resources/Options.php:2896
 #: app/Services/FormBuilder/ElementCustomization.php:761
 #: src/blocks/container/edit.js:93
 #: src/blocks/listing-search/constants.js:58
 msgid "Vertical"
 msgstr ""
 
-#: app/Resources/Options.php:2878
+#: app/Resources/Options.php:2897
 msgid "inline"
 msgstr ""
 
-#: app/Resources/Options.php:2894
+#: app/Resources/Options.php:2913
 msgid "Search by Types"
 msgstr ""
 
-#: app/Resources/Options.php:2913
+#: app/Resources/Options.php:2932
 msgid "Youtube"
 msgstr ""
 
-#: app/Resources/Options.php:2914
+#: app/Resources/Options.php:2933
 msgid "Instagram"
 msgstr ""
 
-#: app/Resources/Options.php:2917
+#: app/Resources/Options.php:2936
 msgid "Reddit"
 msgstr ""
 
-#: app/Resources/Options.php:2918
+#: app/Resources/Options.php:2937
 msgid "Tiktok"
 msgstr ""
 
-#: app/Resources/Options.php:2951
+#: app/Resources/Options.php:2970
 msgid "A to Z ( title )"
 msgstr ""
 
-#: app/Resources/Options.php:2952
+#: app/Resources/Options.php:2971
 msgid "Z to A ( title )"
 msgstr ""
 
-#: app/Resources/Options.php:2953
+#: app/Resources/Options.php:2972
 msgid "Recently added ( latest )"
 msgstr ""
 
-#: app/Resources/Options.php:2954
+#: app/Resources/Options.php:2973
 msgid "Date added ( oldest )"
 msgstr ""
 
-#: app/Resources/Options.php:2955
+#: app/Resources/Options.php:2974
 msgid "Most viewed"
 msgstr ""
 
-#: app/Resources/Options.php:2956
+#: app/Resources/Options.php:2975
 msgid "Less viewed"
 msgstr ""
 
-#: app/Resources/Options.php:2960
+#: app/Resources/Options.php:2979
 msgid "Price ( low to high )"
 msgstr ""
 
-#: app/Resources/Options.php:2961
+#: app/Resources/Options.php:2980
 msgid "Price ( high to low )"
 msgstr ""
 
-#: app/Resources/Options.php:2998
+#: app/Resources/Options.php:3017
 msgid "Temporary"
 msgstr ""
 
-#: app/Resources/Options.php:3019
+#: app/Resources/Options.php:3038
 msgctxt "Payment status"
 msgid "Pending"
 msgstr ""
 
-#: app/Resources/Options.php:3047
+#: app/Resources/Options.php:3066
 #: app/Services/Mcp/Services/FormService.php:2958
 msgid "Sell"
 msgstr ""
 
-#: app/Resources/Options.php:3048
+#: app/Resources/Options.php:3067
 #: app/Services/Mcp/Services/FormService.php:2959
 msgid "Buy"
 msgstr ""
 
-#: app/Resources/Options.php:3049
+#: app/Resources/Options.php:3068
 #: app/Services/Mcp/Services/FormService.php:2960
 msgid "Exchange"
 msgstr ""
 
-#: app/Resources/Options.php:3050
+#: app/Resources/Options.php:3069
 #: app/Services/Mcp/Services/FormService.php:2961
 msgid "Job"
 msgstr ""
 
-#: app/Resources/Options.php:3051
+#: app/Resources/Options.php:3070
 msgid "To-Let"
 msgstr ""
 
-#: app/Resources/Options.php:3155
+#: app/Resources/Options.php:3174
 msgid "Text Box"
 msgstr ""
 
-#: app/Resources/Options.php:3160
-#: app/Resources/Options.php:3175
+#: app/Resources/Options.php:3179
 #: app/Resources/Options.php:3194
-#: app/Resources/Options.php:3220
+#: app/Resources/Options.php:3213
+#: app/Resources/Options.php:3239
 msgid "Default value"
 msgstr ""
 
-#: app/Resources/Options.php:3164
-#: app/Resources/Options.php:3179
+#: app/Resources/Options.php:3183
 #: app/Resources/Options.php:3198
-#: app/Resources/Options.php:3224
-#: app/Resources/Options.php:3247
+#: app/Resources/Options.php:3217
+#: app/Resources/Options.php:3243
+#: app/Resources/Options.php:3266
 msgid "Placeholder text"
 msgstr ""
 
-#: app/Resources/Options.php:3170
-#: app/Resources/Options.php:6097
+#: app/Resources/Options.php:3189
+#: app/Resources/Options.php:6116
 #: app/Services/FormBuilder/AvailableFields.php:712
 #: app/Services/FormBuilder/AvailableFields.php:738
 #: app/Services/FormBuilder/ElementCustomization.php:508
@@ -8962,1136 +8980,1136 @@ msgstr ""
 msgid "Textarea"
 msgstr ""
 
-#: app/Resources/Options.php:3183
+#: app/Resources/Options.php:3202
 #: app/Services/FormBuilder/ElementCustomization.php:917
 #: src/blocks/container/inspector.js:133
 msgid "Rows"
 msgstr ""
 
-#: app/Resources/Options.php:3189
+#: app/Resources/Options.php:3208
 #: views/settings/import-rss.php:173
 msgid "URL"
 msgstr ""
 
-#: app/Resources/Options.php:3202
+#: app/Resources/Options.php:3221
 msgid "Open link in a new window?"
 msgstr ""
 
-#: app/Resources/Options.php:3206
+#: app/Resources/Options.php:3225
 msgid "Use rel=\"nofollow\" when displaying the link?"
 msgstr ""
 
-#: app/Resources/Options.php:3215
+#: app/Resources/Options.php:3234
 #: app/Services/FormBuilder/AvailableFields.php:751
 #: app/Services/FormBuilder/AvailableFields.php:783
 msgid "Number"
 msgstr ""
 
-#: app/Resources/Options.php:3228
+#: app/Resources/Options.php:3247
 msgid "Minimum value"
 msgstr ""
 
-#: app/Resources/Options.php:3232
+#: app/Resources/Options.php:3251
 msgid "Maximum value"
 msgstr ""
 
-#: app/Resources/Options.php:3236
+#: app/Resources/Options.php:3255
 msgid "Step Size"
 msgstr ""
 
-#: app/Resources/Options.php:3257
+#: app/Resources/Options.php:3276
 #: app/Services/FormBuilder/AvailableFields.php:845
 msgid "Date & Time"
 msgstr ""
 
-#: app/Resources/Options.php:3258
+#: app/Resources/Options.php:3277
 msgid "Date Range"
 msgstr ""
 
-#: app/Resources/Options.php:3259
+#: app/Resources/Options.php:3278
 msgid "Date & Time Range"
 msgstr ""
 
-#: app/Resources/Options.php:3263
+#: app/Resources/Options.php:3282
 #: app/Services/FormBuilder/ElementCustomization.php:894
 msgid "Date Format"
 msgstr ""
 
-#: app/Resources/Options.php:3276
+#: app/Resources/Options.php:3295
 #: app/Services/FormBuilder/ElementCustomization.php:903
 msgid "Time Format"
 msgstr ""
 
-#: app/Resources/Options.php:3287
+#: app/Resources/Options.php:3306
 msgid "Search able date type"
 msgstr ""
 
-#: app/Resources/Options.php:3292
+#: app/Resources/Options.php:3311
 #: app/Services/FormBuilder/ElementCustomization.php:581
 #: app/Services/FormBuilder/ElementCustomization.php:622
 #: app/Services/FormBuilder/ElementCustomization.php:655
 msgid "Single"
 msgstr ""
 
-#: app/Resources/Options.php:3293
+#: app/Resources/Options.php:3312
 #: app/Services/FormBuilder/ElementCustomization.php:585
 #: app/Services/FormBuilder/ElementCustomization.php:626
 msgid "Range"
 msgstr ""
 
-#: app/Resources/Options.php:3304
-#: app/Resources/Options.php:3315
-#: app/Resources/Options.php:3326
+#: app/Resources/Options.php:3323
+#: app/Resources/Options.php:3334
+#: app/Resources/Options.php:3345
 #: app/Services/FormBuilder/ElementCustomization.php:927
 #: app/Services/FormBuilder/ElementCustomization.php:938
 #: app/Services/FormBuilder/ElementCustomization.php:1357
 msgid "Options"
 msgstr ""
 
-#: app/Resources/Options.php:3340
+#: app/Resources/Options.php:3359
 msgid "Field label"
 msgstr ""
 
-#: app/Resources/Options.php:3342
+#: app/Resources/Options.php:3361
 msgid "Enter field label"
 msgstr ""
 
-#: app/Resources/Options.php:3346
+#: app/Resources/Options.php:3365
 msgid "Field slug/name"
 msgstr ""
 
-#: app/Resources/Options.php:3348
+#: app/Resources/Options.php:3367
 msgid "Enter field slug/name"
 msgstr ""
 
-#: app/Resources/Options.php:3352
+#: app/Resources/Options.php:3371
 msgid "Field description"
 msgstr ""
 
-#: app/Resources/Options.php:3354
+#: app/Resources/Options.php:3373
 msgid "Enter field description"
 msgstr ""
 
-#: app/Resources/Options.php:3364
+#: app/Resources/Options.php:3383
 msgid "Required?"
 msgstr ""
 
-#: app/Resources/Options.php:3368
+#: app/Resources/Options.php:3387
 msgid "Include this field in the filter (Widget)?"
 msgstr ""
 
-#: app/Resources/Options.php:3373
+#: app/Resources/Options.php:3392
 msgid "Include this field in the listing?"
 msgstr ""
 
-#: app/Resources/Options.php:3378
+#: app/Resources/Options.php:3397
 #: app/Services/FormBuilder/ElementCustomization.php:1366
 msgid "Conditional Logic"
 msgstr ""
 
-#: app/Resources/Options.php:3411
+#: app/Resources/Options.php:3430
 #: app/Services/FormBuilder/AvailableFields.php:400
 #: templates/listing-form/contact.php:171
 #: templates/myaccount/form-edit-account.php:124
 msgid "Whatsapp number"
 msgstr ""
 
-#: app/Resources/Options.php:3433
+#: app/Resources/Options.php:3452
 msgid "Jan"
 msgstr ""
 
-#: app/Resources/Options.php:3434
+#: app/Resources/Options.php:3453
 msgid "Feb"
 msgstr ""
 
-#: app/Resources/Options.php:3435
+#: app/Resources/Options.php:3454
 msgid "Mar"
 msgstr ""
 
-#: app/Resources/Options.php:3436
+#: app/Resources/Options.php:3455
 msgid "Apr"
 msgstr ""
 
-#: app/Resources/Options.php:3437
+#: app/Resources/Options.php:3456
 msgid "May"
 msgstr ""
 
-#: app/Resources/Options.php:3438
+#: app/Resources/Options.php:3457
 msgid "Jun"
 msgstr ""
 
-#: app/Resources/Options.php:3439
+#: app/Resources/Options.php:3458
 msgid "Jul"
 msgstr ""
 
-#: app/Resources/Options.php:3440
+#: app/Resources/Options.php:3459
 msgid "Aug"
 msgstr ""
 
-#: app/Resources/Options.php:3441
+#: app/Resources/Options.php:3460
 msgid "Sep"
 msgstr ""
 
-#: app/Resources/Options.php:3442
+#: app/Resources/Options.php:3461
 msgid "Oct"
 msgstr ""
 
-#: app/Resources/Options.php:3443
+#: app/Resources/Options.php:3462
 msgid "Nov"
 msgstr ""
 
-#: app/Resources/Options.php:3444
+#: app/Resources/Options.php:3463
 msgid "Dec"
 msgstr ""
 
-#: app/Resources/Options.php:3698
+#: app/Resources/Options.php:3717
 msgid "United Arab Emirates dirham"
 msgstr ""
 
-#: app/Resources/Options.php:3699
+#: app/Resources/Options.php:3718
 msgid "Afghan afghani"
 msgstr ""
 
-#: app/Resources/Options.php:3700
+#: app/Resources/Options.php:3719
 msgid "Albanian lek"
 msgstr ""
 
-#: app/Resources/Options.php:3701
+#: app/Resources/Options.php:3720
 msgid "Armenian dram"
 msgstr ""
 
-#: app/Resources/Options.php:3702
+#: app/Resources/Options.php:3721
 msgid "Netherlands Antillean guilder"
 msgstr ""
 
-#: app/Resources/Options.php:3703
+#: app/Resources/Options.php:3722
 msgid "Angolan kwanza"
 msgstr ""
 
-#: app/Resources/Options.php:3704
+#: app/Resources/Options.php:3723
 msgid "Argentine peso"
 msgstr ""
 
-#: app/Resources/Options.php:3705
+#: app/Resources/Options.php:3724
 msgid "Australian dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3706
+#: app/Resources/Options.php:3725
 msgid "Aruban florin"
 msgstr ""
 
-#: app/Resources/Options.php:3707
+#: app/Resources/Options.php:3726
 msgid "Azerbaijani manat"
 msgstr ""
 
-#: app/Resources/Options.php:3708
+#: app/Resources/Options.php:3727
 msgid "Bosnia and Herzegovina convertible mark"
 msgstr ""
 
-#: app/Resources/Options.php:3709
+#: app/Resources/Options.php:3728
 msgid "Barbadian dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3710
+#: app/Resources/Options.php:3729
 msgid "Bangladeshi taka"
 msgstr ""
 
-#: app/Resources/Options.php:3711
+#: app/Resources/Options.php:3730
 msgid "Bulgarian lev"
 msgstr ""
 
-#: app/Resources/Options.php:3712
+#: app/Resources/Options.php:3731
 msgid "Bahraini dinar"
 msgstr ""
 
-#: app/Resources/Options.php:3713
+#: app/Resources/Options.php:3732
 msgid "Burundian franc"
 msgstr ""
 
-#: app/Resources/Options.php:3714
+#: app/Resources/Options.php:3733
 msgid "Bermudian dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3715
+#: app/Resources/Options.php:3734
 msgid "Brunei dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3716
+#: app/Resources/Options.php:3735
 msgid "Bolivian boliviano"
 msgstr ""
 
-#: app/Resources/Options.php:3717
+#: app/Resources/Options.php:3736
 msgid "Brazilian real"
 msgstr ""
 
-#: app/Resources/Options.php:3718
+#: app/Resources/Options.php:3737
 msgid "Bahamian dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3719
+#: app/Resources/Options.php:3738
 msgid "Bitcoin"
 msgstr ""
 
-#: app/Resources/Options.php:3720
+#: app/Resources/Options.php:3739
 msgid "Bhutanese ngultrum"
 msgstr ""
 
-#: app/Resources/Options.php:3721
+#: app/Resources/Options.php:3740
 msgid "Botswana pula"
 msgstr ""
 
-#: app/Resources/Options.php:3722
+#: app/Resources/Options.php:3741
 msgid "Belarusian ruble (old)"
 msgstr ""
 
-#: app/Resources/Options.php:3723
+#: app/Resources/Options.php:3742
 msgid "Belarusian ruble"
 msgstr ""
 
-#: app/Resources/Options.php:3724
+#: app/Resources/Options.php:3743
 msgid "Belize dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3725
+#: app/Resources/Options.php:3744
 msgid "Canadian dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3726
+#: app/Resources/Options.php:3745
 msgid "Congolese franc"
 msgstr ""
 
-#: app/Resources/Options.php:3727
+#: app/Resources/Options.php:3746
 msgid "Swiss franc"
 msgstr ""
 
-#: app/Resources/Options.php:3728
+#: app/Resources/Options.php:3747
 msgid "Chilean peso"
 msgstr ""
 
-#: app/Resources/Options.php:3729
+#: app/Resources/Options.php:3748
 msgid "Chinese yuan"
 msgstr ""
 
-#: app/Resources/Options.php:3730
+#: app/Resources/Options.php:3749
 msgid "Colombian peso"
 msgstr ""
 
-#: app/Resources/Options.php:3731
+#: app/Resources/Options.php:3750
 msgid "Costa Rican col&oacute;n"
 msgstr ""
 
-#: app/Resources/Options.php:3732
+#: app/Resources/Options.php:3751
 msgid "Cuban convertible peso"
 msgstr ""
 
-#: app/Resources/Options.php:3733
+#: app/Resources/Options.php:3752
 msgid "Cuban peso"
 msgstr ""
 
-#: app/Resources/Options.php:3734
+#: app/Resources/Options.php:3753
 msgid "Cape Verdean escudo"
 msgstr ""
 
-#: app/Resources/Options.php:3735
+#: app/Resources/Options.php:3754
 msgid "Czech koruna"
 msgstr ""
 
-#: app/Resources/Options.php:3736
+#: app/Resources/Options.php:3755
 msgid "Djiboutian franc"
 msgstr ""
 
-#: app/Resources/Options.php:3737
+#: app/Resources/Options.php:3756
 msgid "Danish krone"
 msgstr ""
 
-#: app/Resources/Options.php:3738
+#: app/Resources/Options.php:3757
 msgid "Dominican peso"
 msgstr ""
 
-#: app/Resources/Options.php:3739
+#: app/Resources/Options.php:3758
 msgid "Algerian dinar"
 msgstr ""
 
-#: app/Resources/Options.php:3740
+#: app/Resources/Options.php:3759
 msgid "Egyptian pound"
 msgstr ""
 
-#: app/Resources/Options.php:3741
+#: app/Resources/Options.php:3760
 msgid "Eritrean nakfa"
 msgstr ""
 
-#: app/Resources/Options.php:3742
+#: app/Resources/Options.php:3761
 msgid "Ethiopian birr"
 msgstr ""
 
-#: app/Resources/Options.php:3743
+#: app/Resources/Options.php:3762
 msgid "Euro"
 msgstr ""
 
-#: app/Resources/Options.php:3744
+#: app/Resources/Options.php:3763
 msgid "Fijian dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3745
+#: app/Resources/Options.php:3764
 msgid "Falkland Islands pound"
 msgstr ""
 
-#: app/Resources/Options.php:3746
+#: app/Resources/Options.php:3765
 msgid "Pound sterling"
 msgstr ""
 
-#: app/Resources/Options.php:3747
+#: app/Resources/Options.php:3766
 msgid "Georgian lari"
 msgstr ""
 
-#: app/Resources/Options.php:3748
+#: app/Resources/Options.php:3767
 msgid "Guernsey pound"
 msgstr ""
 
-#: app/Resources/Options.php:3749
+#: app/Resources/Options.php:3768
 msgid "Ghana cedi"
 msgstr ""
 
-#: app/Resources/Options.php:3750
+#: app/Resources/Options.php:3769
 msgid "Gibraltar pound"
 msgstr ""
 
-#: app/Resources/Options.php:3751
+#: app/Resources/Options.php:3770
 msgid "Gambian dalasi"
 msgstr ""
 
-#: app/Resources/Options.php:3752
+#: app/Resources/Options.php:3771
 msgid "Guinean franc"
 msgstr ""
 
-#: app/Resources/Options.php:3753
+#: app/Resources/Options.php:3772
 msgid "Guatemalan quetzal"
 msgstr ""
 
-#: app/Resources/Options.php:3754
+#: app/Resources/Options.php:3773
 msgid "Guyanese dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3755
+#: app/Resources/Options.php:3774
 msgid "Hong Kong dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3756
+#: app/Resources/Options.php:3775
 msgid "Honduran lempira"
 msgstr ""
 
-#: app/Resources/Options.php:3757
+#: app/Resources/Options.php:3776
 msgid "Croatian kuna"
 msgstr ""
 
-#: app/Resources/Options.php:3758
+#: app/Resources/Options.php:3777
 msgid "Haitian gourde"
 msgstr ""
 
-#: app/Resources/Options.php:3759
+#: app/Resources/Options.php:3778
 msgid "Hungarian forint"
 msgstr ""
 
-#: app/Resources/Options.php:3760
+#: app/Resources/Options.php:3779
 msgid "Indonesian rupiah"
 msgstr ""
 
-#: app/Resources/Options.php:3761
+#: app/Resources/Options.php:3780
 msgid "Israeli new shekel"
 msgstr ""
 
-#: app/Resources/Options.php:3762
+#: app/Resources/Options.php:3781
 msgid "Manx pound"
 msgstr ""
 
-#: app/Resources/Options.php:3763
+#: app/Resources/Options.php:3782
 msgid "Indian rupee"
 msgstr ""
 
-#: app/Resources/Options.php:3764
+#: app/Resources/Options.php:3783
 msgid "Iraqi dinar"
 msgstr ""
 
-#: app/Resources/Options.php:3765
+#: app/Resources/Options.php:3784
 msgid "Iranian rial"
 msgstr ""
 
-#: app/Resources/Options.php:3766
+#: app/Resources/Options.php:3785
 msgid "Iranian toman"
 msgstr ""
 
-#: app/Resources/Options.php:3767
+#: app/Resources/Options.php:3786
 msgid "Icelandic kr&oacute;na"
 msgstr ""
 
-#: app/Resources/Options.php:3768
+#: app/Resources/Options.php:3787
 msgid "Jersey pound"
 msgstr ""
 
-#: app/Resources/Options.php:3769
+#: app/Resources/Options.php:3788
 msgid "Jamaican dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3770
+#: app/Resources/Options.php:3789
 msgid "Jordanian dinar"
 msgstr ""
 
-#: app/Resources/Options.php:3771
+#: app/Resources/Options.php:3790
 msgid "Japanese yen"
 msgstr ""
 
-#: app/Resources/Options.php:3772
+#: app/Resources/Options.php:3791
 msgid "Kenyan shilling"
 msgstr ""
 
-#: app/Resources/Options.php:3773
+#: app/Resources/Options.php:3792
 msgid "Kyrgyzstani som"
 msgstr ""
 
-#: app/Resources/Options.php:3774
+#: app/Resources/Options.php:3793
 msgid "Cambodian riel"
 msgstr ""
 
-#: app/Resources/Options.php:3775
+#: app/Resources/Options.php:3794
 msgid "Comorian franc"
 msgstr ""
 
-#: app/Resources/Options.php:3776
+#: app/Resources/Options.php:3795
 msgid "North Korean won"
 msgstr ""
 
-#: app/Resources/Options.php:3777
+#: app/Resources/Options.php:3796
 msgid "South Korean won"
 msgstr ""
 
-#: app/Resources/Options.php:3778
+#: app/Resources/Options.php:3797
 msgid "Kuwaiti dinar"
 msgstr ""
 
-#: app/Resources/Options.php:3779
+#: app/Resources/Options.php:3798
 msgid "Cayman Islands dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3780
+#: app/Resources/Options.php:3799
 msgid "Kazakhstani tenge"
 msgstr ""
 
-#: app/Resources/Options.php:3781
+#: app/Resources/Options.php:3800
 msgid "Lao kip"
 msgstr ""
 
-#: app/Resources/Options.php:3782
+#: app/Resources/Options.php:3801
 msgid "Lebanese pound"
 msgstr ""
 
-#: app/Resources/Options.php:3783
+#: app/Resources/Options.php:3802
 msgid "Sri Lankan rupee"
 msgstr ""
 
-#: app/Resources/Options.php:3784
+#: app/Resources/Options.php:3803
 msgid "Liberian dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3785
+#: app/Resources/Options.php:3804
 msgid "Lesotho loti"
 msgstr ""
 
-#: app/Resources/Options.php:3786
+#: app/Resources/Options.php:3805
 msgid "Libyan dinar"
 msgstr ""
 
-#: app/Resources/Options.php:3787
+#: app/Resources/Options.php:3806
 msgid "Moroccan dirham"
 msgstr ""
 
-#: app/Resources/Options.php:3788
+#: app/Resources/Options.php:3807
 msgid "Moldovan leu"
 msgstr ""
 
-#: app/Resources/Options.php:3789
+#: app/Resources/Options.php:3808
 msgid "Malagasy ariary"
 msgstr ""
 
-#: app/Resources/Options.php:3790
+#: app/Resources/Options.php:3809
 msgid "Macedonian denar"
 msgstr ""
 
-#: app/Resources/Options.php:3791
+#: app/Resources/Options.php:3810
 msgid "Burmese kyat"
 msgstr ""
 
-#: app/Resources/Options.php:3792
+#: app/Resources/Options.php:3811
 msgid "Mongolian t&ouml;gr&ouml;g"
 msgstr ""
 
-#: app/Resources/Options.php:3793
+#: app/Resources/Options.php:3812
 msgid "Macanese pataca"
 msgstr ""
 
-#: app/Resources/Options.php:3794
+#: app/Resources/Options.php:3813
 msgid "Mauritanian ouguiya"
 msgstr ""
 
-#: app/Resources/Options.php:3795
+#: app/Resources/Options.php:3814
 msgid "Mauritian rupee"
 msgstr ""
 
-#: app/Resources/Options.php:3796
+#: app/Resources/Options.php:3815
 msgid "Maldivian rufiyaa"
 msgstr ""
 
-#: app/Resources/Options.php:3797
+#: app/Resources/Options.php:3816
 msgid "Malawian kwacha"
 msgstr ""
 
-#: app/Resources/Options.php:3798
+#: app/Resources/Options.php:3817
 msgid "Mexican peso"
 msgstr ""
 
-#: app/Resources/Options.php:3799
+#: app/Resources/Options.php:3818
 msgid "Malaysian ringgit"
 msgstr ""
 
-#: app/Resources/Options.php:3800
+#: app/Resources/Options.php:3819
 msgid "Mozambican metical"
 msgstr ""
 
-#: app/Resources/Options.php:3801
+#: app/Resources/Options.php:3820
 msgid "Namibian dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3802
+#: app/Resources/Options.php:3821
 msgid "Nigerian naira"
 msgstr ""
 
-#: app/Resources/Options.php:3803
+#: app/Resources/Options.php:3822
 msgid "Nicaraguan c&oacute;rdoba"
 msgstr ""
 
-#: app/Resources/Options.php:3804
+#: app/Resources/Options.php:3823
 msgid "Norwegian krone"
 msgstr ""
 
-#: app/Resources/Options.php:3805
+#: app/Resources/Options.php:3824
 msgid "Nepalese rupee"
 msgstr ""
 
-#: app/Resources/Options.php:3806
+#: app/Resources/Options.php:3825
 msgid "New Zealand dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3807
+#: app/Resources/Options.php:3826
 msgid "Omani rial"
 msgstr ""
 
-#: app/Resources/Options.php:3808
+#: app/Resources/Options.php:3827
 msgid "Panamanian balboa"
 msgstr ""
 
-#: app/Resources/Options.php:3809
+#: app/Resources/Options.php:3828
 msgid "Peruvian nuevo sol"
 msgstr ""
 
-#: app/Resources/Options.php:3810
+#: app/Resources/Options.php:3829
 msgid "Papua New Guinean kina"
 msgstr ""
 
-#: app/Resources/Options.php:3811
+#: app/Resources/Options.php:3830
 msgid "Philippine peso"
 msgstr ""
 
-#: app/Resources/Options.php:3812
+#: app/Resources/Options.php:3831
 msgid "Pakistani rupee"
 msgstr ""
 
-#: app/Resources/Options.php:3813
+#: app/Resources/Options.php:3832
 msgid "Polish z&#x142;oty"
 msgstr ""
 
-#: app/Resources/Options.php:3814
+#: app/Resources/Options.php:3833
 msgid "Transnistrian ruble"
 msgstr ""
 
-#: app/Resources/Options.php:3815
+#: app/Resources/Options.php:3834
 msgid "Paraguayan guaran&iacute;"
 msgstr ""
 
-#: app/Resources/Options.php:3816
+#: app/Resources/Options.php:3835
 msgid "Qatari riyal"
 msgstr ""
 
-#: app/Resources/Options.php:3817
+#: app/Resources/Options.php:3836
 msgid "Romanian leu"
 msgstr ""
 
-#: app/Resources/Options.php:3818
+#: app/Resources/Options.php:3837
 msgid "Serbian dinar"
 msgstr ""
 
-#: app/Resources/Options.php:3819
+#: app/Resources/Options.php:3838
 msgid "Russian ruble"
 msgstr ""
 
-#: app/Resources/Options.php:3820
+#: app/Resources/Options.php:3839
 msgid "Rwandan franc"
 msgstr ""
 
-#: app/Resources/Options.php:3821
+#: app/Resources/Options.php:3840
 msgid "Saudi riyal"
 msgstr ""
 
-#: app/Resources/Options.php:3822
+#: app/Resources/Options.php:3841
 msgid "Solomon Islands dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3823
+#: app/Resources/Options.php:3842
 msgid "Seychellois rupee"
 msgstr ""
 
-#: app/Resources/Options.php:3824
+#: app/Resources/Options.php:3843
 msgid "Sudanese pound"
 msgstr ""
 
-#: app/Resources/Options.php:3825
+#: app/Resources/Options.php:3844
 msgid "Swedish krona"
 msgstr ""
 
-#: app/Resources/Options.php:3826
+#: app/Resources/Options.php:3845
 msgid "Singapore dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3827
+#: app/Resources/Options.php:3846
 msgid "Saint Helena pound"
 msgstr ""
 
-#: app/Resources/Options.php:3828
+#: app/Resources/Options.php:3847
 msgid "Sierra Leonean leone"
 msgstr ""
 
-#: app/Resources/Options.php:3829
+#: app/Resources/Options.php:3848
 msgid "Somali shilling"
 msgstr ""
 
-#: app/Resources/Options.php:3830
+#: app/Resources/Options.php:3849
 msgid "Surinamese dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3831
+#: app/Resources/Options.php:3850
 msgid "South Sudanese pound"
 msgstr ""
 
-#: app/Resources/Options.php:3832
+#: app/Resources/Options.php:3851
 msgid "S&atilde;o Tom&eacute; and Pr&iacute;ncipe dobra"
 msgstr ""
 
-#: app/Resources/Options.php:3833
+#: app/Resources/Options.php:3852
 msgid "Syrian pound"
 msgstr ""
 
-#: app/Resources/Options.php:3834
+#: app/Resources/Options.php:3853
 msgid "Swazi lilangeni"
 msgstr ""
 
-#: app/Resources/Options.php:3835
+#: app/Resources/Options.php:3854
 msgid "Thai baht"
 msgstr ""
 
-#: app/Resources/Options.php:3836
+#: app/Resources/Options.php:3855
 msgid "Tajikistani somoni"
 msgstr ""
 
-#: app/Resources/Options.php:3837
+#: app/Resources/Options.php:3856
 msgid "Turkmenistan manat"
 msgstr ""
 
-#: app/Resources/Options.php:3838
+#: app/Resources/Options.php:3857
 msgid "Tunisian dinar"
 msgstr ""
 
-#: app/Resources/Options.php:3839
+#: app/Resources/Options.php:3858
 msgid "Tongan pa&#x2bb;anga"
 msgstr ""
 
-#: app/Resources/Options.php:3840
+#: app/Resources/Options.php:3859
 msgid "Turkish lira"
 msgstr ""
 
-#: app/Resources/Options.php:3841
+#: app/Resources/Options.php:3860
 msgid "Trinidad and Tobago dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3842
+#: app/Resources/Options.php:3861
 msgid "New Taiwan dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3843
+#: app/Resources/Options.php:3862
 msgid "Tanzanian shilling"
 msgstr ""
 
-#: app/Resources/Options.php:3844
+#: app/Resources/Options.php:3863
 msgid "Ukrainian hryvnia"
 msgstr ""
 
-#: app/Resources/Options.php:3845
+#: app/Resources/Options.php:3864
 msgid "Ugandan shilling"
 msgstr ""
 
-#: app/Resources/Options.php:3846
+#: app/Resources/Options.php:3865
 msgid "United States dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3847
+#: app/Resources/Options.php:3866
 msgid "Uruguayan peso"
 msgstr ""
 
-#: app/Resources/Options.php:3848
+#: app/Resources/Options.php:3867
 msgid "Uzbekistani som"
 msgstr ""
 
-#: app/Resources/Options.php:3849
+#: app/Resources/Options.php:3868
 msgid "Venezuelan bol&iacute;var"
 msgstr ""
 
-#: app/Resources/Options.php:3850
+#: app/Resources/Options.php:3869
 msgid "Vietnamese &#x111;&#x1ed3;ng"
 msgstr ""
 
-#: app/Resources/Options.php:3851
+#: app/Resources/Options.php:3870
 msgid "Vanuatu vatu"
 msgstr ""
 
-#: app/Resources/Options.php:3852
+#: app/Resources/Options.php:3871
 msgid "Samoan t&#x101;l&#x101;"
 msgstr ""
 
-#: app/Resources/Options.php:3853
+#: app/Resources/Options.php:3872
 msgid "Central African CFA franc"
 msgstr ""
 
-#: app/Resources/Options.php:3854
+#: app/Resources/Options.php:3873
 msgid "East Caribbean dollar"
 msgstr ""
 
-#: app/Resources/Options.php:3855
+#: app/Resources/Options.php:3874
 msgid "West African CFA franc"
 msgstr ""
 
-#: app/Resources/Options.php:3856
+#: app/Resources/Options.php:3875
 msgid "CFP franc"
 msgstr ""
 
-#: app/Resources/Options.php:3857
+#: app/Resources/Options.php:3876
 msgid "Yemeni rial"
 msgstr ""
 
-#: app/Resources/Options.php:3858
+#: app/Resources/Options.php:3877
 msgid "South African rand"
 msgstr ""
 
-#: app/Resources/Options.php:3859
+#: app/Resources/Options.php:3878
 msgid "Zambian kwacha"
 msgstr ""
 
-#: app/Resources/Options.php:3870
+#: app/Resources/Options.php:3889
 msgid "Disabled"
 msgstr ""
 
-#: app/Resources/Options.php:3879
+#: app/Resources/Options.php:3898
 #: app/Services/Mcp/Services/Import/SchemaService.php:1000
 msgid "Regular"
 msgstr ""
 
-#: app/Resources/Options.php:3890
+#: app/Resources/Options.php:3909
 msgid "Left ($99)"
 msgstr ""
 
-#: app/Resources/Options.php:3891
+#: app/Resources/Options.php:3910
 msgid "Right (99$)"
 msgstr ""
 
-#: app/Resources/Options.php:3892
+#: app/Resources/Options.php:3911
 msgid "Left with space ($ 99)"
 msgstr ""
 
-#: app/Resources/Options.php:3893
+#: app/Resources/Options.php:3912
 msgid "Right with space (99 $)"
 msgstr ""
 
-#: app/Resources/Options.php:5379
+#: app/Resources/Options.php:5398
 msgid "per year"
 msgstr ""
 
-#: app/Resources/Options.php:5383
+#: app/Resources/Options.php:5402
 msgid "per month"
 msgstr ""
 
-#: app/Resources/Options.php:5386
-#: app/Services/FormBuilder/LocalizedString.php:138
+#: app/Resources/Options.php:5405
+#: app/Services/FormBuilder/LocalizedString.php:144
 msgid "Week"
 msgstr ""
 
-#: app/Resources/Options.php:5387
+#: app/Resources/Options.php:5406
 msgid "per week"
 msgstr ""
 
-#: app/Resources/Options.php:5391
+#: app/Resources/Options.php:5410
 msgid "per day"
 msgstr ""
 
-#: app/Resources/Options.php:5395
+#: app/Resources/Options.php:5414
 msgid "per hour"
 msgstr ""
 
-#: app/Resources/Options.php:5398
+#: app/Resources/Options.php:5417
 msgid "Square Feet"
 msgstr ""
 
-#: app/Resources/Options.php:5399
+#: app/Resources/Options.php:5418
 msgid "per sqft"
 msgstr ""
 
-#: app/Resources/Options.php:5402
+#: app/Resources/Options.php:5421
 msgid "Total Price"
 msgstr ""
 
-#: app/Resources/Options.php:5403
+#: app/Resources/Options.php:5422
 msgid "total price"
 msgstr ""
 
-#: app/Resources/Options.php:5412
-#: app/Resources/Options.php:5427
+#: app/Resources/Options.php:5431
+#: app/Resources/Options.php:5446
 msgid "A new user is registered (Only work when user registered using Classified listing plugin registration form)"
 msgstr ""
 
-#: app/Resources/Options.php:5414
+#: app/Resources/Options.php:5433
 msgid "A new listing is submitted"
 msgstr ""
 
-#: app/Resources/Options.php:5415
+#: app/Resources/Options.php:5434
 msgid "A listing is edited"
 msgstr ""
 
-#: app/Resources/Options.php:5416
+#: app/Resources/Options.php:5435
 msgid "A listing expired"
 msgstr ""
 
-#: app/Resources/Options.php:5417
-#: app/Resources/Options.php:5434
+#: app/Resources/Options.php:5436
+#: app/Resources/Options.php:5453
 msgid "Order created"
 msgstr ""
 
-#: app/Resources/Options.php:5418
+#: app/Resources/Options.php:5437
 msgid "Payment received / Order Completed"
 msgstr ""
 
-#: app/Resources/Options.php:5419
+#: app/Resources/Options.php:5438
 msgid "Contact message (Email to listing owner)"
 msgstr ""
 
-#: app/Resources/Options.php:5429
+#: app/Resources/Options.php:5448
 msgid "Listing is submitted"
 msgstr ""
 
-#: app/Resources/Options.php:5430
+#: app/Resources/Options.php:5449
 msgid "Listing is approved/published"
 msgstr ""
 
-#: app/Resources/Options.php:5431
+#: app/Resources/Options.php:5450
 msgid "Listing is about to expire (reached renewal email threshold)."
 msgstr ""
 
-#: app/Resources/Options.php:5432
+#: app/Resources/Options.php:5451
 msgid "Listing expired"
 msgstr ""
 
-#: app/Resources/Options.php:5433
+#: app/Resources/Options.php:5452
 msgid "Listing expired and reached renewal reminder email threshold"
 msgstr ""
 
-#: app/Resources/Options.php:5435
+#: app/Resources/Options.php:5454
 msgid "Order completed"
 msgstr ""
 
-#: app/Resources/Options.php:5436
+#: app/Resources/Options.php:5455
 msgid "User imported"
 msgstr ""
 
-#: app/Resources/Options.php:5437
+#: app/Resources/Options.php:5456
 msgid "Disable contact email to listing owner"
 msgstr ""
 
-#: app/Resources/Options.php:5469
+#: app/Resources/Options.php:5488
 msgid "Plain text"
 msgstr ""
 
-#: app/Resources/Options.php:5472
+#: app/Resources/Options.php:5491
 #: app/Services/FormBuilder/AvailableFields.php:1463
 #: app/Services/Mcp/Services/PageBuilderService.php:1911
 msgid "HTML"
 msgstr ""
 
-#: app/Resources/Options.php:5473
+#: app/Resources/Options.php:5492
 msgid "Multipart"
 msgstr ""
 
-#: app/Resources/Options.php:5483
+#: app/Resources/Options.php:5502
 msgid "User Login form"
 msgstr ""
 
-#: app/Resources/Options.php:5484
+#: app/Resources/Options.php:5503
 msgid "User Registration form"
 msgstr ""
 
-#: app/Resources/Options.php:5485
+#: app/Resources/Options.php:5504
 msgid "New Listing form"
 msgstr ""
 
-#: app/Resources/Options.php:5486
+#: app/Resources/Options.php:5505
 msgid "Contact form"
 msgstr ""
 
-#: app/Resources/Options.php:5487
+#: app/Resources/Options.php:5506
 msgid "Report abuse form"
 msgstr ""
 
-#: app/Resources/Options.php:5495
-#: app/Resources/Options.php:5528
+#: app/Resources/Options.php:5514
+#: app/Resources/Options.php:5547
 msgid "Date added"
 msgstr ""
 
-#: app/Resources/Options.php:5496
-#: app/Resources/Options.php:5529
+#: app/Resources/Options.php:5515
+#: app/Resources/Options.php:5548
 msgid "Listing owner name"
 msgstr ""
 
-#: app/Resources/Options.php:5497
-#: app/Resources/Options.php:5530
+#: app/Resources/Options.php:5516
+#: app/Resources/Options.php:5549
 msgid "Listing owner link"
 msgstr ""
 
-#: app/Resources/Options.php:5499
-#: app/Resources/Options.php:5532
+#: app/Resources/Options.php:5518
+#: app/Resources/Options.php:5551
 msgid "Feature Label"
 msgstr ""
 
-#: app/Resources/Options.php:5500
-#: app/Resources/Options.php:5533
+#: app/Resources/Options.php:5519
+#: app/Resources/Options.php:5552
 msgid "New Label"
 msgstr ""
 
-#: app/Resources/Options.php:5501
-#: app/Resources/Options.php:5516
-#: app/Resources/Options.php:5534
+#: app/Resources/Options.php:5520
+#: app/Resources/Options.php:5535
+#: app/Resources/Options.php:5553
 msgid "Category name"
 msgstr ""
 
-#: app/Resources/Options.php:5502
-#: app/Resources/Options.php:5517
-#: app/Resources/Options.php:5535
+#: app/Resources/Options.php:5521
+#: app/Resources/Options.php:5536
+#: app/Resources/Options.php:5554
 msgid "Location name"
 msgstr ""
 
-#: app/Resources/Options.php:5506
-#: app/Resources/Options.php:5520
-#: app/Resources/Options.php:5538
+#: app/Resources/Options.php:5525
+#: app/Resources/Options.php:5539
+#: app/Resources/Options.php:5557
 msgid "Price type"
 msgstr ""
 
-#: app/Resources/Options.php:5539
+#: app/Resources/Options.php:5558
 msgid "Short description"
 msgstr ""
 
-#: app/Resources/Options.php:5548
+#: app/Resources/Options.php:5567
 #: app/Services/FormBuilder/AvailableFields.php:156
 #: app/Services/FormBuilder/ElementCustomization.php:852
 #: app/Services/Mcp/Services/FormService.php:903
 msgid "Pricing Type"
 msgstr ""
 
-#: app/Resources/Options.php:5559
+#: app/Resources/Options.php:5578
 msgid "Whatsapp Number"
 msgstr ""
 
-#: app/Resources/Options.php:5560
+#: app/Resources/Options.php:5579
 #: app/Services/FormBuilder/AvailableFields.php:451
 msgid "Telegram"
 msgstr ""
 
-#: app/Resources/Options.php:5562
+#: app/Resources/Options.php:5581
 msgid "Website URL"
 msgstr ""
 
-#: app/Resources/Options.php:5669
+#: app/Resources/Options.php:5688
 msgid "UTC"
 msgstr ""
 
-#: app/Resources/Options.php:5749
+#: app/Resources/Options.php:5768
 msgid "Manual Offsets"
 msgstr ""
 
-#: app/Resources/Options.php:5760
+#: app/Resources/Options.php:5779
 msgid "Linkedin"
 msgstr ""
 
-#: app/Resources/Options.php:6057
+#: app/Resources/Options.php:6076
 #: views/settings/moderation-settings.php:19
 msgid "Enable Business Hours"
 msgstr ""
 
-#: app/Resources/Options.php:6062
+#: app/Resources/Options.php:6081
 #: views/settings/moderation-settings.php:24
 msgid "Enable Social Profiles"
 msgstr ""
 
-#: app/Resources/Options.php:6067
+#: app/Resources/Options.php:6086
 #: views/settings/moderation-settings.php:29
 msgid "User Able to Edit Image"
 msgstr ""
 
-#: app/Resources/Options.php:6070
+#: app/Resources/Options.php:6089
 msgid "User can edit image size, can crop, can make feature"
 msgstr ""
 
-#: app/Resources/Options.php:6073
+#: app/Resources/Options.php:6092
 #: views/settings/moderation-settings.php:35
 msgid "Maximum Images Allowed Per Listing"
 msgstr ""
 
-#: app/Resources/Options.php:6082
+#: app/Resources/Options.php:6101
 #: views/settings/moderation-settings.php:45
 msgid "Title Character Limit"
 msgstr ""
 
-#: app/Resources/Options.php:6084
-#: app/Resources/Options.php:6089
+#: app/Resources/Options.php:6103
+#: app/Resources/Options.php:6108
 #: views/settings/moderation-settings.php:47
 #: views/settings/moderation-settings.php:52
 msgid "Leave it blank if you like no limit"
 msgstr ""
 
-#: app/Resources/Options.php:6087
+#: app/Resources/Options.php:6106
 #: views/settings/moderation-settings.php:50
 msgid "Description Character Limit"
 msgstr ""
 
-#: app/Resources/Options.php:6092
+#: app/Resources/Options.php:6111
 #: app/Services/Mcp/Services/PageBuilderService.php:1660
 #: views/settings/moderation-settings.php:55
 msgid "Text Editor"
 msgstr ""
 
-#: app/Resources/Options.php:6096
+#: app/Resources/Options.php:6115
 #: app/Services/FormBuilder/ElementCustomization.php:512
 #: views/settings/moderation-settings.php:59
 msgid "WP Editor"
 msgstr ""
 
-#: app/Resources/Options.php:6099
+#: app/Resources/Options.php:6118
 #: views/settings/moderation-settings.php:62
 msgid "Listing form Editor style"
 msgstr ""
 
-#: app/Resources/Options.php:6102
+#: app/Resources/Options.php:6121
 #: views/settings/moderation-settings.php:65
 msgid "Hide Form Fields"
 msgstr ""
@@ -10520,7 +10538,7 @@ msgstr ""
 
 #: app/Services/FormBuilder/AvailableFields.php:885
 #: app/Services/FormBuilder/ElementCustomization.php:1274
-#: app/Services/FormBuilder/LocalizedString.php:207
+#: app/Services/FormBuilder/LocalizedString.php:280
 #: app/Services/Mcp/Services/FormService.php:1162
 msgid "- Select -"
 msgstr ""
@@ -10931,7 +10949,7 @@ msgid "Prefill new listings with today's date/time, or leave the field empty."
 msgstr ""
 
 #: app/Services/FormBuilder/ElementCustomization.php:602
-#: app/Services/FormBuilder/LocalizedString.php:133
+#: app/Services/FormBuilder/LocalizedString.php:139
 msgid "Today"
 msgstr ""
 
@@ -11211,7 +11229,7 @@ msgid "Hide Bulk Add"
 msgstr ""
 
 #: app/Services/FormBuilder/ElementCustomization.php:947
-#: app/Services/FormBuilder/LocalizedString.php:86
+#: app/Services/FormBuilder/LocalizedString.php:92
 msgid "Clear Selection"
 msgstr ""
 
@@ -11303,7 +11321,7 @@ msgid "Minimum value for the range slider."
 msgstr ""
 
 #: app/Services/FormBuilder/ElementCustomization.php:1036
-#: app/Services/FormBuilder/LocalizedString.php:117
+#: app/Services/FormBuilder/LocalizedString.php:123
 #: templates/block/listing-search/search.php:254
 #: src/blocks/listing-search/layout/style-1.js:96
 #: src/form-builder/backend/components/editor/elements/PricingElement.jsx:138
@@ -11316,7 +11334,7 @@ msgstr ""
 
 #: app/Services/FormBuilder/ElementCustomization.php:1047
 #: app/Services/FormBuilder/ElementCustomization.php:1598
-#: app/Services/FormBuilder/LocalizedString.php:193
+#: app/Services/FormBuilder/LocalizedString.php:266
 msgid "Step"
 msgstr ""
 
@@ -12167,118 +12185,122 @@ msgstr ""
 msgid "reCaptcha site key is missing."
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:49
+#: app/Services/FormBuilder/LocalizedString.php:47
+msgid "No data"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:55
 msgid "No location found"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:53
+#: app/Services/FormBuilder/LocalizedString.php:59
 msgid "No category found"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:57
+#: app/Services/FormBuilder/LocalizedString.php:63
 msgid "Caption"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:59
+#: app/Services/FormBuilder/LocalizedString.php:65
 #: src/form-builder/backend/components/editor/elements/ImagesElement.jsx:41
 #: src/form-builder/backend/components/editor/elements/ImagesElement.jsx:43
 msgid "Add to feature"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:60
+#: app/Services/FormBuilder/LocalizedString.php:66
 msgid "File name"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:61
+#: app/Services/FormBuilder/LocalizedString.php:67
 msgid "File type"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:62
+#: app/Services/FormBuilder/LocalizedString.php:68
 msgid "File size"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:63
+#: app/Services/FormBuilder/LocalizedString.php:69
 msgid "Dimensions"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:64
+#: app/Services/FormBuilder/LocalizedString.php:70
 msgid "Uploaded on"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:65
+#: app/Services/FormBuilder/LocalizedString.php:71
 #: src/form-builder/backend/components/editor/elements/ImagesElement.jsx:114
 msgid "Click or drag file to this area to upload"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:67
+#: app/Services/FormBuilder/LocalizedString.php:73
 msgid "File successfully uploaded"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:68
+#: app/Services/FormBuilder/LocalizedString.php:74
 msgid "File successfully removed"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:69
+#: app/Services/FormBuilder/LocalizedString.php:75
 msgid "Error while uploading file"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:70
+#: app/Services/FormBuilder/LocalizedString.php:76
 msgid "Error while removing file."
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:71
+#: app/Services/FormBuilder/LocalizedString.php:77
 msgid "Error while updating file."
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:72
+#: app/Services/FormBuilder/LocalizedString.php:78
 msgid "Error while getting data"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:76
+#: app/Services/FormBuilder/LocalizedString.php:82
 msgid "Edit with AI"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:77
+#: app/Services/FormBuilder/LocalizedString.php:83
 msgid "Enhance Image with AI"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:79
+#: app/Services/FormBuilder/LocalizedString.php:85
 msgid "Crop Area not selected!!"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:80
+#: app/Services/FormBuilder/LocalizedString.php:86
 msgid "Apply Crop"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:85
+#: app/Services/FormBuilder/LocalizedString.php:91
 msgid "Selection"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:87
+#: app/Services/FormBuilder/LocalizedString.php:93
 msgid "Apply changes to all generated image sizes"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:88
+#: app/Services/FormBuilder/LocalizedString.php:94
 msgid "Original size"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:89
+#: app/Services/FormBuilder/LocalizedString.php:95
 msgid "Current size"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:90
+#: app/Services/FormBuilder/LocalizedString.php:96
 msgid "Recommended size"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:91
+#: app/Services/FormBuilder/LocalizedString.php:97
 msgid "Zoom"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:92
+#: app/Services/FormBuilder/LocalizedString.php:98
 msgid "Dimension"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:93
+#: app/Services/FormBuilder/LocalizedString.php:99
 #: src/blocks/container/inspector.js:459
 #: src/blocks/container/inspector.js:668
 #: src/blocks/listing-ads/inspector.js:929
@@ -12288,48 +12310,48 @@ msgstr ""
 msgid "Position"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:94
+#: app/Services/FormBuilder/LocalizedString.php:100
 msgid "Enhance Resolution"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:95
+#: app/Services/FormBuilder/LocalizedString.php:101
 msgid "Adjust Brightness"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:96
+#: app/Services/FormBuilder/LocalizedString.php:102
 msgid "Crop Image"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:97
+#: app/Services/FormBuilder/LocalizedString.php:103
 msgid "Resize Resolution"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:98
+#: app/Services/FormBuilder/LocalizedString.php:104
 msgid "Remove Background"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:99
+#: app/Services/FormBuilder/LocalizedString.php:105
 msgid "Custom Prompt"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:100
+#: app/Services/FormBuilder/LocalizedString.php:106
 msgid "Prompt"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:101
+#: app/Services/FormBuilder/LocalizedString.php:107
 msgid "Send to AI"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:104
+#: app/Services/FormBuilder/LocalizedString.php:110
 #: src/form-builder/backend/components/editor/elements/OsmMapElement.jsx:79
 msgid "Enter address, please"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:105
+#: app/Services/FormBuilder/LocalizedString.php:111
 msgid "A marker with a popup."
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:106
+#: app/Services/FormBuilder/LocalizedString.php:112
 #: app/Services/Importers/FieldCatalog.php:90
 #: views/settings/import-google.php:121
 #: src/form-builder/backend/components/editor/elements/GoogleMapElement.jsx:109
@@ -12337,7 +12359,7 @@ msgstr ""
 msgid "Latitude"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:107
+#: app/Services/FormBuilder/LocalizedString.php:113
 #: app/Services/Importers/FieldCatalog.php:97
 #: views/settings/import-google.php:124
 #: src/form-builder/backend/components/editor/elements/GoogleMapElement.jsx:115
@@ -12345,416 +12367,536 @@ msgstr ""
 msgid "Longitude"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:111
+#: app/Services/FormBuilder/LocalizedString.php:117
 msgid "Maximum repeater field applied"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:114
+#: app/Services/FormBuilder/LocalizedString.php:120
 msgid "Select a currency"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:116
+#: app/Services/FormBuilder/LocalizedString.php:122
 #: templates/listing-form/price-unit.php:23
 msgid "No unit"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:120
+#: app/Services/FormBuilder/LocalizedString.php:126
 #: src/form-builder/backend/components/editor/elements/BookingElement.jsx:198
 #: src/form-builder/backend/components/editor/elements/BusinessHoursElement.jsx:24
 #: src/form-builder/backend/components/editor/elements/BusinessHoursElement.jsx:219
 msgid "Open 24 hours"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:121
+#: app/Services/FormBuilder/LocalizedString.php:127
 #: src/form-builder/backend/components/editor/elements/BusinessHoursElement.jsx:19
 msgid "Open 24 hours 7 days"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:122
+#: app/Services/FormBuilder/LocalizedString.php:128
 #: src/form-builder/backend/components/editor/elements/BusinessHoursElement.jsx:20
 #: src/form-builder/backend/components/editor/elements/BusinessHoursElement.jsx:25
 msgid "Open for Selected Hours"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:123
+#: app/Services/FormBuilder/LocalizedString.php:129
 #: src/form-builder/backend/components/editor/elements/BusinessHoursElement.jsx:245
 msgid "Special Hours - Overrides"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:124
+#: app/Services/FormBuilder/LocalizedString.php:130
 #: src/form-builder/backend/components/editor/elements/BusinessHoursElement.jsx:273
 msgid "Once"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:125
+#: app/Services/FormBuilder/LocalizedString.php:131
 #: src/blocks/container/inspector.js:485
 #: src/form-builder/backend/components/editor/elements/BusinessHoursElement.jsx:274
 msgid "Repeat"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:126
+#: app/Services/FormBuilder/LocalizedString.php:132
 msgid "Timezone"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:127
+#: app/Services/FormBuilder/LocalizedString.php:133
 msgid "Select a timezone"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:130
+#: app/Services/FormBuilder/LocalizedString.php:136
 msgid "Select Color"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:134
+#: app/Services/FormBuilder/LocalizedString.php:140
 msgid "Now"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:135
+#: app/Services/FormBuilder/LocalizedString.php:141
 msgid "Back to today"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:141
-#: app/Services/FormBuilder/LocalizedString.php:158
+#: app/Services/FormBuilder/LocalizedString.php:147
+#: app/Services/FormBuilder/LocalizedString.php:164
 msgid "Select time"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:142
-#: app/Services/FormBuilder/LocalizedString.php:155
+#: app/Services/FormBuilder/LocalizedString.php:148
+#: app/Services/FormBuilder/LocalizedString.php:161
 msgid "Select date"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:143
+#: app/Services/FormBuilder/LocalizedString.php:149
 msgid "Choose a week"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:144
+#: app/Services/FormBuilder/LocalizedString.php:150
 msgid "Choose a month"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:145
+#: app/Services/FormBuilder/LocalizedString.php:151
 msgid "Choose a year"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:146
+#: app/Services/FormBuilder/LocalizedString.php:152
 msgid "Choose a decade"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:147
+#: app/Services/FormBuilder/LocalizedString.php:153
 msgid "Previous month"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:148
+#: app/Services/FormBuilder/LocalizedString.php:154
 msgid "Next month"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:149
+#: app/Services/FormBuilder/LocalizedString.php:155
 msgid "Previous year"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:150
+#: app/Services/FormBuilder/LocalizedString.php:156
 msgid "Next year"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:151
+#: app/Services/FormBuilder/LocalizedString.php:157
 msgid "Previous decade"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:152
+#: app/Services/FormBuilder/LocalizedString.php:158
 msgid "Next decade"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:153
+#: app/Services/FormBuilder/LocalizedString.php:159
 msgid "Previous century"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:154
+#: app/Services/FormBuilder/LocalizedString.php:160
 msgid "Next century"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:156
+#: app/Services/FormBuilder/LocalizedString.php:162
 msgid "Start date"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:157
+#: app/Services/FormBuilder/LocalizedString.php:163
 msgid "End date"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:159
+#: app/Services/FormBuilder/LocalizedString.php:165
 msgid "Start time"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:160
+#: app/Services/FormBuilder/LocalizedString.php:166
 msgid "End time"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:163
+#: app/Services/FormBuilder/LocalizedString.php:171
+msgctxt "calendar month long"
+msgid "January"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:172
+msgctxt "calendar month long"
+msgid "February"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:173
+msgctxt "calendar month long"
+msgid "March"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:174
+msgctxt "calendar month long"
+msgid "April"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:175
+msgctxt "calendar month long"
+msgid "May"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:176
+msgctxt "calendar month long"
+msgid "June"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:177
+msgctxt "calendar month long"
+msgid "July"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:178
+msgctxt "calendar month long"
+msgid "August"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:179
+msgctxt "calendar month long"
+msgid "September"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:180
+msgctxt "calendar month long"
+msgid "October"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:181
+msgctxt "calendar month long"
+msgid "November"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:182
+msgctxt "calendar month long"
+msgid "December"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:187
+msgctxt "calendar month long, after day number"
+msgid "January"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:188
+msgctxt "calendar month long, after day number"
+msgid "February"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:189
+msgctxt "calendar month long, after day number"
+msgid "March"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:190
+msgctxt "calendar month long, after day number"
+msgid "April"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:191
+msgctxt "calendar month long, after day number"
+msgid "May"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:192
+msgctxt "calendar month long, after day number"
+msgid "June"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:193
+msgctxt "calendar month long, after day number"
+msgid "July"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:194
+msgctxt "calendar month long, after day number"
+msgid "August"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:195
+msgctxt "calendar month long, after day number"
+msgid "September"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:196
+msgctxt "calendar month long, after day number"
+msgid "October"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:197
+msgctxt "calendar month long, after day number"
+msgid "November"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:198
+msgctxt "calendar month long, after day number"
+msgid "December"
+msgstr ""
+
+#: app/Services/FormBuilder/LocalizedString.php:213
 msgctxt "calendar weekday short"
 msgid "Su"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:164
+#: app/Services/FormBuilder/LocalizedString.php:214
 msgctxt "calendar weekday short"
 msgid "Mo"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:165
+#: app/Services/FormBuilder/LocalizedString.php:215
 msgctxt "calendar weekday short"
 msgid "Tu"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:166
+#: app/Services/FormBuilder/LocalizedString.php:216
 msgctxt "calendar weekday short"
 msgid "We"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:167
+#: app/Services/FormBuilder/LocalizedString.php:217
 msgctxt "calendar weekday short"
 msgid "Th"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:168
+#: app/Services/FormBuilder/LocalizedString.php:218
 msgctxt "calendar weekday short"
 msgid "Fr"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:169
+#: app/Services/FormBuilder/LocalizedString.php:219
 msgctxt "calendar weekday short"
 msgid "Sa"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:172
+#: app/Services/FormBuilder/LocalizedString.php:230
 msgctxt "calendar month short"
 msgid "Jan"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:173
+#: app/Services/FormBuilder/LocalizedString.php:231
 msgctxt "calendar month short"
 msgid "Feb"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:174
+#: app/Services/FormBuilder/LocalizedString.php:232
 msgctxt "calendar month short"
 msgid "Mar"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:175
+#: app/Services/FormBuilder/LocalizedString.php:233
 msgctxt "calendar month short"
 msgid "Apr"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:176
+#: app/Services/FormBuilder/LocalizedString.php:234
 msgctxt "calendar month short"
 msgid "May"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:177
+#: app/Services/FormBuilder/LocalizedString.php:235
 msgctxt "calendar month short"
 msgid "Jun"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:178
+#: app/Services/FormBuilder/LocalizedString.php:236
 msgctxt "calendar month short"
 msgid "Jul"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:179
+#: app/Services/FormBuilder/LocalizedString.php:237
 msgctxt "calendar month short"
 msgid "Aug"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:180
+#: app/Services/FormBuilder/LocalizedString.php:238
 msgctxt "calendar month short"
 msgid "Sep"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:181
+#: app/Services/FormBuilder/LocalizedString.php:239
 msgctxt "calendar month short"
 msgid "Oct"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:182
+#: app/Services/FormBuilder/LocalizedString.php:240
 msgctxt "calendar month short"
 msgid "Nov"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:183
+#: app/Services/FormBuilder/LocalizedString.php:241
 msgctxt "calendar month short"
 msgid "Dec"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:194
+#: app/Services/FormBuilder/LocalizedString.php:267
 #: app/Services/Mcp/Services/FormService.php:2131
 #: src/form-builder/backend/components/editor/sidebar/Customizer/Customizer.jsx:41
 msgid "Section"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:195
+#: app/Services/FormBuilder/LocalizedString.php:268
 msgid "Check All"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:196
+#: app/Services/FormBuilder/LocalizedString.php:269
 msgid "Pro"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:197
+#: app/Services/FormBuilder/LocalizedString.php:270
 msgid "Clear Filter"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:198
+#: app/Services/FormBuilder/LocalizedString.php:271
 #: views/settings/extensions/extension.php:219
 msgid "Search..."
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:199
+#: app/Services/FormBuilder/LocalizedString.php:272
 msgid "Assigned"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:200
+#: app/Services/FormBuilder/LocalizedString.php:273
 msgid "Unassigned"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:201
+#: app/Services/FormBuilder/LocalizedString.php:274
 msgid "Bulk Assignment"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:202
+#: app/Services/FormBuilder/LocalizedString.php:275
 msgid "Bulk Dependency Assignment "
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:203
+#: app/Services/FormBuilder/LocalizedString.php:276
 msgid "Bulk Category"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:204
+#: app/Services/FormBuilder/LocalizedString.php:277
 msgid "Deprecated"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:205
+#: app/Services/FormBuilder/LocalizedString.php:278
 msgid "Bulk Category Assignment"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:206
+#: app/Services/FormBuilder/LocalizedString.php:279
 msgid "Checked"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:208
+#: app/Services/FormBuilder/LocalizedString.php:281
 #: src/form-builder/backend/components/TopNavMenu.jsx:11
 msgid "Form List"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:210
+#: app/Services/FormBuilder/LocalizedString.php:283
 msgid "Single Listing Layout"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:212
+#: app/Services/FormBuilder/LocalizedString.php:285
 msgid "Update From"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:213
+#: app/Services/FormBuilder/LocalizedString.php:286
 msgid "Save Form"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:214
+#: app/Services/FormBuilder/LocalizedString.php:287
 msgid "From name"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:215
+#: app/Services/FormBuilder/LocalizedString.php:288
 msgid "Rename from"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:216
+#: app/Services/FormBuilder/LocalizedString.php:289
 msgid "Input Fields"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:217
+#: app/Services/FormBuilder/LocalizedString.php:290
 msgid "Customization"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:220
+#: app/Services/FormBuilder/LocalizedString.php:293
 msgid "Input Customization"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:221
+#: app/Services/FormBuilder/LocalizedString.php:294
 msgid "Add New Section"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:222
+#: app/Services/FormBuilder/LocalizedString.php:295
 msgid "Add New Container"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:223
+#: app/Services/FormBuilder/LocalizedString.php:296
 msgid "Drag & Drop your field"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:224
+#: app/Services/FormBuilder/LocalizedString.php:297
 #: src/form-builder/backend/components/editor/PanelActions.jsx:50
 msgid "Are you sure you want to delete?"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:226
+#: app/Services/FormBuilder/LocalizedString.php:299
 msgid "Publish"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:229
+#: app/Services/FormBuilder/LocalizedString.php:302
 msgid "Slug Builder"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:230
+#: app/Services/FormBuilder/LocalizedString.php:303
 msgid "URL Path Segments"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:231
+#: app/Services/FormBuilder/LocalizedString.php:304
 msgid "Listing Slug Fields"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:232
+#: app/Services/FormBuilder/LocalizedString.php:305
 msgid "Prefix"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:233
+#: app/Services/FormBuilder/LocalizedString.php:306
 msgid "Postfix"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:234
+#: app/Services/FormBuilder/LocalizedString.php:307
 msgid "Separator"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:235
+#: app/Services/FormBuilder/LocalizedString.php:308
 msgid "All items"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:236
+#: app/Services/FormBuilder/LocalizedString.php:309
 msgid "First item"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:237
+#: app/Services/FormBuilder/LocalizedString.php:310
 msgid "Last item"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:238
+#: app/Services/FormBuilder/LocalizedString.php:311
 msgid "Demo URL"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:239
+#: app/Services/FormBuilder/LocalizedString.php:312
 msgid "Drag fields here"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:240
+#: app/Services/FormBuilder/LocalizedString.php:313
 msgid "Enable Slug Builder"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:241
+#: app/Services/FormBuilder/LocalizedString.php:314
 msgid "Global Separator"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:242
+#: app/Services/FormBuilder/LocalizedString.php:315
 msgid "Listing ID"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:243
+#: app/Services/FormBuilder/LocalizedString.php:316
 msgid "Custom Text"
 msgstr ""
 
-#: app/Services/FormBuilder/LocalizedString.php:244
+#: app/Services/FormBuilder/LocalizedString.php:317
 msgid "Common Fields"
 msgstr ""
 

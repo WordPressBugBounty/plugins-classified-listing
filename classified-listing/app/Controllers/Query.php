@@ -744,6 +744,15 @@ class Query {
 			}
 		}
 
+		$zipcode = Functions::sanitize_zipcode_search( $_GET['filter_zipcode'] ?? '' ); /* phpcs:ignore WordPress.Security.NonceVerification.Recommended */
+		if ( '' !== $zipcode ) {
+			$meta_query[] = [
+				'key'     => 'zipcode',
+				'value'   => $zipcode,
+				'compare' => '=',
+			];
+		}
+
 		$filters = isset( $_GET['filters'] ) ? (array) $_GET['filters'] : [];
 
 		$filters = apply_filters( 'rtcl_filter_widget_default_filter_item', $filters );

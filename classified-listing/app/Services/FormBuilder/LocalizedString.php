@@ -44,6 +44,12 @@ class LocalizedString {
 			'reCaptcha'          => [
 				'error' => __( 'reCaptcha site key is missing.', 'classified-listing' ),
 			],
+			'no_data'            => __( 'No data', 'classified-listing' ),
+			'phone'              => [
+				'select_country' => __( 'Please select a country code.', 'classified-listing' ),
+				'invalid'        => __( 'Please enter a valid phone number for the selected country.', 'classified-listing' ),
+				'search'         => __( 'Search', 'classified-listing' ),
+			],
 			'location'           => [
 				'select'  => __( 'Select a location', 'classified-listing' ),
 				'no_data' => __( 'No location found', 'classified-listing' ),
@@ -159,33 +165,100 @@ class LocalizedString {
 				'start_time'       => __( 'Start time', 'classified-listing' ),
 				'end_time'         => __( 'End time', 'classified-listing' ),
 				// Sunday first — the calendar reorders them by the week start day.
-				'short_week_days'  => [
-					_x( 'Su', 'calendar weekday short', 'classified-listing' ),
-					_x( 'Mo', 'calendar weekday short', 'classified-listing' ),
-					_x( 'Tu', 'calendar weekday short', 'classified-listing' ),
-					_x( 'We', 'calendar weekday short', 'classified-listing' ),
-					_x( 'Th', 'calendar weekday short', 'classified-listing' ),
-					_x( 'Fr', 'calendar weekday short', 'classified-listing' ),
-					_x( 'Sa', 'calendar weekday short', 'classified-listing' ),
+				'short_week_days'  => self::short_week_days(),
+				'short_months'     => self::short_months(),
+				'long_months'      => [
+					_x( 'January', 'calendar month long', 'classified-listing' ),
+					_x( 'February', 'calendar month long', 'classified-listing' ),
+					_x( 'March', 'calendar month long', 'classified-listing' ),
+					_x( 'April', 'calendar month long', 'classified-listing' ),
+					_x( 'May', 'calendar month long', 'classified-listing' ),
+					_x( 'June', 'calendar month long', 'classified-listing' ),
+					_x( 'July', 'calendar month long', 'classified-listing' ),
+					_x( 'August', 'calendar month long', 'classified-listing' ),
+					_x( 'September', 'calendar month long', 'classified-listing' ),
+					_x( 'October', 'calendar month long', 'classified-listing' ),
+					_x( 'November', 'calendar month long', 'classified-listing' ),
+					_x( 'December', 'calendar month long', 'classified-listing' ),
 				],
-				'short_months'     => [
-					_x( 'Jan', 'calendar month short', 'classified-listing' ),
-					_x( 'Feb', 'calendar month short', 'classified-listing' ),
-					_x( 'Mar', 'calendar month short', 'classified-listing' ),
-					_x( 'Apr', 'calendar month short', 'classified-listing' ),
-					_x( 'May', 'calendar month short', 'classified-listing' ),
-					_x( 'Jun', 'calendar month short', 'classified-listing' ),
-					_x( 'Jul', 'calendar month short', 'classified-listing' ),
-					_x( 'Aug', 'calendar month short', 'classified-listing' ),
-					_x( 'Sep', 'calendar month short', 'classified-listing' ),
-					_x( 'Oct', 'calendar month short', 'classified-listing' ),
-					_x( 'Nov', 'calendar month short', 'classified-listing' ),
-					_x( 'Dec', 'calendar month short', 'classified-listing' ),
+				// Month name written after a day number, e.g. "28 November". Same as above in most
+				// languages; translate with the grammatical case it needs (e.g. Russian "ноября").
+				'long_months_day' => [
+					_x( 'January', 'calendar month long, after day number', 'classified-listing' ),
+					_x( 'February', 'calendar month long, after day number', 'classified-listing' ),
+					_x( 'March', 'calendar month long, after day number', 'classified-listing' ),
+					_x( 'April', 'calendar month long, after day number', 'classified-listing' ),
+					_x( 'May', 'calendar month long, after day number', 'classified-listing' ),
+					_x( 'June', 'calendar month long, after day number', 'classified-listing' ),
+					_x( 'July', 'calendar month long, after day number', 'classified-listing' ),
+					_x( 'August', 'calendar month long, after day number', 'classified-listing' ),
+					_x( 'September', 'calendar month long, after day number', 'classified-listing' ),
+					_x( 'October', 'calendar month long, after day number', 'classified-listing' ),
+					_x( 'November', 'calendar month long, after day number', 'classified-listing' ),
+					_x( 'December', 'calendar month long, after day number', 'classified-listing' ),
 				],
 			],
 		];
 
 		return apply_filters( 'rtcl_fb_localized_public_strings', $strings );
+	}
+
+	/**
+	 * Translated two-letter weekday names, Sunday first.
+	 *
+	 * @return string[]
+	 */
+	private static function short_week_days() {
+		return [
+			_x( 'Su', 'calendar weekday short', 'classified-listing' ),
+			_x( 'Mo', 'calendar weekday short', 'classified-listing' ),
+			_x( 'Tu', 'calendar weekday short', 'classified-listing' ),
+			_x( 'We', 'calendar weekday short', 'classified-listing' ),
+			_x( 'Th', 'calendar weekday short', 'classified-listing' ),
+			_x( 'Fr', 'calendar weekday short', 'classified-listing' ),
+			_x( 'Sa', 'calendar weekday short', 'classified-listing' ),
+		];
+	}
+
+	/**
+	 * Translated short month names, January first.
+	 *
+	 * @return string[]
+	 */
+	private static function short_months() {
+		return [
+			_x( 'Jan', 'calendar month short', 'classified-listing' ),
+			_x( 'Feb', 'calendar month short', 'classified-listing' ),
+			_x( 'Mar', 'calendar month short', 'classified-listing' ),
+			_x( 'Apr', 'calendar month short', 'classified-listing' ),
+			_x( 'May', 'calendar month short', 'classified-listing' ),
+			_x( 'Jun', 'calendar month short', 'classified-listing' ),
+			_x( 'Jul', 'calendar month short', 'classified-listing' ),
+			_x( 'Aug', 'calendar month short', 'classified-listing' ),
+			_x( 'Sep', 'calendar month short', 'classified-listing' ),
+			_x( 'Oct', 'calendar month short', 'classified-listing' ),
+			_x( 'Nov', 'calendar month short', 'classified-listing' ),
+			_x( 'Dec', 'calendar month short', 'classified-listing' ),
+		];
+	}
+
+	/**
+	 * Translated `locale` strings for the jQuery daterangepicker (Ajax Filter and classic
+	 * custom date fields). Display only: the input value keeps the "en" moment format.
+	 *
+	 * Escaped because daterangepicker writes them into the calendar as HTML.
+	 *
+	 * @return array
+	 */
+	public static function date_range_picker_locale() {
+		$locale = [
+			'monthNames'  => array_map( 'esc_html', self::short_months() ),
+			'daysOfWeek'  => array_map( 'esc_html', self::short_week_days() ),
+			'applyLabel'  => esc_html__( 'Apply', 'classified-listing' ),
+			'cancelLabel' => esc_html__( 'Cancel', 'classified-listing' ),
+		];
+
+		return apply_filters( 'rtcl_date_range_picker_locale', $locale );
 	}
 
 	public static function admin() {
